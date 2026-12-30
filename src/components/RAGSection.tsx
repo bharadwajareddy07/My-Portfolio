@@ -20,12 +20,12 @@ export const RAGSection: React.FC = () => {
   return (
     <section id="rag" className="section-spacing bg-[#FAF9F6] border-b border-[#E7E5E4]">
       <div className="section-container">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-8 sm:mb-12">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-5">
           <div>
-            <span className="text-xs font-mono text-[#EA580C] tracking-wider uppercase">
-              05 / Architecture
+            <span className="text-[11px] font-mono text-[#EA580C] tracking-wider uppercase">
+              06 / Architecture
             </span>
-            <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-[#18181B] mt-1.5">
+            <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-[#18181B] mt-0.5">
               RAG PDF Pipeline
             </h2>
           </div>
@@ -42,16 +42,16 @@ export const RAGSection: React.FC = () => {
         </div>
 
         {/* Compact 2x2 / 4-col Spec Strip */}
-        <div className="grid grid-cols-2 md:grid-cols-4 border border-[#E7E5E4] rounded-2xl overflow-hidden bg-[#FFFFFF] mb-5 divide-x divide-y md:divide-y-0 divide-[#E7E5E4]">
+        <div className="grid grid-cols-4 border border-[#E7E5E4] rounded-xl overflow-hidden bg-[#FFFFFF] mb-3 divide-x divide-[#E7E5E4]">
           {[
-            ['500 tok', 'Chunk Size'],
+            ['500 tok', 'Chunk'],
             ['200 tok', 'Overlap'],
-            ['384-dim', 'Embeddings'],
-            ['Cosine', 'Similarity'],
+            ['384-dim', 'Vectors'],
+            ['Cosine', 'Metric'],
           ].map(([val, label]) => (
-            <div key={label} className="p-3.5 sm:p-5">
-              <div className="font-display text-lg sm:text-xl font-bold text-[#18181B]">{val}</div>
-              <div className="text-[10px] sm:text-[11px] font-mono text-[#78716C] mt-0.5">{label}</div>
+            <div key={label} className="p-2.5 sm:p-3.5 text-center">
+              <div className="font-display text-sm sm:text-base font-bold text-[#18181B]">{val}</div>
+              <div className="text-[9px] sm:text-[10px] font-mono text-[#78716C]">{label}</div>
             </div>
           ))}
         </div>

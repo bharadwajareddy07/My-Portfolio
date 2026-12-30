@@ -55,8 +55,8 @@ export const GitHubSection: React.FC = () => {
       <div className="section-container">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8 sm:mb-10">
           <div>
-            <span className="text-xs font-mono text-[#EA580C] tracking-wider uppercase">
-              08 / Open Source
+            <span className="text-[11px] font-mono text-[#EA580C] tracking-wider uppercase">
+              07 / Open Source
             </span>
             <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-[#18181B] mt-2">
               GitHub Repositories
@@ -75,14 +75,14 @@ export const GitHubSection: React.FC = () => {
           </a>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <div className="flex overflow-x-auto no-scrollbar snap-x snap-mandatory gap-3 -mx-4 px-4 pb-1 md:mx-0 md:px-0 md:pb-0 md:grid md:grid-cols-3 md:gap-4">
           {repos.map((repo) => (
             <a
               key={repo.name}
               href={repo.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="bento-card p-6 flex flex-col justify-between group"
+              className="bento-card p-4 sm:p-5 flex flex-col justify-between min-w-[76vw] sm:min-w-[260px] md:min-w-0 snap-start group"
             >
               <div>
                 <div className="flex items-center justify-between mb-3">

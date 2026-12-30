@@ -18,7 +18,7 @@ export const Hero: React.FC = () => {
   return (
     <section
       id="home"
-      className="relative pt-20 pb-12 sm:pt-32 sm:pb-20 lg:pt-36 lg:pb-24 bg-[#FAF9F6] border-b border-[#E7E5E4] overflow-hidden"
+      className="relative pt-20 pb-8 sm:pt-28 sm:pb-12 bg-[#FAF9F6] border-b border-[#E7E5E4] overflow-hidden"
     >
       <div className="absolute inset-0 bg-subtle-grid opacity-55 pointer-events-none" />
 
@@ -161,7 +161,7 @@ export const Hero: React.FC = () => {
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.15 }}
-          className="mt-10 pt-6 sm:mt-14 sm:pt-8 border-t border-[#E7E5E4] grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6"
+          className="mt-7 pt-5 sm:mt-10 sm:pt-6 border-t border-[#E7E5E4] grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-6"
         >
           {metrics.map((m) => (
             <div key={m.label}>
