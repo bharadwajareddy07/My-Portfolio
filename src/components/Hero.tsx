@@ -47,10 +47,10 @@ export const Hero: React.FC = () => {
             transition={{ duration: 0.5 }}
             className="lg:col-span-8 space-y-4 sm:space-y-6"
           >
-            <h1 className="font-display text-[2.35rem] leading-[1.06] sm:text-6xl lg:text-7xl font-bold tracking-[-0.035em] text-[#18181B]">
+            <h1 className="font-display text-[2.85rem] leading-[1.02] sm:text-7xl lg:text-[5.25rem] font-normal tracking-[-0.02em] text-[#18181B]">
               Vanukuri Sai
               <br />
-              Bharadwaja Reddy<span className="text-[#EA580C]">.</span>
+              <span className="italic">Bharadwaja Reddy</span><span className="text-[#EA580C]">.</span>
             </h1>
 
             <p className="text-base sm:text-lg lg:text-xl text-[#57534E] max-w-2xl leading-relaxed">

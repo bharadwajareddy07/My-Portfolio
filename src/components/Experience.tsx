@@ -15,7 +15,7 @@ export const Experience: React.FC = () => {
             <span className="text-[11px] font-mono text-[#EA580C] tracking-wider uppercase">
               02 / Experience
             </span>
-            <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-[#18181B] mt-0.5">
+            <h2 className="font-display text-3xl sm:text-4xl font-normal tracking-tight text-[#18181B] mt-0.5">
               Experience
             </h2>
           </div>
@@ -53,7 +53,7 @@ export const Experience: React.FC = () => {
           >
             <div className="lg:col-span-4 space-y-2">
               <div className="text-[11px] font-mono text-[#78716C]">{exp.period}</div>
-              <h3 className="font-display text-lg sm:text-xl font-bold text-[#18181B] leading-snug">
+              <h3 className="font-display text-2xl font-normal text-[#18181B] leading-snug">
                 {exp.role}
               </h3>
               <div className="text-xs font-medium text-[#C2410C]">{exp.company}</div>

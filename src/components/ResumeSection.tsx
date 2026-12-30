@@ -25,7 +25,7 @@ export const ResumeSection: React.FC = () => {
             <span className="text-xs font-mono text-[#EA580C] tracking-wider uppercase">
               09 / Resume
             </span>
-            <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-[#18181B] mt-2">
+            <h2 className="font-display text-3xl sm:text-4xl font-normal tracking-tight text-[#18181B] mt-2">
               Curriculum Vitae
             </h2>
           </div>
@@ -54,7 +54,7 @@ export const ResumeSection: React.FC = () => {
         <div id="printable-resume" className="bento-card p-5 sm:p-8 lg:p-10 space-y-8">
           <div className="pb-6 border-b border-[#E7E5E4] flex flex-col md:flex-row md:items-end justify-between gap-4">
             <div>
-              <h3 className="font-display text-2xl sm:text-3xl font-bold text-[#18181B]">
+              <h3 className="font-display text-3xl sm:text-4xl font-normal text-[#18181B]">
                 Vanukuri Sai Bharadwaja Reddy
               </h3>
               <p className="text-xs font-mono text-[#C2410C] mt-1">

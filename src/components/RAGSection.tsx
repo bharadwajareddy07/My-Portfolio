@@ -25,7 +25,7 @@ export const RAGSection: React.FC = () => {
             <span className="text-[11px] font-mono text-[#EA580C] tracking-wider uppercase">
               06 / Architecture
             </span>
-            <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-[#18181B] mt-0.5">
+            <h2 className="font-display text-3xl sm:text-4xl font-normal tracking-tight text-[#18181B] mt-0.5">
               RAG PDF Pipeline
             </h2>
           </div>

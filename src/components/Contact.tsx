@@ -33,7 +33,7 @@ export const Contact: React.FC = () => {
               <span className="text-[11px] font-mono text-[#EA580C] tracking-wider uppercase">
                 08 / Contact
               </span>
-              <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[#18181B] mt-1.5 leading-tight">
+              <h2 className="font-display text-4xl sm:text-5xl font-normal tracking-tight text-[#18181B] mt-1.5 leading-tight">
                 Let&apos;s build something useful<span className="text-[#EA580C]">.</span>
               </h2>
             </div>

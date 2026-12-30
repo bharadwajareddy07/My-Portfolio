@@ -58,7 +58,7 @@ export const GitHubSection: React.FC = () => {
             <span className="text-[11px] font-mono text-[#EA580C] tracking-wider uppercase">
               07 / Open Source
             </span>
-            <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-[#18181B] mt-2">
+            <h2 className="font-display text-3xl sm:text-4xl font-normal tracking-tight text-[#18181B] mt-2">
               GitHub Repositories
             </h2>
           </div>

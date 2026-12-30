@@ -12,7 +12,7 @@ export const Education: React.FC = () => {
           <span className="text-[11px] font-mono text-[#EA580C] tracking-wider uppercase">
             05 / Background
           </span>
-          <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-[#18181B] mt-0.5">
+          <h2 className="font-display text-3xl sm:text-4xl font-normal tracking-tight text-[#18181B] mt-0.5">
             Education &amp; Certifications
           </h2>
         </div>
@@ -23,7 +23,7 @@ export const Education: React.FC = () => {
             <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-2">
               <div>
                 <div className="text-[11px] font-mono text-[#78716C]">{edu.location}</div>
-                <h3 className="font-display text-lg sm:text-xl font-bold text-[#18181B] mt-0.5">
+                <h3 className="font-display text-2xl font-normal text-[#18181B] mt-0.5">
                   {edu.degree}
                 </h3>
                 <p className="text-xs sm:text-sm text-[#57534E] mt-0.5">{edu.institution}</p>

@@ -29,7 +29,7 @@ export const About: React.FC = () => {
               <span className="text-xs font-mono text-[#EA580C] tracking-wider uppercase">
                 01 / About
               </span>
-              <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-[#18181B] mt-1">
+              <h2 className="font-display text-3xl sm:text-4xl font-normal tracking-tight text-[#18181B] mt-1">
                 Profile
               </h2>
               <p className="lg:hidden text-xs font-mono text-[#78716C] mt-1">
