@@ -1,13 +1,18 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Calendar, Code, Trophy, CheckCircle2, Cpu } from 'lucide-react';
-import { practicalExperienceData } from '../data/experience';
+import { Briefcase, Cpu, CheckCircle2, Github, Calendar, MapPin, Users, Activity } from 'lucide-react';
+import { experienceData } from '../data/experience';
+
+const userRoles = ['Admin', 'ASM', 'Agent', 'Dealer'];
+const aquaKpis = ['FCR', 'ABW', 'Biomass', 'Mortality', 'Harvest'];
 
 export const Experience: React.FC = () => {
   return (
     <section id="experience" className="py-24 px-4 sm:px-6 lg:px-8 relative bg-[#070B14] overflow-hidden">
-      <div className="max-w-7xl mx-auto">
-        {/* Section Header */}
+      <div className="absolute top-1/4 right-0 w-96 h-96 bg-[#2F6BFF]/8 blur-[150px] rounded-full pointer-events-none" />
+
+      <div className="max-w-7xl mx-auto relative z-10">
+        {/* Header */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -16,112 +21,171 @@ export const Experience: React.FC = () => {
           className="flex flex-col items-center text-center mb-16"
         >
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#0D1321] border border-[#1E293B] text-xs font-mono text-[#00D4FF] mb-3">
-            <span>&lt;practical trajectory /&gt;</span>
+            <span>&lt;experience /&gt;</span>
           </div>
-          <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-[#F8FAFC]">
-            Experience &amp; Activities
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[#F8FAFC]">
+            Experience
           </h2>
-          <p className="mt-3 text-sm sm:text-base text-[#94A3B8] max-w-xl">
-            Project-based engineering implementations, hackathon initiatives, and technical learning workflows.
+          <p className="mt-3 text-sm sm:text-base text-[#94A3B8] max-w-2xl">
+            Building centralized operational platforms and end-to-end Retrieval-Augmented Generation systems.
           </p>
           <div className="w-12 h-1 bg-[#2F6BFF] rounded-full mt-4" />
         </motion.div>
 
-        {/* Timeline Container with Self-Drawing Vertical Line */}
-        <div className="relative ml-4 md:ml-28 space-y-12">
-          {/* Animated SVG / Div line that draws itself on scroll */}
-          <motion.div
-            initial={{ scaleY: 0 }}
-            whileInView={{ scaleY: 1 }}
-            viewport={{ once: true, margin: '-100px' }}
-            transition={{ duration: 1.4, ease: [0.22, 1, 0.36, 1] }}
-            style={{ originY: 0 }}
-            className="absolute left-0 top-3 bottom-3 w-[2px] bg-gradient-to-b from-[#2F6BFF] via-[#00D4FF] to-[#1E293B]"
-          />
+        {/* Experience Cards */}
+        <div className="space-y-8">
+          {experienceData.map((exp, idx) => {
+            const isRoyals = exp.id === 'royals-marine';
+            const Icon = isRoyals ? Briefcase : Cpu;
 
-          {practicalExperienceData.map((item, index) => {
-            const isHackathon = item.type === 'Hackathon Initiative';
             return (
-              <motion.div
-                key={item.id}
-                initial={{ opacity: 0, x: 30 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true, margin: '-60px' }}
-                transition={{ duration: 0.6, delay: index * 0.15, ease: [0.22, 1, 0.36, 1] }}
-                className="relative pl-8 md:pl-10 group"
+              <motion.article
+                key={exp.id}
+                initial={{ opacity: 0, y: 28 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: '-50px' }}
+                transition={{ duration: 0.55, delay: idx * 0.08 }}
+                className="rounded-3xl bg-[#0D1321] border border-[#1E293B] hover:border-[#2F6BFF]/45 transition-all p-6 sm:p-8 lg:p-10 shadow-2xl"
               >
-                {/* Timeline Node Icon with Pop-in spring animation */}
-                <motion.div
-                  initial={{ scale: 0 }}
-                  whileInView={{ scale: 1 }}
-                  viewport={{ once: true }}
-                  transition={{ type: 'spring', stiffness: 300, damping: 20, delay: index * 0.15 + 0.2 }}
-                  className="absolute -left-[15px] top-1 w-8 h-8 rounded-full bg-[#0D1321] border-2 border-[#2F6BFF] flex items-center justify-center text-[#00D4FF] group-hover:scale-110 group-hover:border-[#00D4FF] transition-all shadow-md shadow-[#2F6BFF]/20"
-                >
-                  {isHackathon ? (
-                    <Trophy className="w-3.5 h-3.5" />
-                  ) : item.type === 'Project Engineering' ? (
-                    <Code className="w-3.5 h-3.5" />
-                  ) : (
-                    <Cpu className="w-3.5 h-3.5" />
-                  )}
-                </motion.div>
-
-                {/* Experience Card */}
-                <motion.div
-                  whileHover={{ y: -3, borderColor: 'rgba(47, 107, 255, 0.45)' }}
-                  className="rounded-2xl bg-[#0D1321] border border-[#1E293B] p-6 sm:p-8 transition-all duration-200 shadow-xl"
-                >
-                  {/* Top Meta Bar */}
-                  <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-                    <div className="flex items-center gap-2.5">
-                      <span className="px-3 py-1 rounded-full text-[11px] font-mono font-medium bg-[#131B2E] border border-[#2F6BFF]/30 text-[#00D4FF]">
-                        {item.type}
-                      </span>
-                      <span className="text-xs font-semibold text-[#94A3B8]">
-                        {item.context}
-                      </span>
-                    </div>
-
-                    <div className="flex items-center gap-1.5 text-xs font-mono text-[#64748B]">
-                      <Calendar className="w-3.5 h-3.5 text-[#2F6BFF]" />
-                      <span>{item.period}</span>
-                    </div>
-                  </div>
-
-                  {/* Role Title */}
-                  <h3 className="text-lg sm:text-xl font-bold text-[#F8FAFC] mb-3">
-                    {item.role}
-                  </h3>
-
-                  {/* Context Description */}
-                  <p className="text-sm text-[#94A3B8] leading-relaxed mb-5">
-                    {item.description}
-                  </p>
-
-                  {/* Bullet Highlights */}
-                  <div className="space-y-2.5 mb-6">
-                    {item.highlights.map((highlight, hIdx) => (
-                      <div key={hIdx} className="flex items-start gap-2.5 text-xs sm:text-sm text-[#94A3B8]">
-                        <CheckCircle2 className="w-4 h-4 text-[#2F6BFF] mt-0.5 shrink-0" />
-                        <span className="leading-normal">{highlight}</span>
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                  {/* Left: Main Details */}
+                  <div className="lg:col-span-8 space-y-5">
+                    <div className="flex flex-wrap items-start justify-between gap-4">
+                      <div className="flex items-start gap-4">
+                        <div className="w-12 h-12 rounded-2xl bg-[#131B2E] border border-[#1E293B] flex items-center justify-center text-[#00D4FF] shrink-0">
+                          <Icon className="w-6 h-6" />
+                        </div>
+                        <div>
+                          <span className="inline-block px-2.5 py-0.5 rounded-md bg-[#2F6BFF]/15 border border-[#2F6BFF]/35 text-[10px] font-mono font-semibold text-[#00D4FF] uppercase tracking-wider mb-1.5">
+                            {exp.type}
+                          </span>
+                          <h3 className="text-xl sm:text-2xl font-bold text-[#F8FAFC]">
+                            {exp.role}{' '}
+                            <span className="text-[#64748B] font-normal">|</span>{' '}
+                            <span className="text-[#38BDF8]">{exp.company}</span>
+                          </h3>
+                        </div>
                       </div>
-                    ))}
+
+                      <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#070B14] border border-[#1E293B] text-xs font-mono text-[#94A3B8]">
+                        <Calendar className="w-3.5 h-3.5 text-[#00D4FF]" />
+                        <span>{exp.period}</span>
+                      </div>
+                    </div>
+
+                    <ul className="space-y-2.5 text-sm text-[#94A3B8]">
+                      {exp.highlights.map((item) => (
+                        <li key={item} className="flex items-start gap-2.5 leading-relaxed">
+                          <CheckCircle2 className="w-4 h-4 text-[#00D4FF] shrink-0 mt-0.5" />
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+
+                    <div className="flex flex-wrap items-center justify-between gap-4 pt-3 border-t border-[#1E293B]/80">
+                      <div className="flex flex-wrap gap-2">
+                        {exp.techStack.map((tech) => (
+                          <span
+                            key={tech}
+                            className="px-2.5 py-1 rounded-lg bg-[#070B14] border border-[#1E293B] text-xs font-mono text-[#F8FAFC]"
+                          >
+                            {tech}
+                          </span>
+                        ))}
+                      </div>
+
+                      {exp.githubUrl && (
+                        <a
+                          href={exp.githubUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#131B2E] border border-[#1E293B] hover:border-[#2F6BFF]/50 text-xs font-medium text-[#F8FAFC] transition-colors"
+                        >
+                          <Github className="w-3.5 h-3.5" />
+                          <span>GitHub</span>
+                        </a>
+                      )}
+                    </div>
                   </div>
 
-                  {/* Tech Badges */}
-                  <div className="flex flex-wrap gap-2 pt-4 border-t border-[#1E293B]/70">
-                    {item.techStack.map((tech) => (
-                      <span
-                        key={tech}
-                        className="px-2.5 py-1 rounded-md bg-[#070B14] border border-[#1E293B] text-[11px] font-mono text-[#94A3B8]"
-                      >
-                        {tech}
-                      </span>
-                    ))}
+                  {/* Right: Visual Metrics Summary */}
+                  <div className="lg:col-span-4 rounded-2xl bg-[#070B14] border border-[#1E293B] p-5 space-y-4">
+                    <div className="grid grid-cols-3 gap-2">
+                      {exp.metrics.map((metric) => (
+                        <div
+                          key={metric.label}
+                          className="rounded-xl bg-[#0D1321] border border-[#1E293B] p-2.5 text-center"
+                        >
+                          <div className="text-sm sm:text-base font-bold font-mono text-[#00D4FF]">
+                            {metric.value}
+                          </div>
+                          <div className="text-[10px] text-[#94A3B8] mt-0.5 leading-tight">
+                            {metric.label}
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+
+                    {isRoyals ? (
+                      <div className="space-y-3 pt-1">
+                        <div>
+                          <div className="flex items-center gap-1.5 text-[10px] font-mono uppercase text-[#64748B] mb-1.5">
+                            <Users className="w-3 h-3 text-[#00D4FF]" />
+                            <span>4 Connected Roles</span>
+                          </div>
+                          <div className="flex flex-wrap gap-1.5">
+                            {userRoles.map((role) => (
+                              <span
+                                key={role}
+                                className="px-2 py-0.5 rounded bg-[#131B2E] border border-[#2F6BFF]/30 text-[11px] font-mono text-[#F8FAFC]"
+                              >
+                                {role}
+                              </span>
+                            ))}
+                          </div>
+                        </div>
+
+                        <div>
+                          <div className="flex items-center gap-1.5 text-[10px] font-mono uppercase text-[#64748B] mb-1.5">
+                            <Activity className="w-3 h-3 text-[#00D4FF]" />
+                            <span>5 Performance KPIs</span>
+                          </div>
+                          <div className="flex flex-wrap gap-1.5">
+                            {aquaKpis.map((kpi) => (
+                              <span
+                                key={kpi}
+                                className="px-2 py-0.5 rounded bg-[#0D1321] border border-[#1E293B] text-[11px] font-mono text-[#38BDF8]"
+                              >
+                                {kpi}
+                              </span>
+                            ))}
+                          </div>
+                        </div>
+
+                        <div className="flex items-center gap-2 text-[11px] font-mono text-[#94A3B8] pt-2 border-t border-[#1E293B]/70">
+                          <MapPin className="w-3.5 h-3.5 text-[#00D4FF] shrink-0" />
+                          <span>GPS-based farm visualization</span>
+                        </div>
+                      </div>
+                    ) : (
+                      <div className="space-y-2.5 pt-1 text-xs font-mono">
+                        <div className="flex items-center justify-between p-2.5 rounded-lg bg-[#0D1321] border border-[#1E293B]">
+                          <span className="text-[#94A3B8]">Chunking</span>
+                          <span className="text-[#F8FAFC]">500 / 200 overlap</span>
+                        </div>
+                        <div className="flex items-center justify-between p-2.5 rounded-lg bg-[#0D1321] border border-[#1E293B]">
+                          <span className="text-[#94A3B8]">Embeddings</span>
+                          <span className="text-[#00D4FF]">384-dimensional</span>
+                        </div>
+                        <div className="flex items-center justify-between p-2.5 rounded-lg bg-[#0D1321] border border-[#1E293B]">
+                          <span className="text-[#94A3B8]">Vector Search</span>
+                          <span className="text-[#38BDF8]">Qdrant Cosine</span>
+                        </div>
+                      </div>
+                    )}
                   </div>
-                </motion.div>
-              </motion.div>
+                </div>
+              </motion.article>
             );
           })}
         </div>

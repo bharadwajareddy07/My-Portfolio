@@ -7,7 +7,7 @@ export const Footer: React.FC = () => {
   };
 
   const email = 'v.s.bharadwajareddy@gmail.com';
-  const phone = '9121006439';
+  const phone = '+919121006439';
   const linkedinUrl = 'https://www.linkedin.com/in/sai-bharadwajareddy-vanukuri-34180038b/';
   const githubUrl = 'https://github.com/bharadwajareddy07';
 
@@ -25,10 +25,10 @@ export const Footer: React.FC = () => {
                   className="w-full h-full object-cover"
                 />
               </div>
-              <span className="text-lg font-bold text-[#F8FAFC]">Vanukuri Sai bharadwaja Reddy</span>
+              <span className="text-lg font-bold text-[#F8FAFC]">Vanukuri Sai Bharadwaja Reddy</span>
             </div>
             <p className="text-sm text-[#94A3B8]">
-              Application Developer | RAG Application Developer
+              Software Developer @ RoyalsMarine | B.Tech CSIT | RAG &amp; Full-Stack
             </p>
           </div>
 
@@ -89,10 +89,10 @@ export const Footer: React.FC = () => {
         {/* Bottom Copyright */}
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#64748B] font-mono">
           <div>
-            &copy; {new Date().getFullYear()} Vanukuri Sai bharadwaja Reddy. All rights reserved.
+            &copy; {new Date().getFullYear()} Vanukuri Sai Bharadwaja Reddy. All rights reserved.
           </div>
           <div className="flex items-center gap-4">
-            <span>Built with React, TypeScript &amp; Tailwind CSS</span>
+            <span>Built with React 19, TypeScript, Vite &amp; Tailwind CSS</span>
           </div>
         </div>
       </div>

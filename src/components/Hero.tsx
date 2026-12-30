@@ -1,8 +1,9 @@
-import React, { useState } from 'react';
-import { motion, AnimatePresence, type Variants } from 'framer-motion';
+import React, { useState, useEffect } from 'react';
+import { motion } from 'framer-motion';
 import {
   ArrowRight,
   Github,
+  Linkedin,
   ChevronDown,
   Sparkles,
   FileText,
@@ -10,402 +11,285 @@ import {
   Search,
   MessageSquare,
   Layers,
-  X,
-  ShieldCheck,
-  ExternalLink,
-  CheckCircle
+  Cpu,
+  Mail,
+  Briefcase
 } from 'lucide-react';
-import { projectsData, type ProjectDetail } from '../data/projects';
 
-// RAG project data
-const ragProject: ProjectDetail = projectsData.find((p) => p.id === 'rag-application') || projectsData[0];
-
-// 6-step compact RAG pipeline for the hero card
 const pipelineStages = [
-  { id: 1, name: 'Documents', icon: FileText, color: '#38BDF8' },
-  { id: 2, name: 'Chunking', icon: Layers, color: '#00D4FF' },
-  { id: 3, name: 'Embeddings', icon: Sparkles, color: '#60A5FA' },
-  { id: 4, name: 'Vector DB', icon: Database, color: '#38BDF8' },
-  { id: 5, name: 'Retrieval', icon: Search, color: '#00D4FF' },
-  { id: 6, name: 'Response', icon: MessageSquare, color: '#00D4FF' },
+  { id: 1, name: 'PDF Upload', sub: 'Raw docs', icon: FileText },
+  { id: 2, name: 'Chunking', sub: '500 tok', icon: Layers },
+  { id: 3, name: 'Overlap', sub: '200 tok', icon: Sparkles },
+  { id: 4, name: 'Embeddings', sub: '384-dim', icon: Cpu },
+  { id: 5, name: 'Qdrant DB', sub: 'Cosine', icon: Database },
+  { id: 6, name: 'Groq Answer', sub: 'Grounded', icon: MessageSquare },
+];
+
+const ragStack = ['Python', 'FastAPI', 'LlamaIndex', 'Qdrant', 'Groq', 'Inngest'];
+
+const heroMetrics = [
+  { value: '9.34/10', label: 'B.Tech CSIT CGPA' },
+  { value: '4 Roles', label: 'RoyalsMarine Platform' },
+  { value: '384-dim', label: 'Qdrant Vector Search' },
+  { value: '60.8%', label: 'Video Asset Reduction' },
 ];
 
 export const Hero: React.FC = () => {
-  const [selectedProject, setSelectedProject] = useState<ProjectDetail | null>(null);
-  const [activePipelineStep, setActivePipelineStep] = useState<number>(0);
+  const [activeStage, setActiveStage] = useState(0);
 
-  // Subtle cyclic pulse along the pipeline
-  React.useEffect(() => {
+  useEffect(() => {
     const interval = setInterval(() => {
-      setActivePipelineStep((prev) => (prev + 1) % pipelineStages.length);
-    }, 2000);
+      setActiveStage((prev) => (prev + 1) % pipelineStages.length);
+    }, 1800);
     return () => clearInterval(interval);
   }, []);
 
   const scrollToSection = (e: React.MouseEvent, id: string) => {
     e.preventDefault();
     const target = document.getElementById(id);
-    if (target) {
-      target.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
-
-  const containerVariants: Variants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.12,
-        delayChildren: 0.1,
-      },
-    },
-  };
-
-  const itemVariants: Variants = {
-    hidden: { opacity: 0, y: 16 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: { duration: 0.55, ease: 'easeOut' },
-    },
+    if (target) target.scrollIntoView({ behavior: 'smooth' });
   };
 
   return (
     <section
       id="home"
-      className="relative min-h-screen flex flex-col justify-between pt-24 pb-8 px-4 sm:px-6 lg:px-8 overflow-hidden bg-[#070B14]"
+      className="relative min-h-screen flex flex-col justify-between pt-28 pb-10 px-4 sm:px-6 lg:px-8 overflow-hidden bg-[#070B14]"
     >
-      {/* Background Animated Subtle Gradients & Grid */}
+      {/* Background grid & glows */}
       <div className="absolute inset-0 bg-grid-pattern opacity-25 pointer-events-none" />
-      <div className="absolute top-1/6 left-1/2 -translate-x-1/2 w-[700px] h-[350px] bg-[#2F6BFF]/10 blur-[150px] rounded-full pointer-events-none" />
-      <div className="absolute top-1/3 right-1/4 w-[450px] h-[250px] bg-[#00D4FF]/8 blur-[130px] rounded-full pointer-events-none" />
+      <div className="absolute top-12 left-1/4 w-[620px] h-[340px] bg-[#2F6BFF]/10 blur-[150px] rounded-full pointer-events-none" />
+      <div className="absolute bottom-24 right-1/4 w-[480px] h-[280px] bg-[#00D4FF]/8 blur-[140px] rounded-full pointer-events-none" />
 
-      <div className="max-w-5xl mx-auto w-full relative z-10 flex flex-col items-center text-center my-auto">
-        
-        {/* TOP / CENTER: Staggered Introduction Sequence */}
-        <motion.div
-          variants={containerVariants}
-          initial="hidden"
-          animate="visible"
-          className="flex flex-col items-center text-center max-w-3xl mb-8 sm:mb-10"
-        >
-          {/* 1. "Hi, I'm" */}
-          <motion.span
-            variants={itemVariants}
-            className="text-xs sm:text-sm font-mono tracking-widest text-[#00D4FF] uppercase font-semibold mb-1"
-          >
-            Hi, I'm
-          </motion.span>
-
-          {/* 2. Name: Bharadwaj */}
-          <motion.h1
-            variants={itemVariants}
-            className="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight text-[#F8FAFC] leading-none mb-3"
-          >
-            <span className="bg-gradient-to-b from-[#FFFFFF] via-[#F1F5F9] to-[#94A3B8] bg-clip-text text-transparent drop-shadow-sm">
-              Bharadwaj
-            </span>
-          </motion.h1>
-
-          {/* 3. Role: Application Developer | RAG Application Developer */}
+      <div className="max-w-7xl mx-auto w-full relative z-10 my-auto">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          {/* Left Column: Identity & Summary */}
           <motion.div
-            variants={itemVariants}
-            className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#0D1321]/90 border border-[#1E293B] shadow-inner backdrop-blur-md mb-4"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, ease: 'easeOut' }}
+            className="lg:col-span-7 text-left space-y-5"
           >
-            <span className="w-2 h-2 rounded-full bg-[#00D4FF] animate-pulse" />
-            <span className="text-xs sm:text-sm font-medium font-mono text-[#F8FAFC]">
-              Application Developer <span className="text-[#64748B]">|</span>{' '}
-              <span className="text-[#00D4FF]">RAG Application Developer</span>
-            </span>
+            {/* Availability Badge */}
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#0D1321]/90 border border-[#1E293B] shadow-inner">
+              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+              <span className="text-xs font-mono text-[#F8FAFC]">
+                Open to SWE, RAG &amp; Full-Stack Internships
+              </span>
+            </div>
+
+            {/* Name */}
+            <div>
+              <h1 className="text-4xl sm:text-5xl xl:text-6xl font-extrabold tracking-tight leading-[1.08] text-[#F8FAFC]">
+                Vanukuri Sai{' '}
+                <span className="bg-gradient-to-r from-[#00D4FF] via-[#38BDF8] to-[#2F6BFF] bg-clip-text text-transparent">
+                  Bharadwaja Reddy
+                </span>
+              </h1>
+              <div className="mt-3 flex flex-wrap items-center gap-2 text-sm sm:text-base font-mono text-[#94A3B8]">
+                <Briefcase className="w-4 h-4 text-[#00D4FF] shrink-0" />
+                <span className="text-[#F8FAFC] font-medium">Software Developer @ RoyalsMarine</span>
+                <span className="text-[#334155]">•</span>
+                <span className="text-[#38BDF8]">B.Tech CSIT</span>
+              </div>
+            </div>
+
+            {/* Summary */}
+            <p className="text-base sm:text-lg text-[#94A3B8] leading-relaxed max-w-2xl">
+              B.Tech CSIT undergraduate (<span className="text-[#F8FAFC] font-medium">GPA 9.34/10</span>) focused on software development. Hands-on experience building web applications and RAG pipelines using Python, JavaScript, React, APIs, and SQL.
+            </p>
+
+            {/* Primary CTAs */}
+            <div className="flex flex-wrap items-center gap-3 pt-1">
+              <a
+                href="#projects"
+                onClick={(e) => scrollToSection(e, 'projects')}
+                className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#2F6BFF] hover:bg-[#2557D6] text-white text-sm font-semibold transition-all shadow-lg shadow-[#2F6BFF]/25 hover:-translate-y-0.5"
+              >
+                <span>Explore Projects</span>
+                <ArrowRight className="w-4 h-4" />
+              </a>
+
+              <a
+                href="#resume"
+                onClick={(e) => scrollToSection(e, 'resume')}
+                className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#0D1321] hover:bg-[#131B2E] text-[#F8FAFC] text-sm font-medium border border-[#1E293B] hover:border-[#2F6BFF]/50 transition-all hover:-translate-y-0.5"
+              >
+                <span>View Resume</span>
+              </a>
+
+              <div className="flex items-center gap-2 ml-1">
+                <a
+                  href="https://github.com/bharadwajareddy07"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="p-3 rounded-xl bg-[#0D1321] border border-[#1E293B] text-[#94A3B8] hover:text-[#F8FAFC] hover:border-[#2F6BFF]/50 transition-colors"
+                  aria-label="GitHub"
+                  title="GitHub"
+                >
+                  <Github className="w-4 h-4" />
+                </a>
+                <a
+                  href="https://www.linkedin.com/in/sai-bharadwajareddy-vanukuri-34180038b/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="p-3 rounded-xl bg-[#0D1321] border border-[#1E293B] text-[#94A3B8] hover:text-[#00D4FF] hover:border-[#2F6BFF]/50 transition-colors"
+                  aria-label="LinkedIn"
+                  title="LinkedIn"
+                >
+                  <Linkedin className="w-4 h-4" />
+                </a>
+                <a
+                  href="mailto:v.s.bharadwajareddy@gmail.com"
+                  className="p-3 rounded-xl bg-[#0D1321] border border-[#1E293B] text-[#94A3B8] hover:text-[#00D4FF] hover:border-[#2F6BFF]/50 transition-colors"
+                  aria-label="Email"
+                  title="Email"
+                >
+                  <Mail className="w-4 h-4" />
+                </a>
+              </div>
+            </div>
+
+            {/* Key Metrics Strip */}
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4">
+              {heroMetrics.map((metric) => (
+                <div
+                  key={metric.label}
+                  className="rounded-xl bg-[#0D1321]/80 border border-[#1E293B] px-3.5 py-3 backdrop-blur-sm"
+                >
+                  <div className="text-lg sm:text-xl font-bold font-mono text-[#F8FAFC]">
+                    {metric.value}
+                  </div>
+                  <div className="text-[11px] text-[#94A3B8] leading-tight mt-0.5">
+                    {metric.label}
+                  </div>
+                </div>
+              ))}
+            </div>
           </motion.div>
 
-          {/* 4. Short Concise Introduction */}
-          <motion.p
-            variants={itemVariants}
-            className="text-sm sm:text-base text-[#94A3B8] leading-relaxed max-w-2xl"
-          >
-            I build modern applications and explore Retrieval-Augmented Generation to create applications that can work with real-world information.
-          </motion.p>
-        </motion.div>
-
-        {/* BOTTOM PORTION: MAIN FEATURED PROJECT CARD (RAG APPLICATION) */}
-        <motion.div
-          initial={{ opacity: 0, y: 30, scale: 0.98 }}
-          animate={{ opacity: 1, y: 0, scale: 1 }}
-          transition={{ duration: 0.7, delay: 0.45, ease: 'easeOut' }}
-          className="w-full max-w-4xl"
-        >
+          {/* Right Column: Featured RAG PDF Analyzer Card */}
           <motion.div
-            whileHover={{ y: -4 }}
-            transition={{ duration: 0.25, ease: 'easeOut' }}
-            className="relative rounded-3xl bg-[#0D1321]/90 border border-[#1E293B] hover:border-[#2F6BFF]/60 p-5 sm:p-7 shadow-2xl backdrop-blur-xl text-left group transition-all duration-300"
+            initial={{ opacity: 0, y: 26, scale: 0.98 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            transition={{ duration: 0.65, delay: 0.15, ease: 'easeOut' }}
+            className="lg:col-span-5"
           >
-            {/* Ambient Card Backlight Glow */}
-            <div className="absolute -inset-0.5 rounded-3xl bg-gradient-to-r from-[#2F6BFF]/20 via-[#00D4FF]/10 to-[#2F6BFF]/20 blur-xl opacity-50 group-hover:opacity-100 transition-opacity pointer-events-none" />
+            <div className="relative rounded-3xl bg-[#0D1321]/95 border border-[#1E293B] p-6 sm:p-7 shadow-2xl backdrop-blur-xl group hover:border-[#2F6BFF]/55 transition-colors">
+              <div className="absolute -inset-0.5 rounded-3xl bg-gradient-to-tr from-[#2F6BFF]/20 via-transparent to-[#00D4FF]/20 blur-xl opacity-60 group-hover:opacity-100 transition-opacity pointer-events-none" />
 
-            <div className="relative z-10">
-              {/* Card Top Meta: Badge & Technologies */}
-              <div className="flex flex-wrap items-center justify-between gap-3 mb-4 pb-3.5 border-b border-[#1E293B]/80">
-                <div className="flex items-center gap-2.5">
-                  <span className="px-3 py-1 rounded-md bg-[#2F6BFF]/15 border border-[#2F6BFF]/40 text-[11px] font-mono font-semibold text-[#00D4FF] uppercase tracking-wider">
-                    Main Featured Project
-                  </span>
-                  <span className="text-xs font-mono text-[#64748B]">
-                    Project 01
-                  </span>
-                </div>
-
-                {/* Exact Verified Technologies */}
-                <div className="flex flex-wrap items-center gap-1.5 text-xs font-mono text-[#94A3B8]">
-                  {ragProject.technologies.map((tech, idx) => (
-                    <span key={tech} className="flex items-center">
-                      <span className="text-[#F8FAFC] font-medium">{tech}</span>
-                      {idx < ragProject.technologies.length - 1 && (
-                        <span className="text-[#64748B] mx-1.5">&bull;</span>
-                      )}
+              <div className="relative z-10 space-y-5">
+                {/* Header */}
+                <div className="flex items-start justify-between gap-3 pb-4 border-b border-[#1E293B]/80">
+                  <div>
+                    <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-[#2F6BFF]/15 border border-[#2F6BFF]/40 text-[10px] font-mono font-semibold text-[#00D4FF] uppercase tracking-wider mb-2">
+                      <Sparkles className="w-3 h-3" />
+                      Featured RAG Build
                     </span>
-                  ))}
-                </div>
-              </div>
-
-              {/* Card Body: Title, Subtitle, Description & Actions */}
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-                {/* Info Column */}
-                <div className="lg:col-span-6 space-y-2.5">
-                  <h3 className="text-2xl sm:text-3xl font-extrabold text-[#F8FAFC] tracking-tight group-hover:text-[#00D4FF] transition-colors">
-                    {ragProject.title}
-                  </h3>
-                  <p className="text-xs sm:text-sm font-mono text-[#38BDF8]">
-                    {ragProject.subtitle}
-                  </p>
-                  <p className="text-xs sm:text-sm text-[#94A3B8] leading-relaxed">
-                    A RAG-powered application that processes documents, retrieves relevant information using a vector database, and generates context-aware responses.
-                  </p>
-
-                  {/* Actions */}
-                  <div className="flex flex-wrap items-center gap-3 pt-2">
-                    <button
-                      type="button"
-                      onClick={() => setSelectedProject(ragProject)}
-                      className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#2F6BFF] hover:bg-[#2557D6] text-white font-medium text-xs transition-all duration-200 shadow-md shadow-[#2F6BFF]/25 hover:shadow-[#2F6BFF]/35 group/btn"
-                    >
-                      <Sparkles className="w-3.5 h-3.5" />
-                      <span>View Project</span>
-                    </button>
-
-                    <a
-                      href={ragProject.githubUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#131B2E] hover:bg-[#1E293B] text-[#F8FAFC] font-medium text-xs border border-[#1E293B] hover:border-[#2F6BFF]/50 transition-all duration-200 group/git"
-                    >
-                      <Github className="w-3.5 h-3.5 text-[#94A3B8] group-hover/git:text-[#F8FAFC]" />
-                      <span>GitHub Repository</span>
-                      <ArrowRight className="w-3.5 h-3.5 text-[#00D4FF] group-hover/git:translate-x-1 transition-transform" />
-                    </a>
+                    <h2 className="text-xl sm:text-2xl font-bold text-[#F8FAFC]">
+                      RAG PDF Analyzer
+                    </h2>
+                    <p className="text-xs font-mono text-[#38BDF8] mt-0.5">
+                      End-to-End Document Intelligence Pipeline
+                    </p>
+                  </div>
+                  <div className="w-10 h-10 rounded-xl bg-[#131B2E] border border-[#1E293B] flex items-center justify-center text-[#00D4FF] shrink-0">
+                    <Search className="w-5 h-5" />
                   </div>
                 </div>
 
-                {/* Visual Representation Column: Animated RAG Pipeline */}
-                <div className="lg:col-span-6 rounded-2xl bg-[#070B14]/90 border border-[#1E293B] p-4 sm:p-5">
-                  <div className="flex items-center justify-between mb-3 text-[11px] font-mono text-[#64748B]">
+                {/* Live Animated 6-Stage Pipeline */}
+                <div className="rounded-2xl bg-[#070B14] border border-[#1E293B] p-4">
+                  <div className="flex items-center justify-between mb-3 text-[10px] font-mono text-[#64748B]">
                     <span className="flex items-center gap-1.5 text-[#00D4FF]">
                       <span className="w-1.5 h-1.5 rounded-full bg-[#00D4FF] animate-ping" />
-                      RAG Architecture Pipeline
+                      LIVE PIPELINE FLOW
                     </span>
-                    <span>6-Stage Flow</span>
+                    <span>Cosine Similarity</span>
                   </div>
 
-                  {/* 6 Stage Compact Visual Grid */}
                   <div className="grid grid-cols-3 gap-2">
                     {pipelineStages.map((stage, idx) => {
                       const Icon = stage.icon;
-                      const isHighlighted = activePipelineStep === idx;
+                      const isActive = activeStage === idx;
                       return (
                         <div
                           key={stage.id}
-                          className={`p-2.5 rounded-xl border transition-all duration-300 flex flex-col items-center text-center ${
-                            isHighlighted
+                          className={`p-2.5 rounded-xl border transition-all duration-300 text-center flex flex-col items-center ${
+                            isActive
                               ? 'bg-[#131B2E] border-[#2F6BFF] shadow-sm shadow-[#2F6BFF]/30'
                               : 'bg-[#0D1321] border-[#1E293B]/70'
                           }`}
                         >
                           <Icon
                             className="w-4 h-4 mb-1 transition-colors"
-                            style={{ color: isHighlighted ? '#00D4FF' : '#94A3B8' }}
+                            style={{ color: isActive ? '#00D4FF' : '#94A3B8' }}
                           />
-                          <span
-                            className={`text-[11px] font-mono font-medium leading-tight ${
-                              isHighlighted ? 'text-[#F8FAFC]' : 'text-[#64748B]'
-                            }`}
-                          >
+                          <div className={`text-[10px] font-mono font-semibold leading-tight ${isActive ? 'text-[#F8FAFC]' : 'text-[#94A3B8]'}`}>
                             {stage.name}
-                          </span>
+                          </div>
+                          <div className="text-[9px] font-mono text-[#64748B] mt-0.5">
+                            {stage.sub}
+                          </div>
                         </div>
                       );
                     })}
                   </div>
+                </div>
 
-                  <div className="mt-3 pt-2.5 border-t border-[#1E293B]/60 flex items-center justify-between text-[10px] font-mono text-[#64748B]">
-                    <span>Documents &rarr; Embeddings</span>
-                    <span className="text-[#00D4FF]">&rarr; Vector Search &rarr; Grounded Output</span>
-                  </div>
+                {/* Tech Stack Chips */}
+                <div className="flex flex-wrap gap-1.5">
+                  {ragStack.map((tech) => (
+                    <span
+                      key={tech}
+                      className="px-2.5 py-1 rounded-lg bg-[#070B14] border border-[#1E293B] text-[11px] font-mono text-[#F8FAFC]"
+                    >
+                      {tech}
+                    </span>
+                  ))}
+                </div>
+
+                {/* Card Actions */}
+                <div className="flex items-center justify-between pt-2 border-t border-[#1E293B]/80">
+                  <a
+                    href="#rag"
+                    onClick={(e) => scrollToSection(e, 'rag')}
+                    className="inline-flex items-center gap-1.5 text-xs font-medium text-[#00D4FF] hover:text-[#38BDF8] transition-colors"
+                  >
+                    <span>Explore architecture</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </a>
+                  <a
+                    href="https://github.com/bharadwajareddy07/RAG"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#131B2E] border border-[#1E293B] hover:border-[#2F6BFF]/50 text-xs font-mono text-[#F8FAFC] transition-colors"
+                  >
+                    <Github className="w-3.5 h-3.5" />
+                    <span>GitHub</span>
+                  </a>
                 </div>
               </div>
             </div>
           </motion.div>
-        </motion.div>
+        </div>
       </div>
 
-      {/* Subtle Scroll Indicator */}
+      {/* Scroll cue */}
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
-        transition={{ delay: 0.9, duration: 0.6 }}
-        className="mt-6 flex justify-center w-full z-10"
+        transition={{ delay: 0.7, duration: 0.5 }}
+        className="mt-10 flex justify-center w-full z-10"
       >
         <a
           href="#about"
           onClick={(e) => scrollToSection(e, 'about')}
-          className="flex flex-col items-center gap-1 text-[#64748B] hover:text-[#00D4FF] transition-colors text-xs font-mono group"
+          className="flex flex-col items-center gap-1 text-[#64748B] hover:text-[#00D4FF] transition-colors text-xs font-mono"
         >
           <span className="tracking-widest uppercase text-[10px]">Scroll Down</span>
-          <ChevronDown className="w-3.5 h-3.5 animate-bounce text-[#00D4FF]/70 group-hover:text-[#00D4FF]" />
+          <ChevronDown className="w-3.5 h-3.5 animate-bounce text-[#00D4FF]/70" />
         </a>
       </motion.div>
-
-      {/* Case Study Modal Triggered from Hero */}
-      <AnimatePresence>
-        {selectedProject && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 overflow-y-auto">
-            {/* Backdrop */}
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              onClick={() => setSelectedProject(null)}
-              className="fixed inset-0 bg-black/80 backdrop-blur-md"
-            />
-
-            {/* Modal Dialog */}
-            <motion.div
-              initial={{ opacity: 0, scale: 0.94, y: 20 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.94, y: 20 }}
-              transition={{ duration: 0.3, ease: 'easeOut' }}
-              className="relative w-full max-w-3xl rounded-3xl bg-[#0D1321] border border-[#1E293B] p-6 sm:p-8 shadow-2xl z-10 max-h-[90vh] overflow-y-auto text-left"
-            >
-              {/* Close Button */}
-              <button
-                type="button"
-                onClick={() => setSelectedProject(null)}
-                className="absolute top-6 right-6 p-2 rounded-xl bg-[#070B14] border border-[#1E293B] text-[#94A3B8] hover:text-[#F8FAFC] hover:border-[#2F6BFF]/40 transition-colors"
-                aria-label="Close modal"
-              >
-                <X className="w-5 h-5" />
-              </button>
-
-              {/* Modal Header */}
-              <div className="pr-12 mb-6">
-                <span className="px-3 py-1 rounded-md bg-[#131B2E] border border-[#2F6BFF]/40 text-xs font-mono text-[#00D4FF] mb-2 inline-block">
-                  {selectedProject.badge}
-                </span>
-                <h3 className="text-2xl sm:text-3xl font-bold text-[#F8FAFC]">
-                  {selectedProject.title}
-                </h3>
-                <p className="text-sm text-[#00D4FF] font-mono mt-1">
-                  {selectedProject.subtitle}
-                </p>
-              </div>
-
-              {/* Modal Body Sections */}
-              <div className="space-y-6 text-sm text-[#94A3B8]">
-                {/* 1. Problem & Solution Grid */}
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <div className="p-4 rounded-2xl bg-[#070B14] border border-[#1E293B]">
-                    <h4 className="text-xs font-mono uppercase text-[#38BDF8] mb-2 flex items-center gap-1.5">
-                      <ShieldCheck className="w-4 h-4" />
-                      The Problem
-                    </h4>
-                    <p className="text-xs leading-relaxed">
-                      {selectedProject.problem}
-                    </p>
-                  </div>
-
-                  <div className="p-4 rounded-2xl bg-[#070B14] border border-[#1E293B]">
-                    <h4 className="text-xs font-mono uppercase text-[#00D4FF] mb-2 flex items-center gap-1.5">
-                      <Layers className="w-4 h-4" />
-                      The Solution
-                    </h4>
-                    <p className="text-xs leading-relaxed">
-                      {selectedProject.solution}
-                    </p>
-                  </div>
-                </div>
-
-                {/* 2. Architecture */}
-                <div className="p-4 rounded-2xl bg-[#070B14] border border-[#1E293B]">
-                  <h4 className="text-xs font-mono uppercase text-[#F8FAFC] mb-2">
-                    Application Architecture
-                  </h4>
-                  <p className="text-xs font-mono text-[#00D4FF]">
-                    {selectedProject.architecture}
-                  </p>
-                </div>
-
-                {/* 3. Key Features */}
-                <div>
-                  <h4 className="text-xs font-mono uppercase text-[#64748B] mb-3">
-                    Implemented Features
-                  </h4>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                    {selectedProject.keyFeatures.map((feat) => (
-                      <div
-                        key={feat}
-                        className="flex items-start gap-2 p-2.5 rounded-xl bg-[#070B14] border border-[#1E293B] text-xs text-[#F8FAFC]"
-                      >
-                        <CheckCircle className="w-4 h-4 text-[#00D4FF] shrink-0 mt-0.5" />
-                        <span>{feat}</span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-
-                {/* 4. Technologies Used */}
-                <div>
-                  <h4 className="text-xs font-mono uppercase text-[#64748B] mb-2.5">
-                    Technologies
-                  </h4>
-                  <div className="flex flex-wrap gap-2">
-                    {selectedProject.technologies.map((tech) => (
-                      <span
-                        key={tech}
-                        className="px-3 py-1 rounded-lg bg-[#070B14] border border-[#1E293B] text-xs font-mono text-[#00D4FF]"
-                      >
-                        {tech}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-
-                {/* 5. Footer Actions */}
-                <div className="pt-4 border-t border-[#1E293B] flex items-center justify-end gap-3">
-                  <a
-                    href={selectedProject.githubUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#2F6BFF] hover:bg-[#2557D6] text-white font-medium text-xs transition-colors"
-                  >
-                    <Github className="w-4 h-4" />
-                    <span>View GitHub Repository</span>
-                    <ExternalLink className="w-3.5 h-3.5" />
-                  </a>
-                </div>
-              </div>
-            </motion.div>
-          </div>
-        )}
-      </AnimatePresence>
     </section>
   );
 };

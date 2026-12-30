@@ -95,7 +95,7 @@
     color: #0f172a !important;
   }
 
-  header, footer, nav, #home, #about, #skills, #rag, #projects, #contact, .no-print, button {
+  header, footer, nav, #home, #about, #experience, #projects, #skills, #rag, #education, #certifications, #github, #contact, .no-print, button {
     display: none !important;
   }
 

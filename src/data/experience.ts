@@ -1,61 +1,60 @@
 export interface ExperienceItem {
   id: string;
-  type: 'Project Engineering' | 'Hackathon Initiative' | 'Technical Development';
+  type: 'Industry Experience' | 'AI / RAG Engineering';
   role: string;
-  context: string;
+  company: string;
   period: string;
-  description: string;
+  location?: string;
+  summary: string;
   highlights: string[];
+  metrics: { label: string; value: string }[];
   techStack: string[];
+  githubUrl?: string;
 }
 
-export const practicalExperienceData: ExperienceItem[] = [
+export const experienceData: ExperienceItem[] = [
   {
-    id: 'exp-aqua-system',
-    type: 'Project Engineering',
-    role: 'Full-Stack Developer (Independent Project)',
-    context: 'Aqua Feed Management System',
-    period: '2024 - Present',
-    description:
-      'Engineered an end-to-end aquaculture operations platform solving complex data tracking for farm visits, feed distribution, and biological metric calculations.',
+    id: 'royals-marine',
+    type: 'Industry Experience',
+    role: 'Software Developer',
+    company: 'RoyalsMarine',
+    period: 'November 2026 – Present',
+    summary:
+      'Digitizing aquaculture operations through a centralized platform for farm management, pond records, and feed performance tracking.',
     highlights: [
-      'Architected responsive user interfaces in React & TypeScript with role-tailored dashboards for farm agents and owners.',
-      'Designed normalized PostgreSQL schema hosted on Supabase to track farmers, ponds, daily feed weights, and harvest timelines.',
-      'Constructed FastAPI endpoints to compute key biological ratios including FCR (Feed Conversion Ratio), ABW, and biomass estimations.',
-      'Implemented robust form validations and state management to handle offline-capable farm visit logs.'
+      'Digitizing aquaculture operations through a centralized platform for farm management, pond records, and feed performance tracking.',
+      'Connecting 4 user roles – Admin, ASM, Agent, and Dealer – through dedicated operational workflows.',
+      'Integrating 5 aquaculture performance indicators – FCR, ABW, biomass, mortality, and harvest – into a unified monitoring system.',
+      'Incorporating GPS-based farm visualization to connect geographical locations with digital farm records.'
     ],
-    techStack: ['React', 'TypeScript', 'FastAPI', 'PostgreSQL', 'Supabase', 'Tailwind CSS']
+    metrics: [
+      { label: 'User Roles', value: '4' },
+      { label: 'Core KPIs', value: '5' },
+      { label: 'Mapping', value: 'GPS' }
+    ],
+    techStack: ['React', 'JavaScript', 'APIs', 'SQL', 'GPS Visualization', 'Role Workflows']
   },
   {
-    id: 'exp-rag-system',
-    type: 'Project Engineering',
-    role: 'AI / LLM Systems Developer (Independent Project)',
-    context: 'RAG Document Intelligence Pipeline',
-    period: '2024',
-    description:
-      'Researched and implemented a complete Retrieval-Augmented Generation (RAG) system to perform grounded natural language reasoning over custom domain documents.',
+    id: 'rag-pdf-analyzer',
+    type: 'AI / RAG Engineering',
+    role: 'RAG PDF Analyzer',
+    company: 'Document Intelligence System',
+    period: 'End-to-End RAG Pipeline',
+    summary:
+      'Built a document intelligence application that transforms uploaded PDFs into queryable knowledge sources through an end-to-end Retrieval-Augmented Generation pipeline.',
     highlights: [
-      'Integrated LangChain document processing chains with recursive text splitting and semantic overlap mechanisms.',
-      'Implemented ChromaDB vector store indexing with high-dimensional text embeddings for fast similarity lookups.',
-      'Connected high-throughput Groq LLM inference for near instantaneous contextual response generation.',
-      'Benchmarked retrieval precision and reduced context dilution using targeted chunk size tuning.'
+      'Built a document intelligence application that transforms uploaded PDFs into queryable knowledge sources through an end-to-end Retrieval-Augmented Generation pipeline.',
+      'Engineered document processing with 500-token chunks and 200-token overlap to preserve contextual continuity.',
+      'Integrated 384-dimensional embeddings with Qdrant vector search using cosine similarity.'
     ],
-    techStack: ['Python', 'LangChain', 'ChromaDB', 'Groq API', 'Embeddings']
-  },
-  {
-    id: 'exp-sih-legal-metrology',
-    type: 'Hackathon Initiative',
-    role: 'Full-Stack & ML Contributor (Smart India Hackathon Focus)',
-    context: 'Legal Metrology Inspection & Compliance Platform',
-    period: '2024',
-    description:
-      'Collaborated on building a problem-focused digital inspection portal for the Legal Metrology domain to streamline verification compliance and geo-tagged field audits.',
-    highlights: [
-      'Developed frontend views with Next.js & TypeScript for verification officer schedules and inspection report submission.',
-      'Integrated GPS/map-based coordinates logging to verify physical inspection presence at vendor establishments.',
-      'Implemented automated compliance rule checks to flag equipment calibration discrepancies and generate audit-ready inspection certificates.',
-      'Delivered an interactive presentation and functional demo under tight problem-statement timelines.'
+    metrics: [
+      { label: 'Chunk Size', value: '500 tok' },
+      { label: 'Overlap', value: '200 tok' },
+      { label: 'Embeddings', value: '384-dim' }
     ],
-    techStack: ['Next.js', 'TypeScript', 'Python', 'ML', 'PostgreSQL', 'Map APIs']
+    techStack: ['Python', 'FastAPI', 'LlamaIndex', 'Qdrant', 'Groq', 'Inngest'],
+    githubUrl: 'https://github.com/bharadwajareddy07/RAG'
   }
 ];
+
+export const practicalExperienceData = experienceData;

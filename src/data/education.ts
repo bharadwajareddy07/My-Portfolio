@@ -2,30 +2,29 @@ export interface EducationItem {
   degree: string;
   fieldOfStudy: string;
   institution: string;
-  period: string;
-  location?: string;
-  relevantFocus?: string[];
+  location: string;
+  cgpa: string;
+  relevantFocus: string[];
   highlights: string[];
 }
 
 export const educationData: EducationItem[] = [
   {
-    degree: 'B.Tech — Computer Science and Engineering',
-    fieldOfStudy: 'Computer Science and Engineering',
-    institution: 'SRKR Engineering College',
-    period: '2025 – 2029',
-    location: 'Bhimavaram, Andhra Pradesh, India',
+    degree: 'B.Tech in Computer Science and Information Technology (CSIT)',
+    fieldOfStudy: 'Computer Science and Information Technology',
+    institution: 'Sagi Rama Krishnam Raju Engineering College',
+    location: 'Andhra Pradesh, India',
+    cgpa: '9.34 / 10',
     relevantFocus: [
-      'Programming',
-      'Web Development',
-      'APIs',
-      'RAG Architecture',
-      'Databases'
+      'Software Engineering',
+      'RAG & LLM Workflows',
+      'Full-Stack Development',
+      'APIs & Databases'
     ],
     highlights: [
-      'Relevant Focus: Programming, Web Development, APIs, RAG Architecture, and Databases.',
-      'Active focus on full-stack web architectures, applied AI/RAG pipelines, and problem-solving through practical software building.',
-      'Undergraduate actively preparing for software engineering and RAG application development opportunities.'
+      'Maintaining a strong academic record with a 9.34 / 10 CGPA.',
+      'Hands-on experience building full-stack web applications using Python, JavaScript, React, APIs, and SQL.',
+      'Actively seeking Software Engineering, RAG, and Full-Stack Development internship opportunities.'
     ]
   }
 ];

@@ -13,7 +13,7 @@ export const Contact: React.FC = () => {
   const [copiedPhone, setCopiedPhone] = useState(false);
 
   const directEmail = 'v.s.bharadwajareddy@gmail.com';
-  const directPhone = '9121006439';
+  const directPhone = '+91 9121006439';
   const linkedinUrl = 'https://www.linkedin.com/in/sai-bharadwajareddy-vanukuri-34180038b/';
   const githubUrl = 'https://github.com/bharadwajareddy07';
 
