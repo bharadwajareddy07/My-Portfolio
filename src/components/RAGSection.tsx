@@ -1,264 +1,119 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import {
-  FileText,
-  Layers,
-  Sparkles,
-  Cpu,
-  Database,
-  Search,
-  MessageSquare,
-  ArrowRight,
-  CheckCircle2,
-  Github,
-  Zap
-} from 'lucide-react';
+import { ArrowRight, ArrowUpRight } from 'lucide-react';
 
-interface RAGStep {
-  id: number;
-  title: string;
-  shortDesc: string;
-  fullDesc: string;
-  spec: string;
-  tool: string;
-  icon: React.ElementType;
-}
-
-const ragSteps: RAGStep[] = [
-  {
-    id: 1,
-    title: 'PDF Upload',
-    shortDesc: 'Ingestion Endpoint',
-    fullDesc: 'Uploaded PDF documents enter through a FastAPI backend endpoint and are queued for reliable, asynchronous document processing.',
-    spec: 'PDF → Text Stream',
-    tool: 'FastAPI',
-    icon: FileText
-  },
-  {
-    id: 2,
-    title: 'Orchestration',
-    shortDesc: 'Background Jobs',
-    fullDesc: 'Event-driven background workflows decouple PDF parsing and embedding generation so uploads remain responsive even for large documents.',
-    spec: 'Async Pipeline',
-    tool: 'Inngest',
-    icon: Zap
-  },
-  {
-    id: 3,
-    title: 'Chunking',
-    shortDesc: '500-Token Splits',
-    fullDesc: 'Documents are segmented into 500-token chunks with a 200-token overlap using LlamaIndex, preserving contextual continuity across boundaries.',
-    spec: '500 tok / 200 overlap',
-    tool: 'LlamaIndex',
-    icon: Layers
-  },
-  {
-    id: 4,
-    title: 'Embeddings',
-    shortDesc: '384-Dim Vectors',
-    fullDesc: 'Each chunk is converted into a dense 384-dimensional numerical vector capturing semantic meaning for accurate similarity matching.',
-    spec: '384-dimensional',
-    tool: 'Embedding Model',
-    icon: Sparkles
-  },
-  {
-    id: 5,
-    title: 'Vector Store',
-    shortDesc: 'Qdrant Indexing',
-    fullDesc: 'Vectors and document metadata are stored and indexed in Qdrant for fast nearest-neighbor retrieval across uploaded PDFs.',
-    spec: 'Indexed Vectors',
-    tool: 'Qdrant',
-    icon: Database
-  },
-  {
-    id: 6,
-    title: 'Retrieval',
-    shortDesc: 'Cosine Similarity',
-    fullDesc: 'Incoming user queries are embedded and matched against Qdrant vectors using cosine similarity to surface the most relevant source chunks.',
-    spec: 'Cosine Distance',
-    tool: 'Qdrant Search',
-    icon: Search
-  },
-  {
-    id: 7,
-    title: 'Inference',
-    shortDesc: 'Groq LLM Synthesis',
-    fullDesc: 'Top retrieved passages augment the user prompt and are sent to Groq for low-latency, context-grounded natural language generation.',
-    spec: 'Grounded Prompt',
-    tool: 'Groq',
-    icon: Cpu
-  },
-  {
-    id: 8,
-    title: 'Response',
-    shortDesc: 'Queryable Knowledge',
-    fullDesc: 'Users receive accurate, concise answers strictly anchored in their uploaded PDF documents—turning static files into queryable knowledge.',
-    spec: 'Source Grounded',
-    tool: 'RAG API',
-    icon: MessageSquare
-  }
-];
-
-const ragSpecs = [
-  { label: 'Chunk Size', value: '500 Tokens' },
-  { label: 'Chunk Overlap', value: '200 Tokens' },
-  { label: 'Embedding Dim', value: '384-dim' },
-  { label: 'Similarity Metric', value: 'Cosine' },
+const steps = [
+  { id: 1, title: 'PDF Upload', tool: 'FastAPI', spec: 'Ingestion', desc: 'Uploaded PDFs enter through a FastAPI backend endpoint and are queued for reliable, asynchronous processing.' },
+  { id: 2, title: 'Orchestration', tool: 'Inngest', spec: 'Async Jobs', desc: 'Event-driven background workflows decouple parsing and embedding so uploads stay fast and resilient.' },
+  { id: 3, title: 'Chunking', tool: 'LlamaIndex', spec: '500 / 200 tok', desc: 'Text is split into 500-token chunks with a 200-token overlap to preserve contextual continuity across boundaries.' },
+  { id: 4, title: 'Embeddings', tool: 'Vector Model', spec: '384-dim', desc: 'Each chunk is converted into a 384-dimensional dense vector representation capturing semantic meaning.' },
+  { id: 5, title: 'Vector Store', tool: 'Qdrant', spec: 'Indexed', desc: 'Vectors and metadata are stored in Qdrant for fast nearest-neighbor retrieval across uploaded documents.' },
+  { id: 6, title: 'Retrieval', tool: 'Qdrant Search', spec: 'Cosine', desc: 'User queries are embedded and matched against indexed chunks using cosine similarity.' },
+  { id: 7, title: 'Inference', tool: 'Groq', spec: 'LLM Synthesis', desc: 'Top retrieved passages augment the prompt and are sent to Groq for low-latency grounded generation.' },
+  { id: 8, title: 'Response', tool: 'RAG API', spec: 'Grounded', desc: 'Returns accurate, source-anchored answers turning static PDFs into queryable knowledge bases.' },
 ];
 
 export const RAGSection: React.FC = () => {
-  const [activeStep, setActiveStep] = useState<number>(3);
-  const currentStep = ragSteps.find((s) => s.id === activeStep) || ragSteps[0];
+  const [active, setActive] = useState<number>(3);
+  const current = steps.find((s) => s.id === active) || steps[0];
 
   return (
-    <section id="rag" className="py-24 px-4 sm:px-6 lg:px-8 relative bg-[#070B14] overflow-hidden">
-      <div className="absolute top-1/2 left-1/4 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-[#2F6BFF]/10 blur-[140px] rounded-full pointer-events-none" />
-      <div className="absolute top-1/3 right-1/4 w-80 h-80 bg-[#00D4FF]/8 blur-[120px] rounded-full pointer-events-none" />
-
-      <div className="max-w-7xl mx-auto relative z-10">
-        {/* Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-60px' }}
-          transition={{ duration: 0.6 }}
-          className="flex flex-col items-center text-center mb-14"
-        >
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#0D1321] border border-[#1E293B] text-xs font-mono text-[#00D4FF] mb-3">
-            <span>&lt;rag pdf analyzer /&gt;</span>
+    <section id="rag" className="py-24 bg-[#FAF9F6] border-b border-[#E7E5E4]/80">
+      <div className="section-container">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+          <div>
+            <span className="text-xs font-mono text-[#EA580C] tracking-wider uppercase">
+              05 / Architecture
+            </span>
+            <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-[#18181B] mt-2">
+              RAG PDF Pipeline
+            </h2>
           </div>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[#F8FAFC]">
-            RAG Architecture in Production
-          </h2>
-          <p className="mt-3 text-sm sm:text-base text-[#94A3B8] max-w-2xl leading-relaxed">
-            Interactive breakdown of my <span className="text-[#F8FAFC] font-medium">RAG PDF Analyzer</span> built with Python, FastAPI, LlamaIndex, Qdrant, Groq, and Inngest.
-          </p>
-          <div className="w-12 h-1 bg-[#2F6BFF] rounded-full mt-4" />
-        </motion.div>
 
-        {/* Key Technical Specs Row */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-8">
-          {ragSpecs.map((item) => (
-            <div
-              key={item.label}
-              className="rounded-2xl bg-[#0D1321] border border-[#1E293B] p-4 text-center"
-            >
-              <div className="text-lg sm:text-xl font-bold font-mono text-[#00D4FF]">
-                {item.value}
-              </div>
-              <div className="text-[11px] text-[#94A3B8] mt-0.5 uppercase font-mono tracking-wider">
-                {item.label}
-              </div>
+          <a
+            href="https://github.com/bharadwajareddy07/RAG"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 text-xs font-mono text-[#57534E] hover:text-[#18181B]"
+          >
+            <span>github.com/bharadwajareddy07/RAG</span>
+            <ArrowUpRight className="w-3.5 h-3.5" />
+          </a>
+        </div>
+
+        {/* Spec strip */}
+        <div className="grid grid-cols-2 md:grid-cols-4 border border-[#E7E5E4] rounded-2xl overflow-hidden bg-[#FFFFFF] mb-6 divide-y md:divide-y-0 md:divide-x divide-[#E7E5E4]">
+          {[
+            ['500 Tokens', 'Chunk Size'],
+            ['200 Tokens', 'Overlap'],
+            ['384-dim', 'Embeddings'],
+            ['Cosine', 'Similarity Metric'],
+          ].map(([val, label]) => (
+            <div key={label} className="p-5">
+              <div className="font-display text-xl font-bold text-[#18181B]">{val}</div>
+              <div className="text-[11px] font-mono text-[#78716C] mt-0.5">{label}</div>
             </div>
           ))}
         </div>
 
-        {/* Interactive Pipeline Card */}
-        <div className="rounded-3xl bg-[#0D1321] border border-[#1E293B] p-6 sm:p-10 shadow-2xl">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-[#1E293B]/80 mb-8">
-            <div>
-              <span className="text-xs font-mono uppercase tracking-wider text-[#64748B]">
-                End-to-End Document Intelligence
-              </span>
-              <h3 className="text-lg font-bold text-[#F8FAFC] mt-0.5">
-                8-Stage RAG PDF Pipeline
-              </h3>
-            </div>
-            <a
-              href="https://github.com/bharadwajareddy07/RAG"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 text-xs font-mono text-[#F8FAFC] bg-[#131B2E] hover:bg-[#1E293B] px-3.5 py-2 rounded-xl border border-[#2F6BFF]/35 transition-colors w-fit"
-            >
-              <Github className="w-3.5 h-3.5 text-[#00D4FF]" />
-              <span>View RAG Repository</span>
-            </a>
-          </div>
-
-          {/* Stepper Grid */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2.5 mb-8">
-            {ragSteps.map((step) => {
-              const isActive = activeStep === step.id;
-              const Icon = step.icon;
+        {/* Interactive step selector */}
+        <div className="bento-card overflow-hidden">
+          <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 border-b border-[#E7E5E4]">
+            {steps.map((step) => {
+              const isSelected = active === step.id;
               return (
                 <button
                   key={step.id}
                   type="button"
-                  onClick={() => setActiveStep(step.id)}
-                  className={`p-3 rounded-2xl text-left border transition-all relative flex flex-col justify-between min-h-[112px] cursor-pointer ${
-                    isActive
-                      ? 'bg-[#131B2E] border-[#2F6BFF] shadow-lg shadow-[#2F6BFF]/20 ring-1 ring-[#2F6BFF]'
-                      : 'bg-[#070B14] border-[#1E293B] hover:border-[#2F6BFF]/40'
+                  onClick={() => setActive(step.id)}
+                  className={`p-4 text-left border-b sm:border-r last:border-r-0 border-[#E7E5E4] transition-colors cursor-pointer ${
+                    isSelected
+                      ? 'bg-[#F4F2EE] text-[#18181B]'
+                      : 'text-[#78716C] hover:text-[#44403C] hover:bg-[#F5F3EF]'
                   }`}
                 >
-                  <div className="flex items-center justify-between w-full mb-2">
-                    <span className="text-[10px] font-mono text-[#64748B]">0{step.id}</span>
-                    <Icon className="w-4 h-4" style={{ color: isActive ? '#00D4FF' : '#94A3B8' }} />
+                  <div className={`text-[10px] font-mono mb-1.5 ${isSelected ? 'text-[#EA580C]' : ''}`}>
+                    0{step.id}
                   </div>
-                  <div>
-                    <div className={`text-xs font-bold leading-tight ${isActive ? 'text-[#00D4FF]' : 'text-[#F8FAFC]'}`}>
-                      {step.title}
-                    </div>
-                    <div className="text-[10px] text-[#64748B] font-mono mt-0.5 truncate">
-                      {step.tool}
-                    </div>
-                  </div>
-                  {isActive && (
-                    <motion.div
-                      layoutId="activeRAGBar"
-                      className="absolute bottom-0 left-2 right-2 h-0.5 bg-[#00D4FF] rounded-full"
-                    />
-                  )}
+                  <div className="text-xs font-medium leading-tight">{step.title}</div>
                 </button>
               );
             })}
           </div>
 
-          {/* Active Stage Details */}
           <AnimatePresence mode="wait">
             <motion.div
-              key={currentStep.id}
-              initial={{ opacity: 0, y: 10 }}
+              key={current.id}
+              initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -10 }}
-              transition={{ duration: 0.25 }}
-              className="rounded-2xl bg-[#070B14] border border-[#1E293B] p-6 sm:p-8"
+              exit={{ opacity: 0, y: -8 }}
+              transition={{ duration: 0.2 }}
+              className="p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6"
             >
-              <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-                <div className="space-y-3 max-w-2xl">
-                  <div className="flex flex-wrap items-center gap-2.5">
-                    <span className="px-3 py-1 rounded-md bg-[#131B2E] border border-[#2F6BFF]/40 text-xs font-mono text-[#00D4FF]">
-                      Stage 0{currentStep.id} &bull; {currentStep.tool}
-                    </span>
-                    <span className="px-2.5 py-1 rounded-md bg-[#0D1321] border border-[#1E293B] text-[11px] font-mono text-[#94A3B8]">
-                      {currentStep.spec}
-                    </span>
-                  </div>
-                  <h4 className="text-xl font-bold text-[#F8FAFC]">
-                    {currentStep.title} — {currentStep.shortDesc}
-                  </h4>
-                  <p className="text-sm sm:text-base text-[#94A3B8] leading-relaxed">
-                    {currentStep.fullDesc}
-                  </p>
+              <div className="space-y-2.5 max-w-2xl">
+                <div className="flex flex-wrap items-center gap-2 text-xs font-mono">
+                  <span className="text-[#EA580C]">Stage 0{current.id}</span>
+                  <span className="text-[#D6D3D1]">/</span>
+                  <span className="text-[#18181B]">{current.tool}</span>
+                  <span className="text-[#D6D3D1]">/</span>
+                  <span className="text-[#78716C]">{current.spec}</span>
                 </div>
-
-                <button
-                  type="button"
-                  onClick={() => setActiveStep((prev) => (prev % ragSteps.length) + 1)}
-                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#131B2E] hover:bg-[#1E293B] text-[#F8FAFC] text-xs font-medium border border-[#1E293B] hover:border-[#2F6BFF]/40 transition-colors shrink-0 cursor-pointer"
-                >
-                  <span>Next Stage ({activeStep === 8 ? '01' : `0${activeStep + 1}`})</span>
-                  <ArrowRight className="w-3.5 h-3.5 text-[#00D4FF]" />
-                </button>
+                <h3 className="font-display text-2xl font-semibold text-[#18181B]">
+                  {current.title}
+                </h3>
+                <p className="text-sm text-[#57534E] leading-relaxed">
+                  {current.desc}
+                </p>
               </div>
 
-              <div className="mt-6 pt-5 border-t border-[#1E293B]/80 flex flex-wrap items-center justify-between gap-4 text-xs font-mono text-[#64748B]">
-                <div className="flex items-center gap-2 text-[#94A3B8]">
-                  <CheckCircle2 className="w-4 h-4 text-[#2F6BFF]" />
-                  <span>Python &bull; FastAPI &bull; LlamaIndex &bull; Qdrant &bull; Groq &bull; Inngest</span>
-                </div>
-                <span className="text-[#00D4FF]">500-token chunks &bull; 200-token overlap</span>
-              </div>
+              <button
+                type="button"
+                onClick={() => setActive((prev) => (prev % steps.length) + 1)}
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-[#E7E5E4] hover:border-[#A8A29E] text-xs font-mono text-[#18181B] shrink-0 cursor-pointer"
+              >
+                <span>Next</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </button>
             </motion.div>
           </AnimatePresence>
         </div>

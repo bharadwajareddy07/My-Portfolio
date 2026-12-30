@@ -15,9 +15,8 @@ import { Footer } from './components/Footer';
 
 export const App: React.FC = () => {
   return (
-    <div className="min-h-screen bg-[#070B14] text-[#F8FAFC] selection:bg-[#2F6BFF]/30 selection:text-[#00D4FF]">
+    <div className="min-h-screen bg-[#FAF9F6] text-[#18181B] selection:bg-[#EA580C]/25 selection:text-[#9A3412]">
       <Navbar />
-
       <main>
         <Hero />
         <About />
@@ -31,7 +30,6 @@ export const App: React.FC = () => {
         <ResumeCTA />
         <Contact />
       </main>
-
       <Footer />
     </div>
   );

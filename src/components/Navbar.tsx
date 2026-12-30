@@ -1,13 +1,8 @@
 import React, { useState, useEffect } from 'react';
-import { Menu, X, FileDown } from 'lucide-react';
+import { Menu, X, ArrowUpRight } from 'lucide-react';
 import { ResumeModal } from './ResumeModal';
 
-interface NavItem {
-  name: string;
-  href: string;
-}
-
-const navItems: NavItem[] = [
+const navItems = [
   { name: 'About', href: '#about' },
   { name: 'Experience', href: '#experience' },
   { name: 'Projects', href: '#projects' },
@@ -25,20 +20,17 @@ export const Navbar: React.FC = () => {
 
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20);
-
-      const sections = ['home', ...navItems.map((item) => item.href.substring(1))];
-      const scrollPosition = window.scrollY + 140;
-
+      setIsScrolled(window.scrollY > 16);
+      const sections = ['home', ...navItems.map((i) => i.href.slice(1))];
+      const y = window.scrollY + 140;
       for (let i = sections.length - 1; i >= 0; i--) {
         const el = document.getElementById(sections[i]);
-        if (el && scrollPosition >= el.offsetTop) {
+        if (el && y >= el.offsetTop) {
           setActiveSection(sections[i]);
           break;
         }
       }
     };
-
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
@@ -46,139 +38,103 @@ export const Navbar: React.FC = () => {
   const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
     e.preventDefault();
     setMobileMenuOpen(false);
-    const target = document.querySelector(href);
-    if (target) {
-      target.scrollIntoView({ behavior: 'smooth' });
-    }
+    document.querySelector(href)?.scrollIntoView({ behavior: 'smooth' });
   };
 
   return (
     <>
       <header
-        className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${
+        className={`fixed top-0 left-0 right-0 z-40 transition-all duration-200 ${
           isScrolled
-            ? 'bg-[#070B14]/90 backdrop-blur-md border-b border-[#1E293B] shadow-lg shadow-black/30 py-3'
-            : 'bg-transparent py-5'
+            ? 'bg-[#FAF9F6]/90 backdrop-blur-md border-b border-[#E7E5E4]'
+            : 'bg-transparent border-b border-transparent'
         }`}
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between gap-4">
-            {/* Brand */}
-            <a
-              href="#home"
-              onClick={(e) => handleNavClick(e, '#home')}
-              className="flex items-center gap-2.5 group focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2F6BFF] rounded-lg p-1 shrink-0"
+        <div className="section-container h-16 flex items-center justify-between">
+          {/* Monogram */}
+          <a
+            href="#home"
+            onClick={(e) => handleNavClick(e, '#home')}
+            className="flex items-center gap-2.5 group"
+          >
+            <span className="font-mono font-semibold text-sm tracking-tight text-[#18181B]">
+              VSB<span className="text-[#EA580C]">.</span>
+            </span>
+            <span className="hidden sm:inline text-xs text-[#78716C] font-mono">
+              / bharadwaja reddy
+            </span>
+          </a>
+
+          {/* Desktop Links */}
+          <nav className="hidden lg:flex items-center gap-6">
+            {navItems.map((item) => {
+              const isActive = activeSection === item.href.slice(1);
+              return (
+                <a
+                  key={item.name}
+                  href={item.href}
+                  onClick={(e) => handleNavClick(e, item.href)}
+                  className={`text-xs font-medium transition-colors ${
+                    isActive
+                      ? 'text-[#18181B]'
+                      : 'text-[#57534E] hover:text-[#18181B]'
+                  }`}
+                >
+                  {item.name}
+                </a>
+              );
+            })}
+          </nav>
+
+          {/* Actions */}
+          <div className="flex items-center gap-2.5">
+            <button
+              type="button"
+              onClick={() => setIsResumeModalOpen(true)}
+              className="hidden sm:inline-flex items-center gap-1 px-3.5 py-1.5 rounded-full bg-[#18181B] hover:bg-[#292524] text-[#FAF9F6] text-xs font-semibold transition-colors cursor-pointer"
             >
-              <div className="w-8 h-8 rounded-lg bg-[#0D1321] border border-[#1E293B] overflow-hidden flex-shrink-0 group-hover:border-[#2F6BFF]/60 transition-colors shadow-sm">
-                <img
-                  src="/profile.jpg"
-                  alt="Vanukuri Sai Bharadwaja Reddy"
-                  className="w-full h-full object-cover"
-                />
-              </div>
-              <div className="flex flex-col">
-                <span className="font-semibold tracking-tight text-[#F8FAFC] text-sm group-hover:text-[#00D4FF] transition-colors leading-tight">
-                  Bharadwaja Reddy
-                </span>
-                <span className="text-[10px] text-[#94A3B8] font-mono leading-none">
-                  Software &amp; RAG Dev
-                </span>
-              </div>
-            </a>
+              <span>Resume</span>
+              <ArrowUpRight className="w-3.5 h-3.5" />
+            </button>
 
-            {/* Desktop Navigation */}
-            <nav className="hidden lg:flex items-center gap-1 bg-[#0D1321]/75 border border-[#1E293B]/80 rounded-full px-2.5 py-1.5 backdrop-blur-sm shadow-inner">
-              {navItems.map((item) => {
-                const isActive = activeSection === item.href.substring(1);
-                return (
-                  <a
-                    key={item.name}
-                    href={item.href}
-                    onClick={(e) => handleNavClick(e, item.href)}
-                    className={`px-3 py-1.5 text-xs font-medium rounded-full transition-all duration-200 ${
-                      isActive
-                        ? 'text-[#F8FAFC] bg-[#1E293B] shadow-sm'
-                        : 'text-[#94A3B8] hover:text-[#F8FAFC] hover:bg-white/[0.04]'
-                    }`}
-                  >
-                    {item.name}
-                  </a>
-                );
-              })}
-            </nav>
-
-            {/* Desktop Resume CTA */}
-            <div className="hidden lg:flex items-center gap-2.5 shrink-0">
-              <button
-                type="button"
-                onClick={() => setIsResumeModalOpen(true)}
-                className="inline-flex items-center gap-1.5 text-xs font-semibold px-3.5 py-2 rounded-lg bg-[#2F6BFF] hover:bg-[#2557D6] text-white transition-all duration-200 shadow-sm shadow-[#2F6BFF]/25 cursor-pointer"
-                title="View Resume"
-              >
-                <FileDown className="w-3.5 h-3.5" />
-                <span>Resume</span>
-              </button>
-            </div>
-
-            {/* Mobile Controls */}
-            <div className="lg:hidden flex items-center gap-2">
-              <button
-                type="button"
-                onClick={() => setIsResumeModalOpen(true)}
-                className="p-2 rounded-lg bg-[#0D1321] border border-[#1E293B] text-[#F8FAFC] cursor-pointer"
-                aria-label="View Resume"
-                title="View Resume"
-              >
-                <FileDown className="w-4 h-4 text-[#00D4FF]" />
-              </button>
-              <button
-                type="button"
-                onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                className="p-2 rounded-lg bg-[#0D1321] border border-[#1E293B] text-[#94A3B8] hover:text-[#F8FAFC] focus:outline-none focus:ring-2 focus:ring-[#2F6BFF]"
-                aria-label="Toggle navigation menu"
-                aria-expanded={mobileMenuOpen}
-              >
-                {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-              </button>
-            </div>
+            <button
+              type="button"
+              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              className="lg:hidden p-2 rounded-lg border border-[#E7E5E4] text-[#57534E] hover:text-[#18181B]"
+              aria-label="Toggle navigation menu"
+            >
+              {mobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
+            </button>
           </div>
         </div>
 
         {/* Mobile Drawer */}
         {mobileMenuOpen && (
-          <div className="lg:hidden bg-[#070B14]/98 backdrop-blur-xl border-b border-[#1E293B] px-4 pt-3 pb-6 mt-2">
-            <div className="flex flex-col gap-1">
-              {navItems.map((item) => {
-                const isActive = activeSection === item.href.substring(1);
-                return (
-                  <a
-                    key={item.name}
-                    href={item.href}
-                    onClick={(e) => handleNavClick(e, item.href)}
-                    className={`px-3.5 py-2.5 rounded-lg text-sm font-medium transition-colors ${
-                      isActive
-                        ? 'bg-[#1E293B] text-[#00D4FF]'
-                        : 'text-[#94A3B8] hover:text-[#F8FAFC] hover:bg-white/[0.04]'
-                    }`}
-                  >
-                    {item.name}
-                  </a>
-                );
-              })}
-              <div className="pt-3 border-t border-[#1E293B] mt-2">
-                <button
-                  type="button"
-                  onClick={() => {
-                    setMobileMenuOpen(false);
-                    setIsResumeModalOpen(true);
-                  }}
-                  className="flex items-center justify-center gap-2 w-full py-2.5 text-xs font-semibold rounded-lg bg-[#2F6BFF] text-white hover:bg-[#2557D6] transition-colors cursor-pointer"
-                >
-                  <FileDown className="w-4 h-4" />
-                  View Full Resume
-                </button>
-              </div>
-            </div>
+          <div className="lg:hidden bg-[#FAF9F6] border-b border-[#E7E5E4] px-5 py-4 space-y-1">
+            {navItems.map((item) => (
+              <a
+                key={item.name}
+                href={item.href}
+                onClick={(e) => handleNavClick(e, item.href)}
+                className={`block py-2 text-sm font-medium ${
+                  activeSection === item.href.slice(1)
+                    ? 'text-[#EA580C]'
+                    : 'text-[#57534E] hover:text-[#18181B]'
+                }`}
+              >
+                {item.name}
+              </a>
+            ))}
+            <button
+              type="button"
+              onClick={() => {
+                setMobileMenuOpen(false);
+                setIsResumeModalOpen(true);
+              }}
+              className="mt-3 w-full py-2.5 rounded-full bg-[#18181B] text-[#FAF9F6] text-xs font-semibold"
+            >
+              Open Resume
+            </button>
           </div>
         )}
       </header>
