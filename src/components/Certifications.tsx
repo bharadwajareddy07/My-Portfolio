@@ -4,13 +4,13 @@ import { certificationsData } from '../data/certifications';
 
 export const Certifications: React.FC = () => {
   return (
-    <section id="certifications" className="py-24 bg-[#FAF9F6] border-b border-[#E7E5E4]/80">
+    <section id="certifications" className="section-spacing bg-[#FAF9F6] border-b border-[#E7E5E4]">
       <div className="section-container">
-        <div className="mb-12">
+        <div className="mb-8 sm:mb-10">
           <span className="text-xs font-mono text-[#EA580C] tracking-wider uppercase">
             07 / Certifications
           </span>
-          <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-[#18181B] mt-2">
+          <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-[#18181B] mt-2">
             Achievements &amp; Credentials
           </h2>
         </div>

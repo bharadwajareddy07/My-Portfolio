@@ -4,13 +4,13 @@ import { skillCategories } from '../data/skills';
 
 export const Skills: React.FC = () => {
   return (
-    <section id="skills" className="py-24 bg-[#FAF9F6] border-b border-[#E7E5E4]/80">
+    <section id="skills" className="section-spacing bg-[#FAF9F6] border-b border-[#E7E5E4]">
       <div className="section-container">
-        <div className="mb-14">
+        <div className="mb-8 sm:mb-8 sm:mb-10">
           <span className="text-xs font-mono text-[#EA580C] tracking-wider uppercase">
             04 / Skills
           </span>
-          <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-[#18181B] mt-2">
+          <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-[#18181B] mt-2">
             Technical Stack
           </h2>
         </div>
@@ -23,7 +23,7 @@ export const Skills: React.FC = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '-40px' }}
               transition={{ duration: 0.45, delay: idx * 0.08 }}
-              className="bento-card p-6 sm:p-7 flex flex-col justify-between"
+              className="bento-card p-5 sm:p-6 flex flex-col justify-between"
             >
               <div>
                 <div className="flex items-center justify-between mb-3">

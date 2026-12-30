@@ -24,16 +24,16 @@ export const Contact: React.FC = () => {
   };
 
   return (
-    <section id="contact" className="py-24 bg-[#FAF9F6]">
+    <section id="contact" className="section-spacing bg-[#FAF9F6]">
       <div className="section-container">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
           {/* Left editorial callout */}
-          <div className="lg:col-span-6 space-y-6">
+          <div className="lg:col-span-6 space-y-5">
             <div>
               <span className="text-xs font-mono text-[#EA580C] tracking-wider uppercase">
                 10 / Contact
               </span>
-              <h2 className="font-display text-4xl sm:text-5xl font-bold tracking-tight text-[#18181B] mt-2 leading-tight">
+              <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[#18181B] mt-1.5 leading-tight">
                 Let&apos;s build something useful<span className="text-[#EA580C]">.</span>
               </h2>
             </div>
@@ -91,7 +91,7 @@ export const Contact: React.FC = () => {
           </div>
 
           {/* Right minimal form */}
-          <div className="lg:col-span-6 bento-card p-6 sm:p-8">
+          <div className="lg:col-span-6 bento-card p-5 sm:p-8">
             <form onSubmit={handleSubmit} className="space-y-4">
               {sent && (
                 <div className="p-3 rounded-lg bg-[#EA580C]/10 border border-[#EA580C]/30 text-xs text-[#C2410C]">
@@ -142,7 +142,7 @@ export const Contact: React.FC = () => {
               </div>
               <button
                 type="submit"
-                className="w-full inline-flex items-center justify-center gap-2 py-2.5 rounded-full bg-[#18181B] hover:bg-[#292524] text-[#FAF9F6] text-sm font-semibold transition-colors cursor-pointer"
+                className="w-full inline-flex items-center justify-center gap-2 py-3 sm:py-2.5 rounded-full bg-[#18181B] hover:bg-[#292524] text-[#FAF9F6] text-sm font-semibold transition-colors cursor-pointer"
               >
                 <Send className="w-3.5 h-3.5" />
                 <span>Send Message</span>

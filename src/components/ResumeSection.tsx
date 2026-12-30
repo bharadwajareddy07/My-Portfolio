@@ -18,14 +18,14 @@ export const ResumeSection: React.FC = () => {
   };
 
   return (
-    <section id="resume" className="py-24 bg-[#FAF9F6] border-b border-[#E7E5E4]/80">
+    <section id="resume" className="section-spacing bg-[#FAF9F6] border-b border-[#E7E5E4]">
       <div className="section-container">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10 no-print">
           <div>
             <span className="text-xs font-mono text-[#EA580C] tracking-wider uppercase">
               09 / Resume
             </span>
-            <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-[#18181B] mt-2">
+            <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-[#18181B] mt-2">
               Curriculum Vitae
             </h2>
           </div>
@@ -51,7 +51,7 @@ export const ResumeSection: React.FC = () => {
           </div>
         </div>
 
-        <div id="printable-resume" className="bento-card p-6 sm:p-10 space-y-8">
+        <div id="printable-resume" className="bento-card p-5 sm:p-8 lg:p-10 space-y-8">
           <div className="pb-6 border-b border-[#E7E5E4] flex flex-col md:flex-row md:items-end justify-between gap-4">
             <div>
               <h3 className="font-display text-2xl sm:text-3xl font-bold text-[#18181B]">
@@ -75,7 +75,7 @@ export const ResumeSection: React.FC = () => {
                 onClick={() => copy(email, 'email')}
                 className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#F4F2EE] border border-[#E7E5E4] text-[#18181B] cursor-pointer"
               >
-                <span>{email}</span>
+                <span className="truncate max-w-[200px] sm:max-w-none">{email}</span>
                 {copied === 'email' ? <Check className="w-3 h-3 text-[#EA580C]" /> : <Copy className="w-3 h-3 text-[#78716C]" />}
               </button>
             </div>
