@@ -9,7 +9,7 @@
 
   html {
     scroll-behavior: smooth;
-    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
     background-color: #FAF9F6;
   }
 
@@ -20,9 +20,8 @@
   }
 
   h1, h2, h3, h4 {
-    font-family: 'Instrument Serif', Georgia, serif;
-    font-weight: 400;
-    letter-spacing: -0.015em;
+    font-family: 'Bricolage Grotesque', 'DM Sans', system-ui, sans-serif;
+    letter-spacing: -0.025em;
   }
 
   ::-webkit-scrollbar {
@@ -73,6 +72,11 @@
   .no-scrollbar {
     -ms-overflow-style: none;
     scrollbar-width: none;
+  }
+
+  .perspective-stage {
+    perspective: 1200px;
+    transform-style: preserve-3d;
   }
 
   .bento-card {
