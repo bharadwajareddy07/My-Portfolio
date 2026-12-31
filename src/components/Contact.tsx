@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Sparkles, Copy, Check, BadgeCheck, Users, Database, Zap } from 'lucide-react';
+import { Copy, Check, BadgeCheck, Users, Database, Zap } from 'lucide-react';
 import { certificationsData } from '../data/certifications';
 
 export const Contact: React.FC = () => {
@@ -120,8 +120,12 @@ export const Contact: React.FC = () => {
 
           {/* Deep Purple Card: Impact */}
           <div className="p-6 sm:p-8 text-white bg-gradient-to-br from-[#6800c9] to-[#8826e9] flex flex-col justify-center space-y-3.5">
-            <div className="w-12 h-12 rounded-full bg-white/20 flex items-center justify-center shadow-sm">
-              <Sparkles className="w-6 h-6 text-white" />
+            <div className="w-14 h-14 rounded-full bg-white p-1 flex items-center justify-center shadow-md overflow-hidden">
+              <img
+                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRMR2oUuqLTngiwRPLWfjUcroEvMKVB36HIpA5E2kHa32cQoJBVDJNSXcMY&s=10"
+                alt="Key Metrics Symbol"
+                className="w-full h-full object-contain rounded-full"
+              />
             </div>
             <h4 className="no-highlight font-bold text-lg text-white">Key Metrics</h4>
             <ul className="space-y-2 text-[13px] text-white/95 leading-relaxed">
