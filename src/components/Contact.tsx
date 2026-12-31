@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { GraduationCap, Award, Sparkles, Copy, Check } from 'lucide-react';
+import { Award, Sparkles, Copy, Check } from 'lucide-react';
 import { certificationsData } from '../data/certifications';
 
 export const Contact: React.FC = () => {
@@ -80,8 +80,12 @@ export const Contact: React.FC = () => {
             {/* Tall Purple Card: Profile & Education */}
             <div className="sm:row-span-2 rounded-xl p-6 text-white bg-gradient-to-br from-[#8a2be2] to-[#aa5ff5] flex flex-col justify-between gap-6">
               <div className="space-y-4">
-                <div className="w-12 h-12 rounded-full bg-white/15 flex items-center justify-center">
-                  <GraduationCap className="w-6 h-6 text-white" />
+                <div className="w-16 h-16 rounded-full bg-white p-1.5 shadow-md flex items-center justify-center overflow-hidden">
+                  <img
+                    src="https://www.srkrec.ac.in/assets/images/logo/srkr-emblem.webp"
+                    alt="SRKR Engineering College Emblem"
+                    className="w-full h-full object-contain"
+                  />
                 </div>
                 <p className="text-sm leading-relaxed text-white/95">
                   B.Tech CSIT undergraduate focused on software development. Hands-on experience building web applications using Python, JavaScript, React, APIs, SQL, and end-to-end RAG workflows.
