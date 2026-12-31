@@ -1,93 +1,93 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Github, Linkedin, Mail, FileText, Code2 } from 'lucide-react';
+import { ArrowDown, Github, Linkedin } from 'lucide-react';
 
-const featuredLinks = [
-  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/sai-bharadwajareddy-vanukuri-34180038b/', icon: Linkedin },
-  { label: 'GitHub', href: 'https://github.com/bharadwajareddy07', icon: Github },
-  { label: 'Email', href: 'mailto:v.s.bharadwajareddy@gmail.com', icon: Mail },
-  { label: 'Resume', href: '/resume.pdf', icon: FileText },
-  { label: 'RAG Repo', href: 'https://github.com/bharadwajareddy07/RAG', icon: Code2 },
+const featuredItems = [
+  { label: 'GitHub', href: 'https://github.com/bharadwajareddy07', style: 'font-mono font-bold tracking-tight' },
+  { label: 'RoyalsMarine', href: '#experience', style: 'font-sans font-extrabold tracking-tight text-sm sm:text-base' },
+  { label: 'scaler.', href: '#experience', style: 'font-sans font-medium tracking-tight text-base sm:text-lg' },
+  { label: 'LetsUpgrade', href: '#experience', style: 'font-sans font-bold tracking-tight text-sm sm:text-base' },
+  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/sai-bharadwajareddy-vanukuri-34180038b/', style: 'font-mono font-semibold tracking-tight' },
 ];
 
 export const Hero: React.FC = () => {
   return (
     <section
       id="home"
-      className="relative min-h-[92vh] sm:min-h-screen flex flex-col items-center justify-center text-center px-5 sm:px-8 pt-24 pb-12 overflow-hidden"
+      className="relative min-h-screen w-full flex flex-col items-center justify-between text-center px-5 sm:px-8 pt-28 pb-9 overflow-hidden bg-[#0b131a]"
     >
-      {/* Radial-masked atmospheric backdrop (like hero-bg.png) */}
+      {/* Bespoke 3D Matte Cubes + Glowing Amber Orb Background */}
+      <img
+        src="/hero-cubes.jpg"
+        alt=""
+        aria-hidden="true"
+        className="pointer-events-none select-none absolute inset-0 w-full h-full object-cover object-center opacity-95"
+      />
+
+      {/* Subtle top & bottom dark vignette so navbar and next section blend seamlessly */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 flex items-center justify-center overflow-hidden"
-      >
-        <div
-          className="w-[340px] h-[340px] sm:w-[580px] sm:h-[580px] rounded-full opacity-55"
-          style={{
-            background:
-              'radial-gradient(circle at 38% 38%, rgba(139,233,253,0.22), rgba(124,92,255,0.26) 42%, rgba(255,150,80,0.16) 68%, transparent 78%)',
-            filter: 'blur(38px)',
-          }}
-        />
-        <div
-          className="absolute w-[240px] h-[240px] sm:w-[390px] sm:h-[390px] rounded-3xl border border-white/[0.06] rotate-12"
-          style={{
-            background:
-              'linear-gradient(135deg, rgba(124,92,255,0.08), rgba(139,233,253,0.03) 50%, rgba(255,150,80,0.06))',
-            maskImage: 'radial-gradient(ellipse 60% 60% at center, black 30%, transparent 100%)',
-            WebkitMaskImage: 'radial-gradient(ellipse 60% 60% at center, black 30%, transparent 100%)',
-          }}
-        />
-      </div>
+        className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#09131b]/55 via-transparent to-[#0d0d0d]"
+      />
 
-      {/* Main Title */}
+      {/* Top spacer for vertical centering */}
+      <div className="h-4 sm:h-10 relative z-10" />
+
+      {/* Center Hero Title matching TAMAL SEN */}
       <motion.div
-        initial={{ opacity: 0, y: 20 }}
+        initial={{ opacity: 0, y: 18 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.7 }}
-        className="relative z-10 max-w-5xl mx-auto"
+        transition={{ duration: 0.7, ease: 'easeOut' }}
+        className="relative z-10 max-w-6xl mx-auto px-2"
       >
-        <h1 className="font-sans font-bold tracking-[0.04em] leading-[1.08] text-[2.8rem] sm:text-6xl md:text-7xl lg:text-[6.2vw] bg-gradient-to-br from-[#e6e6e8] to-[#b5b4b8] bg-clip-text text-transparent">
-          Hi! I&apos;m Bharadwaj
+        <h1 className="font-sans font-bold uppercase text-white tracking-[0.06em] leading-none text-[clamp(3rem,10.5vw,8.75rem)] drop-shadow-[0_6px_30px_rgba(0,0,0,0.45)]">
+          SAI BHARADWAJ
         </h1>
-        <p className="mt-5 sm:mt-6 font-sans text-xs sm:text-base md:text-lg tracking-[0.26em] text-[#cfcfcf] uppercase">
-          Software Developer | RAG &amp; Full-Stack.
+
+        <p className="mt-4 sm:mt-5 font-mono text-[11px] sm:text-sm md:text-[17px] tracking-[0.26em] text-white/95 uppercase drop-shadow-[0_2px_12px_rgba(0,0,0,0.6)]">
+          Software Developer, RAG &amp; Full-Stack Engineer.
         </p>
       </motion.div>
 
-      {/* AS FEATURED IN strip (grayscale -> vibrant hover like NikCodez) */}
-      <div className="relative z-10 mt-14 sm:mt-20 flex flex-col items-center gap-4 group">
-        <p className="font-mono text-xs sm:text-sm tracking-[0.28em] text-white/75 group-hover:text-white transition-colors uppercase">
-          As Featured In
+      {/* Bottom Featured Bar + Pill Scroll Indicator */}
+      <motion.div
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ delay: 0.3, duration: 0.6 }}
+        className="relative z-10 w-full max-w-5xl mx-auto flex flex-col items-center gap-5 sm:gap-6 mt-12"
+      >
+        <p className="font-mono text-[11px] sm:text-xs tracking-[0.26em] text-white/40 uppercase">
+          Experience &amp; Featured
         </p>
-        <div className="flex flex-wrap items-center justify-center gap-5 sm:gap-9 transition-all duration-300 opacity-75 group-hover:opacity-100">
-          {featuredLinks.map((item) => {
-            const Icon = item.icon;
+
+        <div className="flex flex-wrap items-center justify-center gap-x-6 sm:gap-x-12 gap-y-3 text-white/45">
+          {featuredItems.map((item) => {
+            const isExternal = item.href.startsWith('http');
             return (
               <a
                 key={item.label}
                 href={item.href}
-                target={item.href.startsWith('http') || item.href.endsWith('.pdf') ? '_blank' : undefined}
-                rel={item.href.startsWith('http') || item.href.endsWith('.pdf') ? 'noopener noreferrer' : undefined}
-                className="flex flex-col items-center gap-1.5 text-[#a1a1aa] hover:text-[#8be9fd] hover:scale-110 transition-all duration-200"
-                title={item.label}
+                target={isExternal ? '_blank' : undefined}
+                rel={isExternal ? 'noopener noreferrer' : undefined}
+                className={`inline-flex items-center gap-1.5 hover:text-white transition-colors ${item.style}`}
               >
-                <Icon className="w-6 h-6 sm:w-7 sm:h-7" strokeWidth={1.7} />
-                <span className="font-mono text-[9px] tracking-wider uppercase">{item.label}</span>
+                {item.label === 'GitHub' && <Github className="w-4 h-4" />}
+                {item.label === 'LinkedIn' && <Linkedin className="w-4 h-4" />}
+                <span>{item.label}</span>
               </a>
             );
           })}
         </div>
-      </div>
 
-      {/* Mouse Scroll Indicator */}
-      <a
-        href="#expertise"
-        aria-label="Scroll to My Expertise"
-        className="relative z-10 mt-12 sm:mt-16 w-10 h-14 rounded-[20px] border-2 border-white/55 flex justify-center pt-2 hover:border-[#8be9fd] transition-colors"
-      >
-        <span className="scroll-wheel-dot w-1.5 h-2.5 rounded-full bg-white" />
-      </a>
+        {/* Exact pill scroll indicator with purple downward arrow */}
+        <a
+          href="#expertise"
+          aria-label="Scroll to Expertise"
+          className="mt-1 w-9 h-14 rounded-full border border-white/80 flex items-end justify-center pb-3 hover:border-[#66d9ed] transition-colors group"
+        >
+          <ArrowDown className="w-4 h-4 text-[#a855f7] animate-bounce group-hover:text-[#66d9ed]" />
+        </a>
+      </motion.div>
     </section>
   );
 };

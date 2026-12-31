@@ -8,11 +8,13 @@ import { Experience } from './components/Experience';
 import { Contact } from './components/Contact';
 import { Footer } from './components/Footer';
 import { Scroll3DSection, ScrollProgressBar } from './components/Scroll3D';
+import { MagneticCursor } from './components/MagneticCursor';
 
 export const App: React.FC = () => {
   return (
     <MotionConfig reducedMotion="user">
       <div className="min-h-screen text-white selection:bg-[#7c5cff]/35 selection:text-[#8be9fd]">
+        <MagneticCursor />
         <ScrollProgressBar />
         <Navbar />
         <main>

@@ -38,6 +38,15 @@
     background: #7c5cff;
   }
 
+  @media (hover: hover) and (pointer: fine) {
+    body, a, button, [role="button"] {
+      cursor: none;
+    }
+    input, textarea, select {
+      cursor: text;
+    }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     *,
     ::before,

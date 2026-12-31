@@ -5,7 +5,8 @@ export const Footer: React.FC = () => {
     <footer className="py-8 text-center font-mono text-xs text-[#71717a] border-t border-white/[0.06]">
       <p>
         Copyright &copy; {new Date().getFullYear()}{' '}
-        <span className="text-[#8be9fd]">Bharadwaj</span>
+        <span className="text-white">Bharadwaj</span>
+        <span className="text-[#8be9fd]">.</span>
         <span className="text-[#7c5cff]">_</span> — All rights reserved.
       </p>
     </footer>
