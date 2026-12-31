@@ -223,19 +223,19 @@
 @keyframes orbPulse {
   0%, 100% {
     transform: translate(-50%, -50%) scale(1);
-    opacity: 0.72;
+    opacity: 0.85;
     box-shadow:
-      0 0 28px 12px rgba(255, 118, 72, 0.55),
-      0 0 70px 28px rgba(255, 166, 77, 0.32),
-      0 0 120px 48px rgba(255, 100, 60, 0.16);
+      0 0 36px 16px rgba(255, 118, 72, 0.72),
+      0 0 90px 36px rgba(255, 166, 77, 0.45),
+      0 0 150px 60px rgba(255, 95, 55, 0.24);
   }
   50% {
-    transform: translate(-50%, -50%) scale(1.14);
+    transform: translate(-50%, -50%) scale(1.16);
     opacity: 1;
     box-shadow:
-      0 0 38px 16px rgba(255, 90, 54, 0.85),
-      0 0 95px 40px rgba(255, 165, 80, 0.5),
-      0 0 155px 65px rgba(255, 95, 55, 0.28);
+      0 0 48px 22px rgba(255, 90, 54, 0.95),
+      0 0 120px 50px rgba(255, 165, 80, 0.65),
+      0 0 190px 80px rgba(255, 95, 55, 0.36);
   }
 }
 
@@ -256,39 +256,28 @@
   }
 }
 
-.hero-light-center {
+.hero-light-top {
   background: radial-gradient(
-    ellipse 55% 42% at 62% 28%,
-    rgba(255, 165, 92, 0.85) 0%,
-    rgba(255, 106, 56, 0.42) 38%,
-    rgba(255, 120, 60, 0.08) 68%,
-    transparent 82%
+    ellipse 60% 48% at 58% 22%,
+    rgba(255, 172, 98, 0.9) 0%,
+    rgba(255, 108, 54, 0.45) 42%,
+    rgba(255, 118, 60, 0.1) 72%,
+    transparent 88%
   );
-  filter: blur(22px);
-  animation: cubeLightCast 2.4s ease-in-out infinite;
-  will-change: transform, opacity;
-}
-
-.hero-light-left {
-  background: radial-gradient(
-    ellipse 45% 60% at 78% 55%,
-    rgba(255, 148, 86, 0.5) 0%,
-    rgba(255, 104, 58, 0.16) 50%,
-    transparent 78%
-  );
-  filter: blur(18px);
+  filter: blur(20px);
   animation: cubeLightCast 2.4s ease-in-out infinite;
   will-change: transform, opacity;
 }
 
 .hero-light-bottom {
   background: radial-gradient(
-    ellipse 60% 45% at 52% 24%,
-    rgba(255, 140, 80, 0.4) 0%,
-    rgba(255, 98, 52, 0.1) 52%,
-    transparent 78%
+    ellipse 62% 52% at 55% 42%,
+    rgba(255, 142, 78, 0.65) 0%,
+    rgba(255, 96, 52, 0.28) 46%,
+    rgba(255, 100, 56, 0.06) 74%,
+    transparent 88%
   );
-  filter: blur(24px);
+  filter: blur(26px);
   animation: cubeLightCast 2.4s ease-in-out infinite;
   will-change: transform, opacity;
 }

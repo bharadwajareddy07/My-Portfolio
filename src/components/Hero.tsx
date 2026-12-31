@@ -16,32 +16,12 @@ export const Hero: React.FC = () => {
       id="home"
       className="relative min-h-screen w-full flex flex-col items-center justify-between text-center px-5 sm:px-8 pt-28 pb-9 overflow-hidden bg-[#0b131a]"
     >
-      {/* Bespoke 3D Matte Cubes + Glowing Amber Orb Background */}
+      {/* Photorealistic 3D matte cubes + single glowing coral-amber orb render */}
       <img
-        src="/hero-cubes.jpg"
+        src="/hero-cubes-v2.jpg"
         alt=""
         aria-hidden="true"
-        className="pointer-events-none select-none absolute inset-0 w-full h-full object-cover object-center opacity-95"
-      />
-
-      {/* Warm light spill falling from the glowing orb onto the 3 cube faces */}
-      <div
-        aria-hidden="true"
-        className="hero-light-center pointer-events-none hidden sm:block absolute left-[52%] top-[47%] w-[28vw] h-[24vw] max-w-[420px] max-h-[360px] rounded-full mix-blend-screen"
-      />
-      <div
-        aria-hidden="true"
-        className="hero-light-left pointer-events-none hidden sm:block absolute left-[35.5%] top-[33%] w-[15vw] h-[16vw] max-w-[230px] max-h-[240px] rounded-full mix-blend-screen"
-      />
-      <div
-        aria-hidden="true"
-        className="hero-light-bottom pointer-events-none hidden sm:block absolute left-[61%] top-[71%] w-[18vw] h-[14vw] max-w-[260px] max-h-[200px] rounded-full mix-blend-screen"
-      />
-
-      {/* Animated pulsing red-peach glowing orb aligned directly over the cube sphere */}
-      <div
-        aria-hidden="true"
-        className="hero-orb-glow pointer-events-none hidden sm:block absolute left-[59.5%] top-[33.2%] w-[3.4vw] h-[3.4vw] min-w-[34px] min-h-[34px] max-w-[58px] max-h-[58px] rounded-full mix-blend-screen"
+        className="pointer-events-none select-none absolute inset-0 w-full h-full object-cover object-center opacity-100"
       />
 
       {/* Subtle top & bottom dark vignette so navbar and next section blend seamlessly */}
