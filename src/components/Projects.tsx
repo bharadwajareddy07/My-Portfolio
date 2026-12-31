@@ -71,6 +71,7 @@ const workItems: WorkCard[] = [
     ...projectsData[3],
     filterGroup: 'automation',
     wide: true,
+    posterImage: '/workflow-automation.jpg',
     posterGradient: 'from-[#3b0764] via-[#6d28d9] to-[#1e1b4b]',
     posterIcon: Workflow,
     posterLabel: 'n8n · Google Forms · Google Sheets · Email',
