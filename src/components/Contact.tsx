@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Award, Sparkles, Copy, Check, BadgeCheck, Users, Database, Zap } from 'lucide-react';
+import { Sparkles, Copy, Check, BadgeCheck, Users, Database, Zap } from 'lucide-react';
 import { certificationsData } from '../data/certifications';
 
 export const Contact: React.FC = () => {
@@ -100,8 +100,12 @@ export const Contact: React.FC = () => {
 
           {/* Blue Card: Certifications */}
           <div className="p-6 sm:p-8 text-white bg-gradient-to-br from-[#1e90ff] to-[#3b82f6] flex flex-col justify-center space-y-3.5">
-            <div className="w-12 h-12 rounded-full bg-white/20 flex items-center justify-center shadow-sm">
-              <Award className="w-6 h-6 text-white" />
+            <div className="w-14 h-14 rounded-full bg-white p-1 flex items-center justify-center shadow-md overflow-hidden">
+              <img
+                src="https://img.magnific.com/free-vector/verified-ribbon-check-mark-green_78370-6057.jpg?semt=ais_hybrid&w=740&q=80"
+                alt="Verified Certifications Badge"
+                className="w-full h-full object-contain rounded-full"
+              />
             </div>
             <h4 className="no-highlight font-bold text-lg text-white">Certifications</h4>
             <ul className="space-y-2 text-[13px] text-white/95 leading-relaxed">
