@@ -1,14 +1,51 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { ArrowDown, Github, Linkedin } from 'lucide-react';
+import { ArrowDown } from 'lucide-react';
 
-const featuredItems = [
-  { label: 'GitHub', href: 'https://github.com/bharadwajareddy07', style: 'font-mono font-bold tracking-tight' },
-  { label: 'RoyalsMarine', href: '#experience', style: 'font-sans font-extrabold tracking-tight text-sm sm:text-base' },
-  { label: 'scaler.', href: '#experience', style: 'font-sans font-medium tracking-tight text-base sm:text-lg' },
-  { label: 'LetsUpgrade', href: '#experience', style: 'font-sans font-bold tracking-tight text-sm sm:text-base' },
-  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/sai-bharadwajareddy-vanukuri-34180038b/', style: 'font-mono font-semibold tracking-tight' },
-];
+const LinkedInLogo = () => (
+  <svg viewBox="0 0 48 48" className="w-10 h-10 sm:w-11 sm:h-11">
+    <defs>
+      <linearGradient id="li-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stopColor="#3ba6e6" />
+        <stop offset="48%" stopColor="#0a78be" />
+        <stop offset="100%" stopColor="#065a96" />
+      </linearGradient>
+    </defs>
+    <rect x="2" y="2" width="44" height="44" rx="8" fill="url(#li-grad)" />
+    <path
+      fill="#ffffff"
+      d="M14.5 19.5h5v16h-5v-16zm2.5-8a3 3 0 110 6 3 3 0 010-6zm6 8h4.8v2.2h.1c.7-1.3 2.4-2.6 4.9-2.6 5.2 0 6.2 3.4 6.2 7.8v8.6h-5v-7.6c0-1.8 0-4.2-2.6-4.2s-3 2-3 4.1v7.7h-5v-16z"
+    />
+  </svg>
+);
+
+const GitHubLogo = () => (
+  <svg viewBox="0 0 48 48" className="w-10 h-10 sm:w-11 sm:h-11">
+    <path
+      fill="currentColor"
+      fillRule="evenodd"
+      clipRule="evenodd"
+      d="M24 4C12.95 4 4 12.95 4 24c0 8.84 5.73 16.34 13.68 18.99 1 .18 1.37-.43 1.37-.96 0-.47-.02-1.73-.03-3.4-5.56 1.21-6.74-2.68-6.74-2.68-.91-2.31-2.22-2.93-2.22-2.93-1.82-1.24.14-1.22.14-1.22 2.01.14 3.07 2.06 3.07 2.06 1.79 3.06 4.69 2.18 5.83 1.67.18-1.29.7-2.18 1.27-2.68-4.44-.5-9.11-2.22-9.11-9.88 0-2.18.78-3.97 2.06-5.37-.21-.5-.89-2.54.19-5.29 0 0 1.68-.54 5.5 2.05a19.1 19.1 0 0110.02 0c3.82-2.59 5.5-2.05 5.5-2.05 1.09 2.75.4 4.79.2 5.29 1.28 1.4 2.06 3.19 2.06 5.37 0 7.68-4.68 9.37-9.13 9.86.72.62 1.36 1.84 1.36 3.71 0 2.68-.02 4.84-.02 5.5 0 .53.36 1.15 1.38.96C38.27 40.34 44 32.84 44 24c0-11.05-8.95-20-20-20z"
+    />
+  </svg>
+);
+
+const InstagramLogo = () => (
+  <svg viewBox="0 0 48 48" className="w-10 h-10 sm:w-11 sm:h-11">
+    <defs>
+      <linearGradient id="ig-grad" x1="0%" y1="100%" x2="100%" y2="0%">
+        <stop offset="0%" stopColor="#feda75" />
+        <stop offset="28%" stopColor="#fa7e1e" />
+        <stop offset="55%" stopColor="#d62976" />
+        <stop offset="80%" stopColor="#962fbf" />
+        <stop offset="100%" stopColor="#4f5bd5" />
+      </linearGradient>
+    </defs>
+    <rect x="4" y="4" width="40" height="40" rx="11" fill="none" stroke="url(#ig-grad)" strokeWidth="4" />
+    <circle cx="24" cy="24" r="9" fill="none" stroke="url(#ig-grad)" strokeWidth="4" />
+    <circle cx="35.5" cy="12.5" r="2.6" fill="url(#ig-grad)" />
+  </svg>
+);
 
 export const Hero: React.FC = () => {
   return (
@@ -49,34 +86,46 @@ export const Hero: React.FC = () => {
         </p>
       </motion.div>
 
-      {/* Bottom Featured Bar + Pill Scroll Indicator */}
+      {/* Bottom Social Icons (grayscale by default -> full natural color glow on hover) + Snake Scroll Pill */}
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 0.3, duration: 0.6 }}
-        className="relative z-10 w-full max-w-5xl mx-auto flex flex-col items-center gap-5 sm:gap-6 mt-12"
+        className="relative z-10 w-full max-w-5xl mx-auto flex flex-col items-center gap-6 sm:gap-8 mt-12"
       >
-        <p className="font-mono text-[11px] sm:text-xs tracking-[0.26em] text-white/40 uppercase">
-          Experience &amp; Featured
-        </p>
+        <div className="flex items-center justify-center gap-12 sm:gap-20">
+          {/* LinkedIn */}
+          <a
+            href="https://www.linkedin.com/in/sai-bharadwajareddy-vanukuri-34180038b/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="LinkedIn"
+            className="grayscale brightness-75 opacity-70 hover:grayscale-0 hover:brightness-110 hover:opacity-100 hover:scale-110 hover:drop-shadow-[0_0_20px_rgba(10,120,190,0.85)] transition-all duration-300"
+          >
+            <LinkedInLogo />
+          </a>
 
-        <div className="flex flex-wrap items-center justify-center gap-x-4 sm:gap-x-12 gap-y-2.5 text-white/45 text-xs sm:text-base">
-          {featuredItems.map((item) => {
-            const isExternal = item.href.startsWith('http');
-            return (
-              <a
-                key={item.label}
-                href={item.href}
-                target={isExternal ? '_blank' : undefined}
-                rel={isExternal ? 'noopener noreferrer' : undefined}
-                className={`inline-flex items-center gap-1.5 hover:text-white transition-colors ${item.style}`}
-              >
-                {item.label === 'GitHub' && <Github className="w-4 h-4" />}
-                {item.label === 'LinkedIn' && <Linkedin className="w-4 h-4" />}
-                <span>{item.label}</span>
-              </a>
-            );
-          })}
+          {/* GitHub */}
+          <a
+            href="https://github.com/bharadwajareddy07"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="GitHub"
+            className="text-[#9ca3af] opacity-70 hover:text-white hover:opacity-100 hover:scale-110 hover:drop-shadow-[0_0_20px_rgba(255,255,255,0.65)] transition-all duration-300"
+          >
+            <GitHubLogo />
+          </a>
+
+          {/* Instagram */}
+          <a
+            href="https://www.instagram.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Instagram"
+            className="grayscale brightness-75 opacity-70 hover:grayscale-0 hover:brightness-110 hover:opacity-100 hover:scale-110 hover:drop-shadow-[0_0_20px_rgba(214,41,118,0.85)] transition-all duration-300"
+          >
+            <InstagramLogo />
+          </a>
         </div>
 
         {/* Pill scroll indicator blinking white & violet with snake-like arrow */}
