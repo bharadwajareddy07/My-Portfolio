@@ -46,6 +46,7 @@ const workItems: WorkCard[] = [
   {
     ...projectsData[0],
     filterGroup: 'web',
+    posterImage: '/gitsprint.jpg',
     posterGradient: 'from-[#083344] via-[#155e75] to-[#0f172a]',
     posterIcon: Terminal,
     posterLabel: '20 Missions · 10 Modules · IndexedDB PWA',
