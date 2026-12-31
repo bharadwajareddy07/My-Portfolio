@@ -16,8 +16,8 @@ export const Contact: React.FC = () => {
     <section id="contact" className="w-full pt-12 sm:pt-16 pb-0">
       <div className="w-full grid grid-cols-1 lg:grid-cols-12 items-stretch">
         {/* Left Side — larger typography, generous padding */}
-        <div className="lg:col-span-5 px-5 sm:px-10 lg:pl-16 lg:pr-12 py-12 lg:py-16 flex flex-col justify-center space-y-6">
-          <h2 className="text-3xl sm:text-5xl xl:text-[3.3rem] font-bold tracking-tight text-white leading-[1.12]">
+        <div className="lg:col-span-5 px-5 sm:px-10 lg:pl-16 lg:pr-12 py-10 lg:py-16 flex flex-col justify-center space-y-5 sm:space-y-6">
+          <h2 className="text-[1.95rem] sm:text-5xl xl:text-[3.3rem] font-bold tracking-tight text-white leading-[1.12]">
             Available for Full-Stack internships
           </h2>
 
@@ -75,7 +75,7 @@ export const Contact: React.FC = () => {
         </div>
 
         {/* Right Side — Larger Flush Square-Cornered Cards Aligned Completely to Right Edge */}
-        <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-0 min-h-[460px] lg:min-h-[515px]">
+        <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-0 min-h-0 sm:min-h-[460px] lg:min-h-[515px]">
           {/* Tall Purple Card: Profile & Education */}
           <div className="sm:row-span-2 p-6 sm:p-8 xl:p-9 text-white bg-gradient-to-br from-[#8a2be2] to-[#aa5ff5] flex flex-col justify-between gap-6">
             <div className="space-y-5">

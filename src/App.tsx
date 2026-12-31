@@ -14,7 +14,7 @@ import { ScrollToTop } from './components/ScrollToTop';
 export const App: React.FC = () => {
   return (
     <MotionConfig reducedMotion="user">
-      <div className="min-h-screen text-white selection:bg-[#7c5cff]/35 selection:text-[#8be9fd]">
+      <div className="min-h-screen w-full overflow-x-clip text-white selection:bg-[#7c5cff]/35 selection:text-[#8be9fd]">
         <MagneticCursor />
         <ScrollProgressBar />
         <Navbar />

@@ -105,13 +105,13 @@ export const Projects: React.FC = () => {
         <div className="section-container">
           <div className="flex flex-col lg:flex-row items-center justify-between gap-12 lg:gap-16">
             {/* Left */}
-            <div className="flex-1 max-w-lg text-left">
-              <h2 className="font-sans font-extrabold text-white leading-none text-6xl sm:text-7xl lg:text-[6.2rem] mb-7">
+            <div className="flex-1 max-w-lg text-center lg:text-left">
+              <h2 className="font-sans font-extrabold text-white leading-none text-5xl sm:text-7xl lg:text-[6.2rem] mb-5 sm:mb-7">
                 My
-                <br />
+                <br className="hidden lg:block" />{' '}
                 Work
               </h2>
-              <p className="font-mono text-sm sm:text-base lg:text-[1.05rem] text-[#faf1f1] leading-relaxed">
+              <p className="font-mono text-xs sm:text-base lg:text-[1.05rem] text-[#faf1f1] leading-relaxed">
                 Built production web apps, offline-capable PWAs, client sites, and end-to-end RAG pipelines using Python, React, FastAPI, Qdrant, and SQL.
                 <br />
                 Focused on Software Engineering, RAG, and Full-Stack development.
@@ -121,7 +121,7 @@ export const Projects: React.FC = () => {
             {/* Right: Featured Project Callout + Tilted Phone Mockup */}
             <div className="flex-1 relative flex flex-col sm:flex-row items-center justify-center gap-8 w-full min-h-[360px]">
               {/* Featured label + curved arrow */}
-              <div className="flex flex-col items-start gap-2 z-10 order-2 sm:order-1">
+              <div className="flex flex-col items-center sm:items-start gap-2 z-10 order-2 sm:order-1 text-center sm:text-left">
                 <span className="font-mono text-sm text-[#f3ecec]">Featured Project</span>
                 <svg
                   className="w-20 h-12 text-[#8be9fd] hidden sm:block ml-6"
@@ -168,33 +168,33 @@ export const Projects: React.FC = () => {
                   </div>
 
                   {/* Front iPhone Screen — Dynamic Island + White RoyalsMarine UI + Home Bar */}
-                  <div className="phone-face phone-front px-4 text-center">
+                  <div className="phone-face phone-front px-3 sm:px-4 text-center">
                     <div className="phone-notch" />
-                    <div className="space-y-2.5 w-full my-auto">
+                    <div className="space-y-1.5 sm:space-y-2.5 w-full my-auto">
                       <img
                         src="https://royals-aqualab.pages.dev/logo.png"
                         alt="RoyalsMarine Logo"
-                        className="w-16 h-16 sm:w-20 sm:h-20 object-contain mx-auto"
+                        className="w-12 h-12 sm:w-20 sm:h-20 object-contain mx-auto"
                       />
                       <div>
-                        <h2 className="no-highlight text-[17px] sm:text-[20px] font-bold text-[#0f172a] leading-tight">
+                        <h2 className="no-highlight text-[14px] sm:text-[20px] font-bold text-[#0f172a] leading-tight">
                           RoyalsMarine
                         </h2>
-                        <p className="text-[#475569] text-[10px] sm:text-[11px] mt-1 leading-snug">
+                        <p className="text-[#475569] text-[8.5px] sm:text-[11px] mt-0.5 sm:mt-1 leading-snug">
                           Centralized aquaculture operations &amp; farm management
                         </p>
                       </div>
-                      <div className="grid grid-cols-2 gap-1.5 font-mono text-[9px]">
-                        <div className="p-2 rounded-lg bg-[#f1f5f9] border border-[#e2e8f0]">
-                          <div className="text-[#1d4ed8] font-bold text-[11px]">4 Roles</div>
-                          <div className="text-[#475569]">Admin · ASM · Agent</div>
+                      <div className="grid grid-cols-2 gap-1 sm:gap-1.5 font-mono text-[8px] sm:text-[9px]">
+                        <div className="p-1.5 sm:p-2 rounded-md sm:rounded-lg bg-[#f1f5f9] border border-[#e2e8f0]">
+                          <div className="text-[#1d4ed8] font-bold text-[9.5px] sm:text-[11px]">4 Roles</div>
+                          <div className="text-[#475569] leading-tight">Admin · ASM · Agent</div>
                         </div>
-                        <div className="p-2 rounded-lg bg-[#f1f5f9] border border-[#e2e8f0]">
-                          <div className="text-[#1d4ed8] font-bold text-[11px]">5 KPIs</div>
-                          <div className="text-[#475569]">FCR · ABW · Biomass</div>
+                        <div className="p-1.5 sm:p-2 rounded-md sm:rounded-lg bg-[#f1f5f9] border border-[#e2e8f0]">
+                          <div className="text-[#1d4ed8] font-bold text-[9.5px] sm:text-[11px]">5 KPIs</div>
+                          <div className="text-[#475569] leading-tight">FCR · ABW · Biomass</div>
                         </div>
                       </div>
-                      <div className="px-2.5 py-1.5 rounded-lg bg-[#2563eb] font-mono text-[9px] text-white font-semibold">
+                      <div className="px-2 py-1 sm:px-2.5 sm:py-1.5 rounded-md sm:rounded-lg bg-[#2563eb] font-mono text-[8px] sm:text-[9px] text-white font-semibold">
                         GPS Farm Visualization
                       </div>
                     </div>
@@ -224,10 +224,10 @@ export const Projects: React.FC = () => {
       </section>
 
       {/* FILTER BAR + POSTER GRID (Matches NikCodez #filter-section) */}
-      <section id="filter-section" className="pb-16 pt-4">
+      <section id="filter-section" className="pb-16 pt-4 overflow-x-clip">
         <div className="section-container">
-          <div className="mb-8">
-            <h3 className="font-mono text-sm sm:text-base text-[#aaa] flex flex-wrap items-center gap-x-2 gap-y-1">
+          <div className="mb-6 sm:mb-8 w-full overflow-x-auto no-scrollbar">
+            <h3 className="font-mono text-xs sm:text-base text-[#aaa] flex flex-nowrap sm:flex-wrap items-center gap-x-2 gap-y-1 whitespace-nowrap">
               <span>Filter by</span>
               {filterDefs.map((f, idx) => (
                 <React.Fragment key={f.key}>

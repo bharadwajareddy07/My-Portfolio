@@ -69,25 +69,25 @@ const cards: ExpCard[] = [
 
 export const Experience: React.FC = () => {
   return (
-    <section id="experience" className="py-20 sm:py-24 bg-[#1a191d]">
+    <section id="experience" className="py-14 sm:py-24 bg-[#1a191d]">
       <div className="max-w-[740px] mx-auto px-4 sm:px-6">
-        <h2 className="text-center font-sans font-semibold text-white tracking-[-0.02em] leading-[1.06] text-4xl sm:text-6xl mb-12 sm:mb-14">
+        <h2 className="text-center font-sans font-semibold text-white tracking-[-0.02em] leading-[1.06] text-[2.3rem] sm:text-6xl mb-9 sm:mb-14">
           Professional
           <br />
           Experience
         </h2>
 
-        {/* Scroll-stacking cards: RoyalsMarine first, then RAG slides over it, then SRKR slides over both */}
-        <div className="space-y-12 sm:space-y-16 pb-10">
+        {/* Scroll-stacking cards on tablet/desktop, clean spacing on narrow mobile */}
+        <div className="space-y-6 md:space-y-16 pb-6 sm:pb-10">
           {cards.map((card, idx) => (
             <motion.article
               key={card.id}
-              initial={{ opacity: 0, y: 28 }}
+              initial={{ opacity: 0, y: 24 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.25 }}
+              viewport={{ once: true, amount: 0.2 }}
               transition={{ duration: 0.45, delay: idx === 0 ? 0 : 0.05 }}
               style={{ zIndex: card.zIndex }}
-              className={`sticky ${card.stickyTop} rounded-[8px] overflow-hidden shadow-[0_-10px_40px_rgba(0,0,0,0.5)] border border-white/[0.08]`}
+              className={`md:sticky ${card.stickyTop} rounded-[8px] overflow-hidden shadow-[0_-10px_40px_rgba(0,0,0,0.45)] border border-white/[0.08]`}
             >
               {/* Purple Header Bar */}
               <div className="px-5 sm:px-6 py-3.5 bg-[#740cdc] text-white flex items-center justify-between gap-4">

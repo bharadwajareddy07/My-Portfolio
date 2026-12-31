@@ -30,7 +30,7 @@ export const Scroll3DSection: React.FC<Scroll3DSectionProps> = ({ children, clas
   const opacity = useTransform(smooth, [0, 0.16, 0.88, 1], [0.55, 1, 1, 0.85]);
 
   return (
-    <div ref={ref} className={`perspective-stage ${className}`}>
+    <div ref={ref} className={`perspective-stage overflow-x-clip ${className}`}>
       <motion.div
         style={{
           rotateX,

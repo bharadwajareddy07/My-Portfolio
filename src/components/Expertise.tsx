@@ -27,10 +27,10 @@ const expertiseItems = [
 
 export const Expertise: React.FC = () => {
   return (
-    <section id="expertise" className="relative py-20 sm:py-24 bg-[#1a191d] overflow-hidden">
+    <section id="expertise" className="relative py-14 sm:py-24 bg-[#1a191d] overflow-hidden">
       <div className="max-w-[1140px] mx-auto px-4 sm:px-6 relative z-10">
         {/* Heading matching tamalsen.dev size */}
-        <h2 className="text-center font-sans font-semibold text-white tracking-[-0.02em] leading-[1.08] text-5xl sm:text-6xl lg:text-[75px] mb-11 sm:mb-14">
+        <h2 className="text-center font-sans font-semibold text-white tracking-[-0.02em] leading-[1.08] text-[2.45rem] sm:text-6xl lg:text-[75px] mb-8 sm:mb-14">
           My Expertise
         </h2>
 
@@ -41,7 +41,7 @@ export const Expertise: React.FC = () => {
             return (
               <div
                 key={item.line1}
-                className="px-7 py-9 sm:px-9 sm:py-10 flex flex-col justify-start min-h-[300px] sm:min-h-[330px]"
+                className="px-5 py-7 sm:px-9 sm:py-10 flex flex-col justify-start min-h-0 md:min-h-[330px]"
               >
                 {/* Icon + 2-line title with colored highlighter bar BEHIND bottom of line 1 */}
                 <div className="flex items-start gap-4 mb-7">

@@ -21,7 +21,7 @@ export const Hero: React.FC = () => {
         src="/hero-cubes-v2.jpg"
         alt=""
         aria-hidden="true"
-        className="pointer-events-none select-none absolute inset-0 w-full h-full object-cover object-center opacity-100"
+        className="pointer-events-none select-none absolute inset-0 w-full h-full object-cover object-[56%_center] sm:object-center opacity-100"
       />
 
       {/* Subtle top & bottom dark vignette so navbar and next section blend seamlessly */}
@@ -40,11 +40,11 @@ export const Hero: React.FC = () => {
         transition={{ duration: 0.7, ease: 'easeOut' }}
         className="relative z-10 max-w-[96vw] mx-auto px-2"
       >
-        <h1 className="no-highlight font-sans font-bold uppercase text-white tracking-[0.06em] leading-none text-[clamp(2.25rem,8.4vw,7.6rem)] sm:whitespace-nowrap drop-shadow-[0_6px_30px_rgba(0,0,0,0.5)]">
+        <h1 className="no-highlight font-sans font-bold uppercase text-white tracking-[0.04em] sm:tracking-[0.06em] leading-[1.06] sm:leading-none text-[clamp(2.15rem,8.4vw,7.6rem)] sm:whitespace-nowrap drop-shadow-[0_6px_30px_rgba(0,0,0,0.5)]">
           SAI BHARADWAJ
         </h1>
 
-        <p className="mt-4 sm:mt-5 font-mono text-[11px] sm:text-sm md:text-[17px] tracking-[0.26em] text-white/95 uppercase drop-shadow-[0_2px_12px_rgba(0,0,0,0.65)]">
+        <p className="mt-3.5 sm:mt-5 font-mono text-[10px] sm:text-sm md:text-[17px] tracking-[0.14em] sm:tracking-[0.26em] text-white/95 uppercase drop-shadow-[0_2px_12px_rgba(0,0,0,0.65)] max-w-[330px] sm:max-w-none mx-auto leading-relaxed">
           Software Developer, RAG &amp; Full-Stack Engineer.
         </p>
       </motion.div>
@@ -60,7 +60,7 @@ export const Hero: React.FC = () => {
           Experience &amp; Featured
         </p>
 
-        <div className="flex flex-wrap items-center justify-center gap-x-6 sm:gap-x-12 gap-y-3 text-white/45">
+        <div className="flex flex-wrap items-center justify-center gap-x-4 sm:gap-x-12 gap-y-2.5 text-white/45 text-xs sm:text-base">
           {featuredItems.map((item) => {
             const isExternal = item.href.startsWith('http');
             return (
