@@ -1,10 +1,6 @@
 import React from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, Printer, FileDown } from 'lucide-react';
-import { experienceData } from '../data/experience';
-import { projectsData } from '../data/projects';
-import { educationData } from '../data/education';
-import { certificationsData } from '../data/certifications';
+import { X, FileDown, ExternalLink } from 'lucide-react';
 
 interface ResumeModalProps {
   isOpen: boolean;
@@ -15,13 +11,13 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => 
   return (
     <AnimatePresence>
       {isOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-5">
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={onClose}
-            className="fixed inset-0 bg-black/75 backdrop-blur-sm"
+            className="fixed inset-0 bg-black/80 backdrop-blur-sm"
           />
 
           <motion.div
@@ -29,29 +25,31 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => 
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.96, y: 12 }}
             transition={{ duration: 0.2 }}
-            className="relative w-full max-w-3xl max-h-[90vh] rounded-2xl bg-[#141418] border border-white/15 flex flex-col overflow-hidden z-10"
+            className="relative w-full max-w-5xl h-[92svh] rounded-2xl bg-[#141418] border border-white/15 flex flex-col overflow-hidden z-10 shadow-2xl"
           >
-            <div className="flex items-center justify-between px-6 py-4 border-b border-white/10 bg-[#0d0d0d]">
-              <span className="font-mono text-xs text-[#8be9fd] truncate">
-                bharadwaj_resume.pdf
+            {/* Header Toolbar */}
+            <div className="flex items-center justify-between px-4 sm:px-6 py-3.5 border-b border-white/10 bg-[#0d0d0d] shrink-0 gap-3">
+              <span className="font-mono text-xs sm:text-sm text-[#8be9fd] truncate">
+                resume.pdf
               </span>
+
               <div className="flex items-center gap-2 shrink-0">
-                <button
-                  type="button"
-                  onClick={() => window.print()}
-                  className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#7c5cff] text-white text-xs font-semibold cursor-pointer"
-                >
-                  <Printer className="w-3.5 h-3.5" />
-                  <span>Print</span>
-                </button>
                 <a
                   href="/resume.pdf"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-white/15 text-white text-xs font-medium"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-white/15 text-white hover:border-[#8be9fd] text-xs font-medium transition-colors"
                 >
-                  <FileDown className="w-3.5 h-3.5 text-[#8be9fd]" />
-                  <span>PDF</span>
+                  <ExternalLink className="w-3.5 h-3.5 text-[#8be9fd]" />
+                  <span className="hidden sm:inline">Open</span>
+                </a>
+                <a
+                  href="/resume.pdf"
+                  download="Vanukuri_Sai_Bharadwaja_Reddy_Resume.pdf"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#7c5cff] hover:bg-[#6a48f5] text-white text-xs font-semibold transition-colors"
+                >
+                  <FileDown className="w-3.5 h-3.5" />
+                  <span>Download</span>
                 </a>
                 <button
                   type="button"
@@ -64,65 +62,39 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => 
               </div>
             </div>
 
-            <div className="overflow-y-auto p-6 sm:p-8 space-y-5 text-xs text-[#cfcfcf]">
-              <div className="pb-4 border-b border-white/10">
-                <h2 className="text-2xl font-bold text-white">
-                  Vanukuri Sai Bharadwaja Reddy
-                </h2>
-                <p className="font-mono text-[11px] text-[#8be9fd] mt-1">
-                  +91 9121006439 &bull; v.s.bharadwajareddy@gmail.com &bull; github.com/bharadwajareddy07
-                </p>
-              </div>
-
-              <div>
-                <h4 className="font-mono uppercase text-[10px] tracking-wider text-[#7c5cff] mb-1.5">Summary</h4>
-                <p className="leading-relaxed">
-                  B.Tech CSIT undergraduate (GPA 9.34/10) focused on software development. Hands-on experience building web applications using Python, JavaScript, React, APIs and SQL.
-                </p>
-              </div>
-
-              <div>
-                <h4 className="font-mono uppercase text-[10px] tracking-wider text-[#7c5cff] mb-2">Experience</h4>
-                <div className="space-y-3">
-                  {experienceData.map((exp) => (
-                    <div key={exp.id} className="p-3.5 rounded-xl bg-white/[0.03] border border-white/10">
-                      <div className="flex flex-wrap justify-between gap-1 text-white font-semibold mb-1">
-                        <span>{exp.role} | {exp.company}</span>
-                        <span className="font-mono text-[10px] text-[#9ca3af]">{exp.period}</span>
-                      </div>
-                      <ul className="list-disc list-inside space-y-1">
-                        {exp.highlights.map((h) => <li key={h}>{h}</li>)}
-                      </ul>
-                    </div>
-                  ))}
+            {/* Actual PDF Viewer — preserves 100% original alignment & formatting */}
+            <div className="flex-1 w-full bg-[#1f2937] overflow-hidden">
+              <object
+                data="/resume.pdf#view=FitH"
+                type="application/pdf"
+                className="w-full h-full"
+                aria-label="Vanukuri Sai Bharadwaja Reddy Resume"
+              >
+                <div className="w-full h-full flex flex-col items-center justify-center p-6 text-center gap-4 bg-[#141418]">
+                  <p className="text-sm text-[#e4e4e7] max-w-md">
+                    Your browser cannot display the PDF inline. Open or download it below to view the exact formatting.
+                  </p>
+                  <div className="flex flex-wrap items-center justify-center gap-3">
+                    <a
+                      href="/resume.pdf"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-white/20 text-white text-xs font-medium"
+                    >
+                      <ExternalLink className="w-3.5 h-3.5 text-[#8be9fd]" />
+                      <span>Open Resume PDF</span>
+                    </a>
+                    <a
+                      href="/resume.pdf"
+                      download="Vanukuri_Sai_Bharadwaja_Reddy_Resume.pdf"
+                      className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#7c5cff] text-white text-xs font-semibold"
+                    >
+                      <FileDown className="w-3.5 h-3.5" />
+                      <span>Download PDF</span>
+                    </a>
+                  </div>
                 </div>
-              </div>
-
-              <div>
-                <h4 className="font-mono uppercase text-[10px] tracking-wider text-[#7c5cff] mb-2">Projects</h4>
-                <div className="space-y-2">
-                  {projectsData.map((p) => (
-                    <div key={p.id}>
-                      <span className="text-white font-semibold">{p.title}</span> — {p.description}
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4 border-t border-white/10">
-                <div>
-                  <h4 className="font-mono uppercase text-[10px] tracking-wider text-[#7c5cff] mb-1">Education</h4>
-                  <div className="text-white font-semibold">{educationData[0].degree}</div>
-                  <div>{educationData[0].institution}</div>
-                  <div className="font-mono text-[#8be9fd] mt-0.5">CGPA: {educationData[0].cgpa}</div>
-                </div>
-                <div>
-                  <h4 className="font-mono uppercase text-[10px] tracking-wider text-[#7c5cff] mb-1">Certifications</h4>
-                  {certificationsData.map((c) => (
-                    <div key={c.id}>&bull; {c.title} – {c.issuer}</div>
-                  ))}
-                </div>
-              </div>
+              </object>
             </div>
           </motion.div>
         </div>
