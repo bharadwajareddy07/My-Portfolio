@@ -24,6 +24,20 @@ export const Hero: React.FC = () => {
         className="pointer-events-none select-none absolute inset-0 w-full h-full object-cover object-center opacity-95"
       />
 
+      {/* Warm light spill falling from the glowing orb onto the 3 cube faces */}
+      <div
+        aria-hidden="true"
+        className="hero-light-center pointer-events-none hidden sm:block absolute left-[52%] top-[47%] w-[28vw] h-[24vw] max-w-[420px] max-h-[360px] rounded-full mix-blend-screen"
+      />
+      <div
+        aria-hidden="true"
+        className="hero-light-left pointer-events-none hidden sm:block absolute left-[35.5%] top-[33%] w-[15vw] h-[16vw] max-w-[230px] max-h-[240px] rounded-full mix-blend-screen"
+      />
+      <div
+        aria-hidden="true"
+        className="hero-light-bottom pointer-events-none hidden sm:block absolute left-[61%] top-[71%] w-[18vw] h-[14vw] max-w-[260px] max-h-[200px] rounded-full mix-blend-screen"
+      />
+
       {/* Animated pulsing red-peach glowing orb aligned directly over the cube sphere */}
       <div
         aria-hidden="true"

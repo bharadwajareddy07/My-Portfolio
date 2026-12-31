@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowUpRight, Github, X, Sparkles, Terminal, Droplets, Heart, Workflow, Globe, Anchor } from 'lucide-react';
+import { ArrowUpRight, Github, X, Terminal, Droplets, Heart, Workflow, Globe, Anchor } from 'lucide-react';
 import { projectsData, type ProjectDetail } from '../data/projects';
 
 interface WorkCard extends ProjectDetail {
@@ -163,22 +163,32 @@ export const Projects: React.FC = () => {
 
                   <div className="phone-face phone-front p-4 text-center">
                     <div className="phone-notch" />
-                    <div className="space-y-3 w-full">
-                      <div className="flex items-center justify-center gap-1.5 font-mono text-[10px] text-[#8be9fd]">
-                        <Sparkles className="w-3.5 h-3.5 text-[#7c5cff]" />
-                        <span>ROYALS_MARINE</span>
-                      </div>
+                    <div className="space-y-2.5 w-full pt-4">
+                      <img
+                        src="https://royals-aqualab.pages.dev/logo.png"
+                        alt="RoyalsMarine Logo"
+                        className="w-16 h-16 sm:w-20 sm:h-20 object-contain mx-auto"
+                      />
                       <div>
-                        <h2 className="text-[22px] sm:text-[26px] font-bold text-white leading-tight">
-                          Hello!
+                        <h2 className="no-highlight text-[17px] sm:text-[20px] font-bold text-[#0f172a] leading-tight">
+                          RoyalsMarine
                         </h2>
-                        <p className="text-[#aab8cc] text-[11px] sm:text-xs mt-1">
-                          Welcome to my portfolio
+                        <p className="text-[#475569] text-[10px] sm:text-[11px] mt-1 leading-snug">
+                          Centralized aquaculture operations &amp; farm management
                         </p>
                       </div>
-                      <div className="p-2.5 rounded-xl bg-white/[0.06] border border-white/10 font-mono text-[9px] sm:text-[10px] text-[#8be9fd]">
-                        Aquaculture Platform
-                        <div className="text-[#aab8cc] mt-0.5">4 Roles · 5 KPIs · GPS</div>
+                      <div className="grid grid-cols-2 gap-1.5 font-mono text-[9px]">
+                        <div className="p-2 rounded-lg bg-[#f1f5f9] border border-[#e2e8f0]">
+                          <div className="text-[#1d4ed8] font-bold text-[11px]">4 Roles</div>
+                          <div className="text-[#475569]">Admin · ASM · Agent</div>
+                        </div>
+                        <div className="p-2 rounded-lg bg-[#f1f5f9] border border-[#e2e8f0]">
+                          <div className="text-[#1d4ed8] font-bold text-[11px]">5 KPIs</div>
+                          <div className="text-[#475569]">FCR · ABW · Biomass</div>
+                        </div>
+                      </div>
+                      <div className="px-2.5 py-1.5 rounded-lg bg-[#2563eb] font-mono text-[9px] text-white font-semibold">
+                        GPS Farm Visualization
                       </div>
                     </div>
                   </div>
