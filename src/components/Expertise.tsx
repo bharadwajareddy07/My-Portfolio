@@ -1,70 +1,102 @@
 import React from 'react';
-import { Code2, Layout, Cpu } from 'lucide-react';
+import { Monitor, Atom, Cpu } from 'lucide-react';
 
 const expertiseItems = [
   {
-    title: 'Software\nDevelopment',
+    line1: 'Software',
+    line2: 'Development',
     accent: '#df058d',
-    icon: Code2,
+    icon: Monitor,
     desc: 'Experienced in Python, C, and SQL for clean application logic, backend APIs, and relational data workflows.',
   },
   {
-    title: 'Frontend Dev\nReact, NextJS',
+    line1: 'Frontend Dev',
+    line2: 'React, Node.js',
     accent: '#2c49d8',
-    icon: Layout,
-    desc: 'Passionate about UI/UX. Building responsive web apps and offline PWAs with HTML5, CSS, JS, React, and FastAPI.',
+    icon: Atom,
+    desc: 'Passionate about UI/UX. Building responsive web apps and offline PWAs in HTML5, CSS, JS, React, and FastAPI.',
   },
   {
-    title: 'RAG & LLM\nWorkflows',
+    line1: 'RAG & LLM',
+    line2: 'Workflows',
     accent: '#ff6b2b',
     icon: Cpu,
-    desc: 'Engineering document intelligence with LlamaIndex, Qdrant 384-dim vectors, Groq inference, and Inngest.',
+    desc: 'Skilled in building document intelligence with LlamaIndex, Qdrant 384-dim vectors, Groq, and Inngest.',
   },
 ];
 
 export const Expertise: React.FC = () => {
   return (
-    <section id="expertise" className="section-spacing">
-      <div className="section-container">
-        <h2 className="text-center text-3xl sm:text-5xl lg:text-[4rem] font-semibold tracking-[0.02em] text-white leading-[1.1]">
+    <section id="expertise" className="relative py-20 sm:py-24 bg-[#1a191d] overflow-hidden">
+      <div className="max-w-[1140px] mx-auto px-4 sm:px-6 relative z-10">
+        {/* Heading matching tamalsen.dev size */}
+        <h2 className="text-center font-sans font-semibold text-white tracking-[-0.02em] leading-[1.08] text-5xl sm:text-6xl lg:text-[75px] mb-11 sm:mb-14">
           My Expertise
         </h2>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 mt-10 sm:mt-14 border-[2px] border-[#8f8989]/70 divide-y md:divide-y-0 md:divide-x divide-[#8f8989]/70 bg-[#141418]/50 backdrop-blur-md">
+        {/* Joined sharp 3-column bordered panel */}
+        <div className="grid grid-cols-1 md:grid-cols-3 border-[2px] border-[#a3a3a3]/90 divide-y-[2px] md:divide-y-0 md:divide-x-[2px] divide-[#a3a3a3]/90 bg-[#1a191d]/90">
           {expertiseItems.map((item) => {
             const Icon = item.icon;
             return (
               <div
-                key={item.title}
-                className="flex flex-col justify-between p-7 sm:p-9 transition-all duration-300 hover:bg-white/[0.025]"
+                key={item.line1}
+                className="px-7 py-9 sm:px-9 sm:py-10 flex flex-col justify-start min-h-[300px] sm:min-h-[330px]"
               >
-                <div>
-                  <div className="flex items-start gap-4 mb-6">
-                    <Icon className="w-10 h-10 text-white shrink-0 mt-1" strokeWidth={1.5} />
-                    <div>
-                      <h3 className="text-xl sm:text-[1.45rem] font-bold leading-[1.2] whitespace-pre-line text-white">
-                        {item.title}
-                      </h3>
-                      <div
-                        className="h-[6px] w-24 mt-1.5 opacity-90"
+                {/* Icon + 2-line title with colored highlighter bar BEHIND bottom of line 1 */}
+                <div className="flex items-start gap-4 mb-7">
+                  <Icon
+                    className="w-10 h-10 text-white shrink-0 mt-1"
+                    strokeWidth={1.5}
+                  />
+                  <h3 className="font-sans font-semibold text-[23px] sm:text-[26px] leading-[1.22] text-white">
+                    <span className="relative inline-block z-0">
+                      <span
+                        aria-hidden="true"
+                        className="absolute left-0 right-0 bottom-[2px] h-[7px] -z-10"
                         style={{ backgroundColor: item.accent }}
                       />
-                    </div>
-                  </div>
+                      {item.line1}
+                    </span>
+                    <br />
+                    <span>{item.line2}</span>
+                  </h3>
+                </div>
 
-                  {/* Signature tamalsen.dev <h3>...</h3> code block framing */}
-                  <div className="font-mono text-xs text-[#6b7280] space-y-1.5">
-                    <div>&lt;h3&gt;</div>
-                    <p className="pl-4 border-l border-white/20 font-mono text-[13px] sm:text-sm text-[#e4e4e7] leading-[1.75]">
-                      {item.desc}
-                    </p>
-                    <div>&lt;/h3&gt;</div>
-                  </div>
+                {/* Exact <h3> ... </h3> monospace framed description */}
+                <div className="font-mono text-[14px] text-white/30 space-y-2">
+                  <div>&lt;h3&gt;</div>
+                  <p className="ml-3.5 pl-4 py-0.5 border-l border-white/30 font-mono text-[14px] sm:text-[15px] leading-[1.65] text-white/95">
+                    {item.desc}
+                  </p>
+                  <div>&lt;/h3&gt;</div>
                 </div>
               </div>
             );
           })}
         </div>
+
+        {/* Subtle faded code watermark peeking underneath the panel */}
+        <pre
+          aria-hidden="true"
+          className="pointer-events-none select-none hidden sm:block font-mono text-[13px] leading-[1.6] opacity-[0.18] max-w-md mx-auto -mt-1 pl-10"
+        >
+          <span className="text-[#df058d]">&lt;html</span>{' '}
+          <span className="text-[#86efac]">lang=</span>
+          <span className="text-[#fde047]">&quot;en&quot;</span>
+          <span className="text-[#df058d]">&gt;</span>
+          {'\n'}
+          {'  '}
+          <span className="text-[#df058d]">&lt;head&gt;</span>
+          {'\n'}
+          {'    '}
+          <span className="text-[#df058d]">&lt;meta</span>{' '}
+          <span className="text-[#86efac]">name=</span>
+          <span className="text-[#fde047]">&quot;viewport&quot;</span>{' '}
+          <span className="text-[#86efac]">content=</span>
+          <span className="text-[#fde047]">&quot;width=device-width&quot;</span>
+          <span className="text-[#df058d]">&gt;</span>
+        </pre>
       </div>
     </section>
   );

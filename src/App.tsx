@@ -9,6 +9,7 @@ import { Contact } from './components/Contact';
 import { Footer } from './components/Footer';
 import { Scroll3DSection, ScrollProgressBar } from './components/Scroll3D';
 import { MagneticCursor } from './components/MagneticCursor';
+import { ScrollToTop } from './components/ScrollToTop';
 
 export const App: React.FC = () => {
   return (
@@ -33,6 +34,7 @@ export const App: React.FC = () => {
           </Scroll3DSection>
         </main>
         <Footer />
+        <ScrollToTop />
       </div>
     </MotionConfig>
   );
