@@ -220,6 +220,31 @@
   will-change: transform, color;
 }
 
+@keyframes orbPulse {
+  0%, 100% {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 0.72;
+    box-shadow:
+      0 0 28px 12px rgba(255, 118, 72, 0.55),
+      0 0 70px 28px rgba(255, 166, 77, 0.32),
+      0 0 120px 48px rgba(255, 100, 60, 0.16);
+  }
+  50% {
+    transform: translate(-50%, -50%) scale(1.14);
+    opacity: 1;
+    box-shadow:
+      0 0 38px 16px rgba(255, 90, 54, 0.85),
+      0 0 95px 40px rgba(255, 165, 80, 0.5),
+      0 0 155px 65px rgba(255, 95, 55, 0.28);
+  }
+}
+
+.hero-orb-glow {
+  background: radial-gradient(circle at 38% 38%, #ffe5b4 0%, #ff9a62 42%, #ff5a36 78%, rgba(255, 82, 50, 0.9) 100%);
+  animation: orbPulse 2.4s ease-in-out infinite;
+  will-change: transform, opacity, box-shadow;
+}
+
 /* 3D Flipping Phone Mockup */
 .phone-scene {
   width: 220px;

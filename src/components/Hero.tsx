@@ -24,27 +24,33 @@ export const Hero: React.FC = () => {
         className="pointer-events-none select-none absolute inset-0 w-full h-full object-cover object-center opacity-95"
       />
 
+      {/* Animated pulsing red-peach glowing orb aligned directly over the cube sphere */}
+      <div
+        aria-hidden="true"
+        className="hero-orb-glow pointer-events-none hidden sm:block absolute left-[59.5%] top-[33.2%] w-[3.4vw] h-[3.4vw] min-w-[34px] min-h-[34px] max-w-[58px] max-h-[58px] rounded-full mix-blend-screen"
+      />
+
       {/* Subtle top & bottom dark vignette so navbar and next section blend seamlessly */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#09131b]/55 via-transparent to-[#0d0d0d]"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#09131b]/50 via-transparent to-[#0d0d0d]"
       />
 
       {/* Top spacer for vertical centering */}
       <div className="h-4 sm:h-10 relative z-10" />
 
-      {/* Center Hero Title matching TAMAL SEN */}
+      {/* Center Hero Title matching single-line TAMAL SEN layout */}
       <motion.div
         initial={{ opacity: 0, y: 18 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.7, ease: 'easeOut' }}
-        className="relative z-10 max-w-6xl mx-auto px-2"
+        className="relative z-10 max-w-[96vw] mx-auto px-2"
       >
-        <h1 className="no-highlight font-sans font-bold uppercase text-white tracking-[0.06em] leading-none text-[clamp(3rem,10.5vw,8.75rem)] drop-shadow-[0_6px_30px_rgba(0,0,0,0.45)]">
+        <h1 className="no-highlight font-sans font-bold uppercase text-white tracking-[0.06em] leading-none text-[clamp(2.25rem,8.4vw,7.6rem)] sm:whitespace-nowrap drop-shadow-[0_6px_30px_rgba(0,0,0,0.5)]">
           SAI BHARADWAJ
         </h1>
 
-        <p className="mt-4 sm:mt-5 font-mono text-[11px] sm:text-sm md:text-[17px] tracking-[0.26em] text-white/95 uppercase drop-shadow-[0_2px_12px_rgba(0,0,0,0.6)]">
+        <p className="mt-4 sm:mt-5 font-mono text-[11px] sm:text-sm md:text-[17px] tracking-[0.26em] text-white/95 uppercase drop-shadow-[0_2px_12px_rgba(0,0,0,0.65)]">
           Software Developer, RAG &amp; Full-Stack Engineer.
         </p>
       </motion.div>
