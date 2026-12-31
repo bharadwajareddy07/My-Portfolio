@@ -104,6 +104,36 @@
   animation: scrollWheel 1.6s ease-in-out infinite;
 }
 
+@keyframes scrollPillBlink {
+  0%, 100% {
+    border-color: rgba(255, 255, 255, 0.95);
+    box-shadow: 0 0 12px rgba(255, 255, 255, 0.4), inset 0 0 8px rgba(255, 255, 255, 0.12);
+  }
+  50% {
+    border-color: #8b5cf6;
+    box-shadow: 0 0 18px rgba(139, 92, 246, 0.8), inset 0 0 10px rgba(139, 92, 246, 0.25);
+  }
+}
+
+@keyframes scrollArrowBlink {
+  0%, 100% {
+    color: #ffffff;
+    filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.65));
+  }
+  50% {
+    color: #a855f7;
+    filter: drop-shadow(0 0 8px rgba(168, 85, 247, 0.9));
+  }
+}
+
+.scroll-pill-blink {
+  animation: scrollPillBlink 1.3s ease-in-out infinite;
+}
+
+.scroll-arrow-blink {
+  animation: scrollArrowBlink 1.3s ease-in-out infinite;
+}
+
 @media print {
   body {
     background: #ffffff !important;

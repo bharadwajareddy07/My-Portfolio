@@ -79,13 +79,13 @@ export const Hero: React.FC = () => {
           })}
         </div>
 
-        {/* Exact pill scroll indicator with purple downward arrow */}
+        {/* Pill scroll indicator blinking white & violet */}
         <a
           href="#expertise"
           aria-label="Scroll to Expertise"
-          className="mt-1 w-9 h-14 rounded-full border border-white/80 flex items-end justify-center pb-3 hover:border-[#66d9ed] transition-colors group"
+          className="scroll-pill-blink mt-1 w-9 h-14 rounded-full border-2 flex items-end justify-center pb-3 transition-transform hover:scale-105"
         >
-          <ArrowDown className="w-4 h-4 text-[#a855f7] animate-bounce group-hover:text-[#66d9ed]" />
+          <ArrowDown className="scroll-arrow-blink w-4 h-4 animate-bounce" />
         </a>
       </motion.div>
     </section>
