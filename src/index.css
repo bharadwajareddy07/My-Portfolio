@@ -126,12 +126,43 @@
   }
 }
 
+@keyframes snakeSlither {
+  0% {
+    transform: translate(-3px, -22px) rotate(-18deg);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  25% {
+    transform: translate(5px, -11px) rotate(18deg);
+  }
+  50% {
+    transform: translate(-5px, 0px) rotate(-18deg);
+  }
+  75% {
+    transform: translate(5px, 11px) rotate(18deg);
+    opacity: 1;
+  }
+  92% {
+    transform: translate(-2px, 19px) rotate(-10deg);
+    opacity: 0.4;
+  }
+  100% {
+    transform: translate(-3px, -22px) rotate(-18deg);
+    opacity: 0;
+  }
+}
+
 .scroll-pill-blink {
   animation: scrollPillBlink 1.3s ease-in-out infinite;
 }
 
-.scroll-arrow-blink {
-  animation: scrollArrowBlink 1.3s ease-in-out infinite;
+.scroll-arrow-snake {
+  animation:
+    snakeSlither 2.1s ease-in-out infinite,
+    scrollArrowBlink 1.3s ease-in-out infinite;
+  will-change: transform, color;
 }
 
 @media print {
