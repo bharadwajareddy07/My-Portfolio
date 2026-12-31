@@ -54,6 +54,7 @@ const workItems: WorkCard[] = [
   {
     ...projectsData[1],
     filterGroup: 'web',
+    posterImage: '/royals-aqua-lab.png',
     posterGradient: 'from-[#172554] via-[#1d4ed8] to-[#0f172a]',
     posterIcon: Droplets,
     posterLabel: '5+ Calculations · SheetJS · jsPDF A4',
@@ -61,6 +62,7 @@ const workItems: WorkCard[] = [
   {
     ...projectsData[2],
     filterGroup: 'web',
+    posterImage: '/wedding-website.jpg',
     posterGradient: 'from-[#4a044e] via-[#86198f] to-[#0f172a]',
     posterIcon: Heart,
     posterLabel: 'India & USA Timezone · −60.8% Video',
