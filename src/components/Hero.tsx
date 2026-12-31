@@ -40,7 +40,7 @@ export const Hero: React.FC = () => {
         transition={{ duration: 0.7, ease: 'easeOut' }}
         className="relative z-10 max-w-6xl mx-auto px-2"
       >
-        <h1 className="font-sans font-bold uppercase text-white tracking-[0.06em] leading-none text-[clamp(3rem,10.5vw,8.75rem)] drop-shadow-[0_6px_30px_rgba(0,0,0,0.45)]">
+        <h1 className="no-highlight font-sans font-bold uppercase text-white tracking-[0.06em] leading-none text-[clamp(3rem,10.5vw,8.75rem)] drop-shadow-[0_6px_30px_rgba(0,0,0,0.45)]">
           SAI BHARADWAJ
         </h1>
 

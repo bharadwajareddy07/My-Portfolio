@@ -55,6 +55,36 @@
     select {
       cursor: text;
     }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    p,
+    li,
+    span,
+    a {
+      transition: color 0.18s ease, text-shadow 0.18s ease, background-color 0.18s ease;
+    }
+
+    h1:not(.no-highlight):hover,
+    h2:not(.no-highlight):hover,
+    h3:not(.no-highlight):hover,
+    h4:not(.no-highlight):hover {
+      color: #8be9fd !important;
+      -webkit-text-fill-color: #8be9fd;
+      text-shadow:
+        0 0 18px rgba(139, 233, 253, 0.75),
+        0 0 38px rgba(124, 92, 255, 0.55);
+    }
+
+    p:hover,
+    li:hover {
+      color: #8be9fd !important;
+      background-color: rgba(124, 92, 255, 0.14);
+      border-radius: 4px;
+      text-shadow: 0 0 12px rgba(139, 233, 253, 0.5);
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -287,6 +317,7 @@
   from {
     transform: rotateY(0deg) rotateX(-8deg);
   }
+
   to {
     transform: rotateY(360deg) rotateX(-8deg);
   }
