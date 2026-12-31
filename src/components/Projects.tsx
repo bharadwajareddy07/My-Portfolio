@@ -1,11 +1,12 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowUpRight, Github, X, FileText, Sparkles, Terminal, Droplets, Heart, Workflow, Globe } from 'lucide-react';
+import { ArrowUpRight, Github, X, Sparkles, Terminal, Droplets, Heart, Workflow, Globe, Anchor } from 'lucide-react';
 import { projectsData, type ProjectDetail } from '../data/projects';
 
 interface WorkCard extends ProjectDetail {
-  filterGroup: 'rag' | 'web' | 'automation';
+  filterGroup: 'web' | 'automation';
   wide?: boolean;
+  posterImage?: string;
   posterGradient: string;
   posterIcon: React.ElementType;
   posterLabel: string;
@@ -13,33 +14,34 @@ interface WorkCard extends ProjectDetail {
 
 const workItems: WorkCard[] = [
   {
-    id: 'rag-pdf-analyzer',
-    title: 'RAG PDF Analyzer',
-    subtitle: 'End-to-End Document Intelligence',
+    id: 'royalsmarine',
+    title: 'RoyalsMarine',
+    subtitle: 'Aquaculture Operations & Farm Management Platform',
     category: 'Web Application',
     badge: 'Featured Project',
-    accentColor: '#7c5cff',
-    filterGroup: 'rag',
+    accentColor: '#2563eb',
+    filterGroup: 'web',
     wide: true,
-    posterGradient: 'from-[#2e1065] via-[#4c1d95] to-[#0f172a]',
-    posterIcon: FileText,
-    posterLabel: '500 tok · 200 overlap · 384-dim Qdrant',
+    posterImage: '/royalsmarine.jpg',
+    posterGradient: 'from-[#1d4ed8] via-[#1e40af] to-[#0f172a]',
+    posterIcon: Anchor,
+    posterLabel: '4 User Roles · 5 KPIs · GPS Visualization',
     description:
-      'Transforms uploaded PDFs into queryable knowledge sources through an end-to-end Retrieval-Augmented Generation pipeline with Qdrant cosine similarity vector search.',
+      'Centralized platform digitizing aquaculture operations for farm management, pond records, and feed performance tracking across 4 user roles and 5 core performance indicators.',
     problem:
-      'Standard LLMs cannot accurately answer questions grounded inside private, uploaded PDF documents.',
+      'Aquaculture farms relied on fragmented records across multiple roles, making pond tracking, feed monitoring, and location-linked reporting difficult to coordinate.',
     solution:
-      'Engineered an end-to-end RAG pipeline using LlamaIndex chunking, 384-dim embeddings, Qdrant vector search, Inngest orchestration, and Groq LLM inference.',
+      'Built a unified operations platform connecting Admin, ASM, Agent, and Dealer workflows with FCR, ABW, biomass, mortality, and harvest monitoring plus GPS-based farm visualization.',
     architecture:
-      'FastAPI → Inngest → LlamaIndex (500/200 tok) → 384-dim Embeddings → Qdrant Cosine → Groq.',
-    technologies: ['Python', 'FastAPI', 'LlamaIndex', 'Qdrant', 'Groq', 'Inngest'],
+      'Role-Based Web Platform (Admin / ASM / Agent / Dealer) → Unified KPI Monitoring → GPS Farm Record Visualization.',
+    technologies: ['React', 'JavaScript', 'APIs', 'SQL', 'GPS Visualization'],
     keyFeatures: [
-      '500-token chunks with 200-token overlap',
-      '384-dimensional embeddings in Qdrant',
-      'Cosine similarity semantic retrieval',
-      'Async ingestion with Inngest & fast Groq responses',
+      'Centralized farm management, pond records, and feed performance tracking',
+      'Connects 4 user roles: Admin, ASM, Agent, and Dealer',
+      'Integrates 5 KPIs: FCR, ABW, biomass, mortality, and harvest',
+      'GPS-based farm visualization linking locations with digital records',
     ],
-    githubUrl: 'https://github.com/bharadwajareddy07/RAG',
+    githubUrl: 'https://github.com/bharadwajareddy07',
   },
   {
     ...projectsData[0],
@@ -82,7 +84,6 @@ const workItems: WorkCard[] = [
 const filterDefs = [
   { key: 'all', label: 'All', count: workItems.length },
   { key: 'web', label: 'Web Development', count: workItems.filter((w) => w.filterGroup === 'web').length },
-  { key: 'rag', label: 'RAG & AI', count: workItems.filter((w) => w.filterGroup === 'rag').length },
   { key: 'automation', label: 'Automation', count: workItems.filter((w) => w.filterGroup === 'automation').length },
 ] as const;
 
@@ -138,7 +139,7 @@ export const Projects: React.FC = () => {
                   />
                 </svg>
                 <h3 className="font-mono text-xl sm:text-2xl font-bold text-white">
-                  RAG PDF Analyzer
+                  RoyalsMarine
                 </h3>
                 <a
                   href="#filter-section"
@@ -152,7 +153,7 @@ export const Projects: React.FC = () => {
               <div
                 onClick={() => setSelected(workItems[0])}
                 className="order-1 sm:order-2 phone-scene cursor-pointer"
-                title="Hover to pause · Click to inspect RAG PDF Analyzer"
+                title="Hover to pause · Click to inspect RoyalsMarine"
               >
                 <div className="phone-3d">
                   <div className="phone-body" />
@@ -162,7 +163,7 @@ export const Projects: React.FC = () => {
                     <div className="space-y-3 w-full">
                       <div className="flex items-center justify-center gap-1.5 font-mono text-[10px] text-[#8be9fd]">
                         <Sparkles className="w-3.5 h-3.5 text-[#7c5cff]" />
-                        <span>RAG_PIPELINE</span>
+                        <span>ROYALS_MARINE</span>
                       </div>
                       <div>
                         <h2 className="text-[22px] sm:text-[26px] font-bold text-white leading-tight">
@@ -173,8 +174,8 @@ export const Projects: React.FC = () => {
                         </p>
                       </div>
                       <div className="p-2.5 rounded-xl bg-white/[0.06] border border-white/10 font-mono text-[9px] sm:text-[10px] text-[#8be9fd]">
-                        RAG PDF Analyzer
-                        <div className="text-[#aab8cc] mt-0.5">500 / 200 tok · Qdrant</div>
+                        Aquaculture Platform
+                        <div className="text-[#aab8cc] mt-0.5">4 Roles · 5 KPIs · GPS</div>
                       </div>
                     </div>
                   </div>
@@ -231,19 +232,32 @@ export const Projects: React.FC = () => {
                   className={`bg-[#1a1a1a] rounded-[8px] overflow-hidden cursor-pointer flex flex-col group border border-white/[0.05] hover:border-[#7c5cff]/50 transition-colors ${isWide ? 'md:col-span-2' : ''
                     }`}
                 >
-                  {/* Visual Poster Banner */}
-                  <div
-                    className={`relative w-full ${isWide ? 'h-[210px] sm:h-[260px]' : 'h-[190px] sm:h-[220px]'
-                      } bg-gradient-to-br ${project.posterGradient} flex flex-col items-center justify-center p-6 overflow-hidden`}
-                  >
-                    <Icon
-                      className="w-12 h-12 sm:w-14 sm:h-14 text-white/90 group-hover:scale-110 transition-transform duration-300"
-                      strokeWidth={1.5}
-                    />
-                    <span className="mt-3 font-mono text-[10px] sm:text-xs text-white/75 tracking-wider text-center">
-                      {project.posterLabel}
-                    </span>
-                  </div>
+                  {/* Visual Poster Banner or Real Screenshot */}
+                  {project.posterImage ? (
+                    <div
+                      className={`relative w-full ${isWide ? 'h-[210px] sm:h-[260px]' : 'h-[190px] sm:h-[220px]'
+                        } overflow-hidden bg-[#1d4ed8]`}
+                    >
+                      <img
+                        src={project.posterImage}
+                        alt={project.title}
+                        className="w-full h-full object-cover object-center group-hover:scale-[1.03] transition-transform duration-300"
+                      />
+                    </div>
+                  ) : (
+                    <div
+                      className={`relative w-full ${isWide ? 'h-[210px] sm:h-[260px]' : 'h-[190px] sm:h-[220px]'
+                        } bg-gradient-to-br ${project.posterGradient} flex flex-col items-center justify-center p-6 overflow-hidden`}
+                    >
+                      <Icon
+                        className="w-12 h-12 sm:w-14 sm:h-14 text-white/90 group-hover:scale-110 transition-transform duration-300"
+                        strokeWidth={1.5}
+                      />
+                      <span className="mt-3 font-mono text-[10px] sm:text-xs text-white/75 tracking-wider text-center">
+                        {project.posterLabel}
+                      </span>
+                    </div>
+                  )}
 
                   {/* Card Content */}
                   <div className="p-5 sm:p-6">
