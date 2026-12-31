@@ -153,18 +153,24 @@ export const Projects: React.FC = () => {
                 </a>
               </div>
 
-              {/* 3D Flipping Phone Mockup (exact CSS 8s linear 360° flip, pauses on hover) */}
+              {/* 3D Flipping iPhone Pro Mockup (8s linear 360° flip, pauses on hover) */}
               <div
                 onClick={() => setSelected(workItems[0])}
                 className="order-1 sm:order-2 phone-scene cursor-pointer"
                 title="Hover to pause · Click to inspect RoyalsMarine"
               >
                 <div className="phone-3d">
-                  <div className="phone-body" />
+                  <div className="phone-body">
+                    <span className="phone-btn-right" />
+                    <span className="phone-btn-left-top" />
+                    <span className="phone-btn-left-mid" />
+                    <span className="phone-btn-left-low" />
+                  </div>
 
-                  <div className="phone-face phone-front p-4 text-center">
+                  {/* Front iPhone Screen — Dynamic Island + White RoyalsMarine UI + Home Bar */}
+                  <div className="phone-face phone-front px-4 text-center">
                     <div className="phone-notch" />
-                    <div className="space-y-2.5 w-full pt-4">
+                    <div className="space-y-2.5 w-full my-auto">
                       <img
                         src="https://royals-aqualab.pages.dev/logo.png"
                         alt="RoyalsMarine Logo"
@@ -192,16 +198,23 @@ export const Projects: React.FC = () => {
                         GPS Farm Visualization
                       </div>
                     </div>
+                    <div className="phone-home-bar" />
                   </div>
 
+                  {/* Back iPhone Pro Titanium Panel — Iconic 3-Lens Triangular Camera */}
                   <div className="phone-face phone-back">
-                    <div className="phone-camera-module">
-                      <div className="phone-lens" />
-                      <div className="phone-lens" />
-                      <div className="phone-lens" />
-                      <div className="phone-lens" />
+                    <div className="iphone-camera-bump">
+                      <div className="iphone-lens iphone-lens-1" />
+                      <div className="iphone-lens iphone-lens-2" />
+                      <div className="iphone-lens iphone-lens-3" />
+                      <div className="iphone-flash" />
+                      <div className="iphone-lidar" />
                     </div>
-                    <div className="phone-logo">✦</div>
+                    <div className="phone-logo">
+                      <span className="font-mono text-base font-semibold tracking-tight text-white/75">
+                        Bharadwaj<span className="text-[#66d9ed]">.</span><span className="text-[#9b51e0]">_</span>
+                      </span>
+                    </div>
                   </div>
                 </div>
               </div>

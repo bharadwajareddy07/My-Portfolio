@@ -57,10 +57,10 @@ export const Navbar: React.FC = () => {
                 onClick={(e) => handleNav(e, item.href)}
                 className="group flex flex-col items-end leading-none"
               >
-                <span className="text-[10px] text-white/70 group-hover:text-[#66d9ed] transition-colors mb-1">
+                <span className="text-[11px] text-white/70 group-hover:text-[#66d9ed] transition-colors mb-1">
                   {item.num}
                 </span>
-                <span className="text-sm lg:text-[15px] text-white group-hover:text-[#66d9ed] transition-colors whitespace-nowrap">
+                <span className="text-[15.5px] lg:text-[17px] text-white group-hover:text-[#66d9ed] transition-colors whitespace-nowrap">
                   {item.label}
                 </span>
               </a>
