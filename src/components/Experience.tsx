@@ -1,37 +1,59 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ChevronDown, ArrowUpRight } from 'lucide-react';
+import { Plus, Minus, MapPin, ExternalLink, Cpu } from 'lucide-react';
 import { experienceData } from '../data/experience';
 import { educationData } from '../data/education';
-import { certificationsData } from '../data/certifications';
 
-interface AccordionItem {
+interface ExpCard {
   id: string;
   header: string;
   date: string;
-  bullets: string[];
+  location: string;
+  linkLabel?: string;
+  linkUrl?: string;
+  summary: string;
   tags: string[];
-  githubUrl?: string;
+  logoUrl?: string;
+  logoAlt?: string;
 }
 
-const tabs: AccordionItem[] = [
-  ...experienceData.map((exp) => ({
-    id: exp.id,
-    header: `${exp.role} @ ${exp.company}`,
-    date: exp.period,
-    bullets: exp.highlights,
-    tags: exp.techStack,
-    githubUrl: exp.githubUrl,
-  })),
+const tabs: ExpCard[] = [
   {
-    id: 'education-certs',
+    id: experienceData[0].id,
+    header: 'RoyalsMarine — Aquaculture Platform',
+    date: 'Nov 2026 – Present',
+    location: 'Andhra Pradesh, India',
+    linkLabel: 'royals-aqualab.pages.dev',
+    linkUrl: 'https://royals-aqualab.pages.dev',
+    summary:
+      'Digitizing aquaculture operations through a centralized platform connecting 4 user roles (Admin, ASM, Agent, Dealer), 5 core KPIs (FCR, ABW, biomass, mortality, harvest), and GPS-based farm visualization.',
+    tags: ['React', 'JavaScript', 'APIs', 'SQL', 'GPS'],
+    logoUrl: 'https://royals-aqualab.pages.dev/logo.png',
+    logoAlt: 'RoyalsMarine',
+  },
+  {
+    id: experienceData[1].id,
+    header: 'RAG PDF Analyzer @ Document Intelligence',
+    date: '2026',
+    location: 'Remote / Personal Project',
+    linkLabel: 'github.com/bharadwajareddy07/RAG',
+    linkUrl: 'https://github.com/bharadwajareddy07/RAG',
+    summary:
+      'Built an end-to-end Retrieval-Augmented Generation pipeline transforming uploaded PDFs into queryable knowledge with 500-token chunks, 200-token overlap, and 384-dim Qdrant cosine vector search.',
+    tags: ['Python', 'FastAPI', 'LlamaIndex', 'Qdrant', 'Groq', 'Inngest'],
+  },
+  {
+    id: 'education-srkr',
     header: 'B.Tech CSIT @ SRKR Engineering College',
     date: `CGPA ${educationData[0].cgpa}`,
-    bullets: [
-      `${educationData[0].degree} — ${educationData[0].location}`,
-      ...certificationsData.map((c) => `Certification: ${c.title} – ${c.issuer}`),
-    ],
-    tags: ['CSIT', 'CGPA 9.34', 'Scaler', 'LetsUpgrade'],
+    location: 'Andhra Pradesh, India',
+    linkLabel: 'srkrec.ac.in',
+    linkUrl: 'https://www.srkrec.ac.in',
+    summary:
+      'Pursuing B.Tech in Computer Science and Information Technology with a 9.34/10 CGPA. Certified in LLM & RAG (Scaler), Python (LetsUpgrade), and React (LetsUpgrade).',
+    tags: ['CSIT', '9.34 CGPA', 'Scaler', 'LetsUpgrade'],
+    logoUrl: 'https://www.srkrec.ac.in/assets/images/logo/srkr-emblem.webp',
+    logoAlt: 'SRKR Engineering College',
   },
 ];
 
@@ -39,46 +61,45 @@ export const Experience: React.FC = () => {
   const [openId, setOpenId] = useState<string>(tabs[0].id);
 
   return (
-    <section id="experience" className="section-spacing">
-      <div className="section-container max-w-4xl">
-        <div className="text-center mb-10">
-          <h2 className="text-3xl sm:text-5xl font-bold tracking-tight text-white">
-            Professional Experience
-          </h2>
-        </div>
+    <section id="experience" className="py-20 sm:py-24 bg-[#1a191d]">
+      <div className="max-w-[740px] mx-auto px-4 sm:px-6">
+        <h2 className="text-center font-sans font-semibold text-white tracking-[-0.02em] leading-[1.06] text-4xl sm:text-6xl mb-10 sm:mb-12">
+          Professional
+          <br />
+          Experience
+        </h2>
 
-        <div className="space-y-3">
+        <div className="space-y-3.5">
           {tabs.map((tab) => {
             const isOpen = openId === tab.id;
             return (
-              <div
-                key={tab.id}
-                className="rounded-xl overflow-hidden border border-white/10 bg-[#141418]/80"
-              >
+              <div key={tab.id}>
+                {/* Separate Rounded Header Bar matching screenshot */}
                 <button
                   type="button"
                   onClick={() => setOpenId(isOpen ? '' : tab.id)}
-                  className={`w-full px-5 sm:px-6 py-4 flex items-center justify-between gap-4 text-left transition-colors cursor-pointer ${
+                  className={`w-full px-5 sm:px-6 py-3.5 rounded-[6px] flex items-center justify-between gap-4 text-left transition-colors cursor-pointer ${
                     isOpen
-                      ? 'bg-[#7c5cff] text-white'
-                      : 'bg-[#1a1a22] text-[#e4e4e7] hover:bg-[#22222c]'
+                      ? 'bg-[#740cdc] text-white'
+                      : 'bg-[#490d82] text-white/95 hover:bg-[#5c12a3]'
                   }`}
                 >
-                  <span className="font-semibold text-sm sm:text-base truncate">
+                  <span className="font-semibold text-sm sm:text-[15px] truncate">
                     {tab.header}
                   </span>
-                  <div className="flex items-center gap-3 shrink-0">
-                    <span className="hidden sm:inline font-mono text-xs opacity-90">
+                  <div className="flex items-center gap-4 shrink-0">
+                    <span className="hidden sm:inline font-sans font-semibold text-xs sm:text-[13px] opacity-95">
                       {tab.date}
                     </span>
-                    <ChevronDown
-                      className={`w-4 h-4 transition-transform duration-200 ${
-                        isOpen ? 'rotate-180' : ''
-                      }`}
-                    />
+                    {isOpen ? (
+                      <Minus className="w-4 h-4 text-white/90" />
+                    ) : (
+                      <Plus className="w-4 h-4 text-white/90" />
+                    )}
                   </div>
                 </button>
 
+                {/* Separate Expanded Dark-Violet Body Card */}
                 <AnimatePresence initial={false}>
                   {isOpen && (
                     <motion.div
@@ -88,42 +109,59 @@ export const Experience: React.FC = () => {
                       transition={{ duration: 0.22 }}
                       className="overflow-hidden"
                     >
-                      <div className="px-5 sm:px-6 py-5 bg-[#201936]/70 space-y-4">
-                        <div className="sm:hidden font-mono text-[11px] text-[#8be9fd]">
-                          {tab.date}
-                        </div>
+                      <div className="mt-3 rounded-[6px] bg-[#241d41] px-5 sm:px-6 py-5 sm:py-6 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+                        <div className="space-y-3.5 max-w-[520px]">
+                          {/* Meta row: location + link */}
+                          <div className="flex flex-wrap items-center gap-x-5 gap-y-1.5 font-mono text-xs text-[#d4d4d8]">
+                            <span className="inline-flex items-center gap-1.5">
+                              <MapPin className="w-3.5 h-3.5 text-[#c084fc]" />
+                              {tab.location}
+                            </span>
+                            {tab.linkUrl && tab.linkLabel && (
+                              <a
+                                href={tab.linkUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="inline-flex items-center gap-1.5 hover:text-[#8be9fd] transition-colors"
+                              >
+                                <ExternalLink className="w-3.5 h-3.5 text-[#c084fc]" />
+                                {tab.linkLabel}
+                              </a>
+                            )}
+                          </div>
 
-                        <ul className="space-y-2 text-sm text-[#e4e4e7] leading-relaxed">
-                          {tab.bullets.map((b) => (
-                            <li key={b} className="flex items-start gap-2.5">
-                              <span className="mt-2 w-1.5 h-1.5 rounded-full bg-[#8be9fd] shrink-0" />
-                              <span>{b}</span>
-                            </li>
-                          ))}
-                        </ul>
+                          {/* Compact summary paragraph */}
+                          <p className="text-[13px] sm:text-sm text-white/90 leading-[1.6]">
+                            {tab.summary}
+                          </p>
 
-                        <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
-                          <div className="flex flex-wrap gap-2">
+                          {/* Pill tags */}
+                          <div className="flex flex-wrap gap-2 pt-0.5">
                             {tab.tags.map((tag) => (
                               <span
                                 key={tag}
-                                className="px-3 py-1 rounded-full bg-[#2c2550] border border-white/10 font-mono text-[11px] text-[#c4b5fd]"
+                                className="px-3 py-1 rounded-full bg-[#2c3573] text-[11px] font-medium text-[#d8e2ff]"
                               >
                                 {tag}
                               </span>
                             ))}
                           </div>
+                        </div>
 
-                          {tab.githubUrl && (
-                            <a
-                              href={tab.githubUrl}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="inline-flex items-center gap-1 font-mono text-xs text-[#8be9fd] hover:underline"
-                            >
-                              <span>GitHub</span>
-                              <ArrowUpRight className="w-3.5 h-3.5" />
-                            </a>
+                        {/* Right-side Logo */}
+                        <div className="shrink-0 flex items-center justify-center sm:pr-2">
+                          {tab.logoUrl ? (
+                            <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-xl bg-white/95 p-2 flex items-center justify-center shadow-md">
+                              <img
+                                src={tab.logoUrl}
+                                alt={tab.logoAlt || ''}
+                                className="w-full h-full object-contain"
+                              />
+                            </div>
+                          ) : (
+                            <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-xl bg-[#740cdc]/30 border border-[#a855f7]/40 flex items-center justify-center">
+                              <Cpu className="w-9 h-9 text-[#8be9fd]" strokeWidth={1.6} />
+                            </div>
                           )}
                         </div>
                       </div>

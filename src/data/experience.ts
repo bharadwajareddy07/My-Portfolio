@@ -16,8 +16,8 @@ export const experienceData: ExperienceItem[] = [
   {
     id: 'royals-marine',
     type: 'Industry Experience',
-    role: 'Software Developer',
-    company: 'RoyalsMarine',
+    role: 'Developer',
+    company: 'RoyalsMarine (Aquaculture Platform)',
     period: 'November 2026 – Present',
     summary:
       'Digitizing aquaculture operations through a centralized platform for farm management, pond records, and feed performance tracking.',

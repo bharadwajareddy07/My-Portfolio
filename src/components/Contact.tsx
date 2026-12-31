@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Award, Sparkles, Copy, Check } from 'lucide-react';
+import { Award, Sparkles, Copy, Check, BadgeCheck, Users, Database, Zap } from 'lucide-react';
 import { certificationsData } from '../data/certifications';
 
 export const Contact: React.FC = () => {
@@ -75,10 +75,10 @@ export const Contact: React.FC = () => {
             </div>
           </div>
 
-          {/* Right Side — Vibrant Purple / Blue / Deep-Purple Gradient Bento Cards (with REAL resume highlights!) */}
-          <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
+          {/* Right Side — Flush Square-Cornered Gradient Bento Cards */}
+          <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-0">
             {/* Tall Purple Card: Profile & Education */}
-            <div className="sm:row-span-2 rounded-xl p-6 text-white bg-gradient-to-br from-[#8a2be2] to-[#aa5ff5] flex flex-col justify-between gap-6">
+            <div className="sm:row-span-2 p-6 text-white bg-gradient-to-br from-[#8a2be2] to-[#aa5ff5] flex flex-col justify-between gap-6">
               <div className="space-y-4">
                 <div className="w-16 h-16 rounded-full bg-white p-1.5 shadow-md flex items-center justify-center overflow-hidden">
                   <img
@@ -100,27 +100,41 @@ export const Contact: React.FC = () => {
             </div>
 
             {/* Blue Card: Certifications */}
-            <div className="rounded-xl p-6 text-white bg-gradient-to-br from-[#1e90ff] to-[#3b82f6] space-y-3">
-              <div className="w-11 h-11 rounded-full bg-white/15 flex items-center justify-center">
-                <Award className="w-5 h-5 text-white" />
+            <div className="p-6 text-white bg-gradient-to-br from-[#1e90ff] to-[#3b82f6] space-y-3.5">
+              <div className="w-12 h-12 rounded-full bg-white/20 flex items-center justify-center shadow-sm">
+                <Award className="w-6 h-6 text-white" />
               </div>
-              <h4 className="font-bold text-base text-white">Certifications</h4>
-              <ul className="space-y-1 text-xs text-white/95 leading-relaxed">
+              <h4 className="no-highlight font-bold text-base text-white">Certifications</h4>
+              <ul className="space-y-2 text-xs text-white/95 leading-relaxed">
                 {certificationsData.map((c) => (
-                  <li key={c.id}>&bull; {c.title} — {c.issuer}</li>
+                  <li key={c.id} className="flex items-start gap-2">
+                    <BadgeCheck className="w-4 h-4 text-white/90 shrink-0 mt-0.5" />
+                    <span>{c.title} — {c.issuer}</span>
+                  </li>
                 ))}
               </ul>
             </div>
 
             {/* Deep Purple Card: Impact */}
-            <div className="rounded-xl p-6 text-white bg-gradient-to-br from-[#6800c9] to-[#8826e9] space-y-3">
-              <div className="w-11 h-11 rounded-full bg-white/15 flex items-center justify-center">
-                <Sparkles className="w-5 h-5 text-white" />
+            <div className="p-6 text-white bg-gradient-to-br from-[#6800c9] to-[#8826e9] space-y-3.5">
+              <div className="w-12 h-12 rounded-full bg-white/20 flex items-center justify-center shadow-sm">
+                <Sparkles className="w-6 h-6 text-white" />
               </div>
-              <h4 className="font-bold text-base text-white">Key Metrics</h4>
-              <p className="text-xs text-white/95 leading-relaxed">
-                4 user roles &amp; 5 KPIs unified at RoyalsMarine &bull; 384-dim Qdrant vector search &bull; 60.8% video size reduction on client wedding site.
-              </p>
+              <h4 className="no-highlight font-bold text-base text-white">Key Metrics</h4>
+              <ul className="space-y-2 text-xs text-white/95 leading-relaxed">
+                <li className="flex items-start gap-2">
+                  <Users className="w-4 h-4 text-white/90 shrink-0 mt-0.5" />
+                  <span>4 user roles &amp; 5 KPIs unified in RoyalsMarine</span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <Database className="w-4 h-4 text-white/90 shrink-0 mt-0.5" />
+                  <span>384-dim Qdrant cosine vector search</span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <Zap className="w-4 h-4 text-white/90 shrink-0 mt-0.5" />
+                  <span>60.8% video size reduction on client site</span>
+                </li>
+              </ul>
             </div>
           </div>
         </div>

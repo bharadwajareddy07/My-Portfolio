@@ -51,7 +51,7 @@ export const About: React.FC = () => {
             </p>
 
             <p className="text-sm sm:text-base text-[#57534E] leading-relaxed">
-              Currently a Software Developer at <span className="text-[#18181B] font-medium">RoyalsMarine</span>, digitizing aquaculture operations across 4 user roles and 5 KPIs with GPS-based farm visualization. Also building document intelligence pipelines with FastAPI, LlamaIndex, Qdrant, Groq, and Inngest.
+              Currently developing <span className="text-[#18181B] font-medium">RoyalsMarine</span>, an aquaculture operations platform digitizing farm workflows across 4 user roles and 5 KPIs with GPS-based farm visualization. Also building document intelligence pipelines with FastAPI, LlamaIndex, Qdrant, Groq, and Inngest.
             </p>
 
             <div className="pt-3 border-t border-[#E7E5E4]">

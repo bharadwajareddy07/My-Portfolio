@@ -58,7 +58,7 @@ export const ResumeSection: React.FC = () => {
                 Vanukuri Sai Bharadwaja Reddy
               </h3>
               <p className="text-xs font-mono text-[#C2410C] mt-1">
-                Software Developer @ RoyalsMarine &bull; B.Tech CSIT (9.34/10)
+                Software Developer &bull; Developing RoyalsMarine &bull; B.Tech CSIT (9.34/10)
               </p>
             </div>
             <div className="flex flex-wrap gap-2 text-xs font-mono">
