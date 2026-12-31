@@ -76,26 +76,68 @@ export const Expertise: React.FC = () => {
           })}
         </div>
 
-        {/* Subtle faded code watermark peeking underneath the panel */}
+        {/* Subtle faded VS Code HTML easter egg peeking underneath the panel */}
         <pre
           aria-hidden="true"
-          className="pointer-events-none select-none hidden sm:block font-mono text-[13px] leading-[1.6] opacity-[0.18] max-w-md mx-auto -mt-1 pl-10"
+          className="pointer-events-none select-none hidden sm:block font-mono text-[13px] leading-[1.65] opacity-[0.22] max-w-[650px] mx-auto -mt-2 pl-2 overflow-hidden"
         >
           <span className="text-[#df058d]">&lt;html</span>{' '}
           <span className="text-[#86efac]">lang=</span>
           <span className="text-[#fde047]">&quot;en&quot;</span>
           <span className="text-[#df058d]">&gt;</span>
           {'\n'}
-          {'  '}
+          <span className="text-white/15">│ </span>
           <span className="text-[#df058d]">&lt;head&gt;</span>
           {'\n'}
-          {'    '}
+          <span className="text-white/15">│ │ </span>
           <span className="text-[#df058d]">&lt;meta</span>{' '}
           <span className="text-[#86efac]">name=</span>
           <span className="text-[#fde047]">&quot;viewport&quot;</span>{' '}
           <span className="text-[#86efac]">content=</span>
-          <span className="text-[#fde047]">&quot;width=device-width&quot;</span>
+          <span className="text-[#fde047]">&quot;width=device-width, initial-scale=1.0&quot;</span>
           <span className="text-[#df058d]">&gt;</span>
+          {'\n'}
+          <span className="text-white/15">│ │ </span>
+          <span className="text-[#df058d]">&lt;title&gt;</span>
+          <span className="text-white/75">What do I do</span>
+          <span className="text-[#df058d]">&lt;/title&gt;</span>
+          {'\n'}
+          <span className="text-white/15">│ </span>
+          <span className="text-[#df058d]">&lt;/head&gt;</span>
+          {'\n'}
+          <span className="text-white/15">│ </span>
+          <span className="text-[#df058d]">&lt;body&gt;</span>
+          {'\n'}
+          <span className="text-white/15">│ │ </span>
+          <span className="text-[#df058d]">&lt;h1&gt;</span>
+          <span className="text-white/75">Things I do to get a perfect background image</span>
+          <span className="text-[#df058d]">&lt;/h1&gt;</span>
+          {'\n'}
+          <span className="text-white/15">│ │ </span>
+          <span className="text-[#df058d]">&lt;p&gt;</span>
+          {'\n'}
+          <span className="text-white/15">│ │ │ </span>
+          <span className="text-white/75">Maybe I should stop tinkering with VSCode settings</span>
+          {'\n'}
+          <span className="text-white/15">│ │ │ </span>
+          <span className="text-white/75">just to take a screenshot of this dummy html code.</span>
+          {'\n'}
+          <span className="text-white/15">│ │ </span>
+          <span className="text-[#df058d]">&lt;/p&gt;</span>
+          {'\n'}
+          <span className="text-white/15">│ │ </span>
+          <span className="text-[#df058d]">&lt;span&gt;</span>
+          {'\n'}
+          <span className="text-white/15">│ │ │ </span>
+          <span className="text-white/75">Oops, Almost forgot to say &quot;Hello World!&quot;!</span>
+          {'\n'}
+          <span className="text-white/15">│ │ </span>
+          <span className="text-[#df058d]">&lt;/span&gt;</span>
+          {'\n'}
+          <span className="text-white/15">│ </span>
+          <span className="text-[#df058d]">&lt;/body&gt;</span>
+          {'\n'}
+          <span className="text-[#df058d]">&lt;/html&gt;</span>
         </pre>
       </div>
     </section>
