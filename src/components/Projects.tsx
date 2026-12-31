@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowUpRight, Github, X, FileText, Database, Sparkles, Terminal, Droplets, Heart, Workflow, Globe } from 'lucide-react';
+import { ArrowUpRight, Github, X, FileText, Sparkles, Terminal, Droplets, Heart, Workflow, Globe } from 'lucide-react';
 import { projectsData, type ProjectDetail } from '../data/projects';
 
 interface WorkCard extends ProjectDetail {
@@ -148,28 +148,45 @@ export const Projects: React.FC = () => {
                 </a>
               </div>
 
-              {/* Tilted Phone Mockup showing live RAG PDF UI */}
+              {/* 3D Flipping Phone Mockup (exact CSS 8s linear 360° flip, pauses on hover) */}
               <div
                 onClick={() => setSelected(workItems[0])}
-                className="order-1 sm:order-2 w-[235px] sm:w-[260px] rounded-[32px] border-[6px] border-[#272733] bg-[#0f0f15] p-4 shadow-[0_30px_60px_rgba(0,0,0,0.55)] -rotate-[5deg] hover:rotate-0 transition-transform duration-300 cursor-pointer"
+                className="order-1 sm:order-2 phone-scene cursor-pointer"
+                title="Hover to pause · Click to inspect RAG PDF Analyzer"
               >
-                <div className="w-16 h-1.5 rounded-full bg-white/15 mx-auto mb-4" />
-                <div className="space-y-3 text-left">
-                  <div className="flex items-center justify-between">
-                    <span className="font-mono text-[10px] text-[#8be9fd]">RAG_PIPELINE</span>
-                    <Sparkles className="w-3.5 h-3.5 text-[#7c5cff]" />
+                <div className="phone-3d">
+                  <div className="phone-body" />
+
+                  <div className="phone-face phone-front p-4 text-center">
+                    <div className="phone-notch" />
+                    <div className="space-y-3 w-full">
+                      <div className="flex items-center justify-center gap-1.5 font-mono text-[10px] text-[#8be9fd]">
+                        <Sparkles className="w-3.5 h-3.5 text-[#7c5cff]" />
+                        <span>RAG_PIPELINE</span>
+                      </div>
+                      <div>
+                        <h2 className="text-[22px] sm:text-[26px] font-bold text-white leading-tight">
+                          Hello!
+                        </h2>
+                        <p className="text-[#aab8cc] text-[11px] sm:text-xs mt-1">
+                          Welcome to my portfolio
+                        </p>
+                      </div>
+                      <div className="p-2.5 rounded-xl bg-white/[0.06] border border-white/10 font-mono text-[9px] sm:text-[10px] text-[#8be9fd]">
+                        RAG PDF Analyzer
+                        <div className="text-[#aab8cc] mt-0.5">500 / 200 tok · Qdrant</div>
+                      </div>
+                    </div>
                   </div>
-                  <div className="p-3 rounded-xl bg-gradient-to-br from-[#7c5cff]/30 to-[#1e1b4b] border border-white/10">
-                    <FileText className="w-5 h-5 text-[#8be9fd] mb-1.5" />
-                    <div className="text-xs font-semibold text-white">PDF Knowledge Base</div>
-                    <div className="font-mono text-[9px] text-[#cfcfcf] mt-0.5">500 tok · 200 overlap</div>
-                  </div>
-                  <div className="p-2.5 rounded-lg bg-white/[0.04] border border-white/10 flex items-center gap-2">
-                    <Database className="w-4 h-4 text-[#ff79c6]" />
-                    <div className="font-mono text-[10px] text-white">Qdrant · 384-dim</div>
-                  </div>
-                  <div className="p-2.5 rounded-lg bg-white/[0.04] border border-white/10 font-mono text-[10px] text-[#8be9fd]">
-                    cosine_search() → Groq
+
+                  <div className="phone-face phone-back">
+                    <div className="phone-camera-module">
+                      <div className="phone-lens" />
+                      <div className="phone-lens" />
+                      <div className="phone-lens" />
+                      <div className="phone-lens" />
+                    </div>
+                    <div className="phone-logo">✦</div>
                   </div>
                 </div>
               </div>
@@ -189,11 +206,10 @@ export const Projects: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => setActiveFilter(f.key)}
-                    className={`cursor-pointer transition-colors ${
-                      activeFilter === f.key
-                        ? 'text-[#03f3f7] font-bold'
-                        : 'text-[#aaa] hover:text-[#03f3f7]'
-                    }`}
+                    className={`cursor-pointer transition-colors ${activeFilter === f.key
+                      ? 'text-[#03f3f7] font-bold'
+                      : 'text-[#aaa] hover:text-[#03f3f7]'
+                      }`}
                   >
                     {f.label}
                     <sup className="ml-0.5 text-[10px]">0{f.count}</sup>
@@ -212,15 +228,13 @@ export const Projects: React.FC = () => {
                 <article
                   key={project.id}
                   onClick={() => setSelected(project)}
-                  className={`bg-[#1a1a1a] rounded-[8px] overflow-hidden cursor-pointer flex flex-col group border border-white/[0.05] hover:border-[#7c5cff]/50 transition-colors ${
-                    isWide ? 'md:col-span-2' : ''
-                  }`}
+                  className={`bg-[#1a1a1a] rounded-[8px] overflow-hidden cursor-pointer flex flex-col group border border-white/[0.05] hover:border-[#7c5cff]/50 transition-colors ${isWide ? 'md:col-span-2' : ''
+                    }`}
                 >
                   {/* Visual Poster Banner */}
                   <div
-                    className={`relative w-full ${
-                      isWide ? 'h-[210px] sm:h-[260px]' : 'h-[190px] sm:h-[220px]'
-                    } bg-gradient-to-br ${project.posterGradient} flex flex-col items-center justify-center p-6 overflow-hidden`}
+                    className={`relative w-full ${isWide ? 'h-[210px] sm:h-[260px]' : 'h-[190px] sm:h-[220px]'
+                      } bg-gradient-to-br ${project.posterGradient} flex flex-col items-center justify-center p-6 overflow-hidden`}
                   >
                     <Icon
                       className="w-12 h-12 sm:w-14 sm:h-14 text-white/90 group-hover:scale-110 transition-transform duration-300"

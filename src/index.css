@@ -27,27 +27,38 @@
   ::-webkit-scrollbar {
     width: 6px;
   }
+
   ::-webkit-scrollbar-track {
     background: #0d0d0d;
   }
+
   ::-webkit-scrollbar-thumb {
     background: #2b2b36;
     border-radius: 3px;
   }
+
   ::-webkit-scrollbar-thumb:hover {
     background: #7c5cff;
   }
 
   @media (hover: hover) and (pointer: fine) {
-    body, a, button, [role="button"] {
+
+    body,
+    a,
+    button,
+    [role="button"] {
       cursor: none;
     }
-    input, textarea, select {
+
+    input,
+    textarea,
+    select {
       cursor: text;
     }
   }
 
   @media (prefers-reduced-motion: reduce) {
+
     *,
     ::before,
     ::after {
@@ -71,6 +82,7 @@
   .no-scrollbar::-webkit-scrollbar {
     display: none;
   }
+
   .no-scrollbar {
     -ms-overflow-style: none;
     scrollbar-width: none;
@@ -94,6 +106,7 @@
     opacity: 1;
     transform: translateY(0);
   }
+
   100% {
     opacity: 0;
     transform: translateY(14px);
@@ -105,10 +118,13 @@
 }
 
 @keyframes scrollPillBlink {
-  0%, 100% {
+
+  0%,
+  100% {
     border-color: rgba(255, 255, 255, 0.95);
     box-shadow: 0 0 12px rgba(255, 255, 255, 0.4), inset 0 0 8px rgba(255, 255, 255, 0.12);
   }
+
   50% {
     border-color: #8b5cf6;
     box-shadow: 0 0 18px rgba(139, 92, 246, 0.8), inset 0 0 10px rgba(139, 92, 246, 0.25);
@@ -116,10 +132,13 @@
 }
 
 @keyframes scrollArrowBlink {
-  0%, 100% {
+
+  0%,
+  100% {
     color: #ffffff;
     filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.65));
   }
+
   50% {
     color: #a855f7;
     filter: drop-shadow(0 0 8px rgba(168, 85, 247, 0.9));
@@ -131,23 +150,29 @@
     transform: translate(-3px, -22px) rotate(-18deg);
     opacity: 0;
   }
+
   15% {
     opacity: 1;
   }
+
   25% {
     transform: translate(5px, -11px) rotate(18deg);
   }
+
   50% {
     transform: translate(-5px, 0px) rotate(-18deg);
   }
+
   75% {
     transform: translate(5px, 11px) rotate(18deg);
     opacity: 1;
   }
+
   92% {
     transform: translate(-2px, 19px) rotate(-10deg);
     opacity: 0.4;
   }
+
   100% {
     transform: translate(-3px, -22px) rotate(-18deg);
     opacity: 0;
@@ -165,12 +190,147 @@
   will-change: transform, color;
 }
 
+/* 3D Flipping Phone Mockup */
+.phone-scene {
+  width: 220px;
+  height: 440px;
+  perspective: 1200px;
+}
+
+.phone-3d {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transform-style: preserve-3d;
+  animation: phoneFlip 8s linear infinite;
+}
+
+.phone-3d:hover {
+  animation-play-state: paused;
+}
+
+.phone-body {
+  position: absolute;
+  inset: 0;
+  border-radius: 38px;
+  background: #252a32;
+  border: 3px solid #707783;
+  box-shadow: 0 20px 80px rgba(0, 0, 0, 0.67);
+}
+
+.phone-face {
+  position: absolute;
+  inset: 5px;
+  border-radius: 32px;
+  overflow: hidden;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border: 2px solid #a1a8b0;
+}
+
+.phone-front {
+  background: linear-gradient(145deg, #182b45, #090d19);
+  transform: translateZ(8px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: white;
+}
+
+.phone-notch {
+  position: absolute;
+  top: 12px;
+  width: 75px;
+  height: 19px;
+  background: #050609;
+  border-radius: 20px;
+}
+
+.phone-back {
+  background: linear-gradient(135deg, #323b49, #111720);
+  transform: rotateY(180deg) translateZ(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.phone-camera-module {
+  position: absolute;
+  top: 22px;
+  left: 18px;
+  width: 90px;
+  height: 100px;
+  border-radius: 25px;
+  background: #171c25;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  padding: 12px;
+}
+
+.phone-lens {
+  width: 29px;
+  height: 29px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #253d59 20%, #050609 65%);
+  border: 3px solid #777f89;
+}
+
+.phone-logo {
+  color: #bbc4d0;
+  font-size: 27px;
+  font-weight: bold;
+}
+
+@keyframes phoneFlip {
+  from {
+    transform: rotateY(0deg) rotateX(-8deg);
+  }
+  to {
+    transform: rotateY(360deg) rotateX(-8deg);
+  }
+}
+
+@media (max-width: 600px) {
+  .phone-scene {
+    width: 170px;
+    height: 340px;
+  }
+
+  .phone-camera-module {
+    top: 18px;
+    left: 14px;
+    width: 72px;
+    height: 80px;
+    padding: 9px;
+    gap: 6px;
+    border-radius: 20px;
+  }
+
+  .phone-lens {
+    width: 23px;
+    height: 23px;
+    border-width: 2px;
+  }
+}
+
 @media print {
   body {
     background: #ffffff !important;
     color: #0d0d0d !important;
   }
-  header, footer, nav, #home, #expertise, #work, #experience, #contact, .no-print, button {
+
+  header,
+  footer,
+  nav,
+  #home,
+  #expertise,
+  #work,
+  #experience,
+  #contact,
+  .no-print,
+  button {
     display: none !important;
   }
 }
