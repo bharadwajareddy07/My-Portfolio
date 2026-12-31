@@ -4,38 +4,38 @@
 
 @layer base {
   :root {
-    color-scheme: light;
+    color-scheme: dark;
   }
 
   html {
     scroll-behavior: smooth;
-    font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
-    background-color: #FAF9F6;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background-color: #0d0d0d;
   }
 
   body {
-    background-color: #FAF9F6;
-    color: #18181B;
+    color: #ffffff;
     overflow-x: clip;
-  }
-
-  h1, h2, h3, h4 {
-    font-family: 'Bricolage Grotesque', 'DM Sans', system-ui, sans-serif;
-    letter-spacing: -0.025em;
+    background:
+      radial-gradient(circle at 18% 22%, rgba(124, 92, 255, 0.16), transparent 40%),
+      radial-gradient(circle at 82% 14%, rgba(255, 150, 80, 0.14), transparent 38%),
+      radial-gradient(circle at 50% 85%, rgba(139, 233, 253, 0.06), transparent 45%),
+      #0d0d0d;
+    background-attachment: fixed;
   }
 
   ::-webkit-scrollbar {
     width: 6px;
   }
   ::-webkit-scrollbar-track {
-    background: #FAF9F6;
+    background: #0d0d0d;
   }
   ::-webkit-scrollbar-thumb {
-    background: #D6D3D1;
+    background: #2b2b36;
     border-radius: 3px;
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: #A8A29E;
+    background: #7c5cff;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -51,19 +51,12 @@
 }
 
 @layer utilities {
-  .bg-subtle-grid {
-    background-size: 48px 48px;
-    background-image:
-      linear-gradient(to right, rgba(24, 24, 27, 0.045) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(24, 24, 27, 0.045) 1px, transparent 1px);
-  }
-
   .section-container {
     @apply max-w-6xl mx-auto px-4 sm:px-6 lg:px-8;
   }
 
   .section-spacing {
-    @apply py-8 sm:py-12 lg:py-14;
+    @apply py-12 sm:py-16 lg:py-20;
   }
 
   .no-scrollbar::-webkit-scrollbar {
@@ -79,37 +72,35 @@
     transform-style: preserve-3d;
   }
 
-  .bento-card {
-    @apply rounded-2xl bg-[#FFFFFF] border border-[#E7E5E4] shadow-sm transition-all duration-200 hover:border-[#D6D3D1] hover:shadow-md;
+  .ide-card {
+    background: rgba(20, 20, 26, 0.72);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
   }
+}
+
+@keyframes scrollWheel {
+  0% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
+.scroll-wheel-dot {
+  animation: scrollWheel 1.6s ease-in-out infinite;
 }
 
 @media print {
   body {
-    background-color: #ffffff !important;
-    color: #18181B !important;
+    background: #ffffff !important;
+    color: #0d0d0d !important;
   }
-
-  header, footer, nav, #home, #about, #experience, #projects, #skills, #rag, #education, #certifications, #github, #contact, .no-print, button {
+  header, footer, nav, #home, #expertise, #work, #experience, #contact, .no-print, button {
     display: none !important;
-  }
-
-  #resume {
-    padding: 0 !important;
-    background: #ffffff !important;
-  }
-
-  #printable-resume {
-    box-shadow: none !important;
-    border: 1px solid #d6d3d1 !important;
-    background: #ffffff !important;
-    color: #18181B !important;
-  }
-
-  #printable-resume * {
-    color: #18181B !important;
-    text-shadow: none !important;
-    border-color: #e7e5e4 !important;
-    background-color: transparent !important;
   }
 }

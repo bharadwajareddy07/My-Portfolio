@@ -1,211 +1,329 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowUpRight, Github, X } from 'lucide-react';
+import { ArrowUpRight, Github, X, FileText, Database, Sparkles, Terminal, Droplets, Heart, Workflow, Globe } from 'lucide-react';
 import { projectsData, type ProjectDetail } from '../data/projects';
 
-const categories = ['All', 'Web Application', 'Client Project', 'Automation', 'Portfolio'] as const;
+interface WorkCard extends ProjectDetail {
+  filterGroup: 'rag' | 'web' | 'automation';
+  wide?: boolean;
+  posterGradient: string;
+  posterIcon: React.ElementType;
+  posterLabel: string;
+}
+
+const workItems: WorkCard[] = [
+  {
+    id: 'rag-pdf-analyzer',
+    title: 'RAG PDF Analyzer',
+    subtitle: 'End-to-End Document Intelligence',
+    category: 'Web Application',
+    badge: 'Featured Project',
+    accentColor: '#7c5cff',
+    filterGroup: 'rag',
+    wide: true,
+    posterGradient: 'from-[#2e1065] via-[#4c1d95] to-[#0f172a]',
+    posterIcon: FileText,
+    posterLabel: '500 tok · 200 overlap · 384-dim Qdrant',
+    description:
+      'Transforms uploaded PDFs into queryable knowledge sources through an end-to-end Retrieval-Augmented Generation pipeline with Qdrant cosine similarity vector search.',
+    problem:
+      'Standard LLMs cannot accurately answer questions grounded inside private, uploaded PDF documents.',
+    solution:
+      'Engineered an end-to-end RAG pipeline using LlamaIndex chunking, 384-dim embeddings, Qdrant vector search, Inngest orchestration, and Groq LLM inference.',
+    architecture:
+      'FastAPI → Inngest → LlamaIndex (500/200 tok) → 384-dim Embeddings → Qdrant Cosine → Groq.',
+    technologies: ['Python', 'FastAPI', 'LlamaIndex', 'Qdrant', 'Groq', 'Inngest'],
+    keyFeatures: [
+      '500-token chunks with 200-token overlap',
+      '384-dimensional embeddings in Qdrant',
+      'Cosine similarity semantic retrieval',
+      'Async ingestion with Inngest & fast Groq responses',
+    ],
+    githubUrl: 'https://github.com/bharadwajareddy07/RAG',
+  },
+  {
+    ...projectsData[0],
+    filterGroup: 'web',
+    posterGradient: 'from-[#083344] via-[#155e75] to-[#0f172a]',
+    posterIcon: Terminal,
+    posterLabel: '20 Missions · 10 Modules · IndexedDB PWA',
+  },
+  {
+    ...projectsData[1],
+    filterGroup: 'web',
+    posterGradient: 'from-[#172554] via-[#1d4ed8] to-[#0f172a]',
+    posterIcon: Droplets,
+    posterLabel: '5+ Calculations · SheetJS · jsPDF A4',
+  },
+  {
+    ...projectsData[2],
+    filterGroup: 'web',
+    posterGradient: 'from-[#4a044e] via-[#86198f] to-[#0f172a]',
+    posterIcon: Heart,
+    posterLabel: 'India & USA Timezone · −60.8% Video',
+  },
+  {
+    ...projectsData[3],
+    filterGroup: 'automation',
+    wide: true,
+    posterGradient: 'from-[#3b0764] via-[#6d28d9] to-[#1e1b4b]',
+    posterIcon: Workflow,
+    posterLabel: 'n8n · Google Forms · Google Sheets · Email',
+  },
+  {
+    ...projectsData[4],
+    filterGroup: 'web',
+    posterGradient: 'from-[#18181b] via-[#312e81] to-[#09090b]',
+    posterIcon: Globe,
+    posterLabel: 'React 19 · TypeScript · Vite · Tailwind',
+  },
+];
+
+const filterDefs = [
+  { key: 'all', label: 'All', count: workItems.length },
+  { key: 'web', label: 'Web Development', count: workItems.filter((w) => w.filterGroup === 'web').length },
+  { key: 'rag', label: 'RAG & AI', count: workItems.filter((w) => w.filterGroup === 'rag').length },
+  { key: 'automation', label: 'Automation', count: workItems.filter((w) => w.filterGroup === 'automation').length },
+] as const;
 
 export const Projects: React.FC = () => {
-  const [selectedProject, setSelectedProject] = useState<ProjectDetail | null>(null);
-  const [activeCategory, setActiveCategory] = useState<string>('All');
+  const [activeFilter, setActiveFilter] = useState<string>('all');
+  const [selected, setSelected] = useState<WorkCard | null>(null);
 
-  const filtered =
-    activeCategory === 'All'
-      ? projectsData
-      : projectsData.filter((p) => p.category === activeCategory);
+  const visible =
+    activeFilter === 'all' ? workItems : workItems.filter((w) => w.filterGroup === activeFilter);
 
   return (
-    <section id="projects" className="section-spacing bg-[#FAF9F6] border-b border-[#E7E5E4]">
-      <div className="section-container">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-3 mb-5">
-          <div>
-            <span className="text-[11px] font-mono text-[#EA580C] tracking-wider uppercase">
-              03 / Projects
-            </span>
-            <h2 className="font-display text-3xl sm:text-4xl font-normal tracking-tight text-[#18181B] mt-0.5">
-              Selected Work
-            </h2>
-          </div>
+    <>
+      {/* WORK SPLIT INTRO (Matches NikCodez My Work + tilted phone mockup) */}
+      <section id="work" className="section-spacing overflow-hidden">
+        <div className="section-container">
+          <div className="flex flex-col lg:flex-row items-center justify-between gap-12 lg:gap-16">
+            {/* Left */}
+            <div className="flex-1 max-w-lg text-left">
+              <h2 className="font-sans font-extrabold text-white leading-none text-6xl sm:text-7xl lg:text-[6.2rem] mb-7">
+                My
+                <br />
+                Work
+              </h2>
+              <p className="font-mono text-sm sm:text-base lg:text-[1.05rem] text-[#faf1f1] leading-relaxed">
+                Built production web apps, offline-capable PWAs, client sites, and end-to-end RAG pipelines using Python, React, FastAPI, Qdrant, and SQL.
+                <br />
+                Focused on Software Engineering, RAG, and Full-Stack development.
+              </p>
+            </div>
 
-          <div className="flex flex-nowrap overflow-x-auto no-scrollbar gap-1.5 -mx-4 px-4 sm:mx-0 sm:px-0">
-            {categories.map((cat) => (
-              <button
-                key={cat}
-                type="button"
-                onClick={() => setActiveCategory(cat)}
-                className={`px-3 py-1 rounded-full text-[11px] sm:text-xs font-medium whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
-                  activeCategory === cat
-                    ? 'bg-[#18181B] text-[#FAF9F6]'
-                    : 'text-[#57534E] border border-[#E7E5E4] bg-[#FFFFFF] hover:text-[#18181B]'
-                }`}
-              >
-                {cat}
-              </button>
-            ))}
-          </div>
-        </div>
-
-        {/* Horizontal snap-scroll carousel on mobile, compact grid on desktop */}
-        <div className="flex overflow-x-auto no-scrollbar snap-x snap-mandatory gap-3 -mx-4 px-4 pb-2 md:mx-0 md:px-0 md:pb-0 md:grid md:grid-cols-2 lg:grid-cols-3 md:gap-4">
-          {filtered.map((project, idx) => (
-            <motion.article
-              key={project.id}
-              initial={{ opacity: 0, y: 10 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-20px' }}
-              transition={{ duration: 0.3, delay: idx * 0.03 }}
-              className="bento-card p-4 sm:p-5 flex flex-col justify-between min-w-[82vw] sm:min-w-[320px] md:min-w-0 snap-start group"
-            >
-              <div className="space-y-2">
-                <div className="flex items-center justify-between text-[10px] font-mono">
-                  <span className="text-[#78716C]">0{projectsData.indexOf(project) + 1}</span>
-                  <span className="text-[#C2410C]">{project.badge}</span>
-                </div>
-
-                <div>
-                  <h3 className="font-display text-base sm:text-lg font-semibold text-[#18181B] group-hover:text-[#C2410C] transition-colors">
-                    {project.title}
-                  </h3>
-                  <p className="text-[11px] font-mono text-[#78716C] truncate">
-                    {project.subtitle}
-                  </p>
-                </div>
-
-                <p className="text-xs text-[#57534E] leading-relaxed line-clamp-3">
-                  {project.description}
-                </p>
+            {/* Right: Featured Project Callout + Tilted Phone Mockup */}
+            <div className="flex-1 relative flex flex-col sm:flex-row items-center justify-center gap-8 w-full min-h-[360px]">
+              {/* Featured label + curved arrow */}
+              <div className="flex flex-col items-start gap-2 z-10 order-2 sm:order-1">
+                <span className="font-mono text-sm text-[#f3ecec]">Featured Project</span>
+                <svg
+                  className="w-20 h-12 text-[#8be9fd] hidden sm:block ml-6"
+                  viewBox="0 0 100 50"
+                  fill="none"
+                >
+                  <path
+                    d="M5 10 C 35 5, 60 15, 88 38"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                  />
+                  <path
+                    d="M78 39 L90 39 L87 27"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+                <h3 className="font-mono text-xl sm:text-2xl font-bold text-white">
+                  RAG PDF Analyzer
+                </h3>
+                <a
+                  href="#filter-section"
+                  className="mt-1 inline-block px-7 py-3 rounded-[8px] bg-[#7c5cff] hover:bg-[#6a4de0] text-white text-sm font-medium transition-all hover:-translate-y-0.5"
+                >
+                  View Project
+                </a>
               </div>
 
-              <div className="mt-4 pt-3 border-t border-[#E7E5E4] space-y-2.5">
-                <div className="flex flex-wrap gap-1">
-                  {project.technologies.slice(0, 4).map((tech) => (
-                    <span
-                      key={tech}
-                      className="px-1.5 py-0.5 rounded bg-[#F4F2EE] border border-[#E7E5E4] text-[10px] font-mono text-[#57534E]"
-                    >
-                      {tech}
-                    </span>
-                  ))}
-                </div>
-
-                <div className="flex items-center justify-between text-[11px] font-mono">
-                  <button
-                    type="button"
-                    onClick={() => setSelectedProject(project)}
-                    className="text-[#18181B] hover:text-[#C2410C] cursor-pointer"
-                  >
-                    Details &rarr;
-                  </button>
-                  <div className="flex items-center gap-2.5">
-                    <a
-                      href={project.githubUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-[#57534E] hover:text-[#18181B] inline-flex items-center gap-1"
-                    >
-                      <Github className="w-3 h-3" />
-                      <span>Code</span>
-                    </a>
-                    {project.liveDemoUrl && (
-                      <a
-                        href={project.liveDemoUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-[#57534E] hover:text-[#18181B] inline-flex items-center gap-0.5"
-                      >
-                        <span>Live</span>
-                        <ArrowUpRight className="w-3 h-3" />
-                      </a>
-                    )}
+              {/* Tilted Phone Mockup showing live RAG PDF UI */}
+              <div
+                onClick={() => setSelected(workItems[0])}
+                className="order-1 sm:order-2 w-[235px] sm:w-[260px] rounded-[32px] border-[6px] border-[#272733] bg-[#0f0f15] p-4 shadow-[0_30px_60px_rgba(0,0,0,0.55)] -rotate-[5deg] hover:rotate-0 transition-transform duration-300 cursor-pointer"
+              >
+                <div className="w-16 h-1.5 rounded-full bg-white/15 mx-auto mb-4" />
+                <div className="space-y-3 text-left">
+                  <div className="flex items-center justify-between">
+                    <span className="font-mono text-[10px] text-[#8be9fd]">RAG_PIPELINE</span>
+                    <Sparkles className="w-3.5 h-3.5 text-[#7c5cff]" />
+                  </div>
+                  <div className="p-3 rounded-xl bg-gradient-to-br from-[#7c5cff]/30 to-[#1e1b4b] border border-white/10">
+                    <FileText className="w-5 h-5 text-[#8be9fd] mb-1.5" />
+                    <div className="text-xs font-semibold text-white">PDF Knowledge Base</div>
+                    <div className="font-mono text-[9px] text-[#cfcfcf] mt-0.5">500 tok · 200 overlap</div>
+                  </div>
+                  <div className="p-2.5 rounded-lg bg-white/[0.04] border border-white/10 flex items-center gap-2">
+                    <Database className="w-4 h-4 text-[#ff79c6]" />
+                    <div className="font-mono text-[10px] text-white">Qdrant · 384-dim</div>
+                  </div>
+                  <div className="p-2.5 rounded-lg bg-white/[0.04] border border-white/10 font-mono text-[10px] text-[#8be9fd]">
+                    cosine_search() → Groq
                   </div>
                 </div>
               </div>
-            </motion.article>
-          ))}
+            </div>
+          </div>
         </div>
+      </section>
 
-        <p className="md:hidden text-[10px] font-mono text-[#78716C] mt-1 text-right">
-          Swipe horizontally &rarr;
-        </p>
-      </div>
+      {/* FILTER BAR + POSTER GRID (Matches NikCodez #filter-section) */}
+      <section id="filter-section" className="pb-16 pt-4">
+        <div className="section-container">
+          <div className="mb-8">
+            <h3 className="font-mono text-sm sm:text-base text-[#aaa] flex flex-wrap items-center gap-x-2 gap-y-1">
+              <span>Filter by</span>
+              {filterDefs.map((f, idx) => (
+                <React.Fragment key={f.key}>
+                  <button
+                    type="button"
+                    onClick={() => setActiveFilter(f.key)}
+                    className={`cursor-pointer transition-colors ${
+                      activeFilter === f.key
+                        ? 'text-[#03f3f7] font-bold'
+                        : 'text-[#aaa] hover:text-[#03f3f7]'
+                    }`}
+                  >
+                    {f.label}
+                    <sup className="ml-0.5 text-[10px]">0{f.count}</sup>
+                  </button>
+                  {idx < filterDefs.length - 1 && <span className="text-[#555]">/</span>}
+                </React.Fragment>
+              ))}
+            </h3>
+          </div>
 
-      {/* Bottom-sheet / modal */}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {visible.map((project) => {
+              const Icon = project.posterIcon;
+              const isWide = project.wide && activeFilter === 'all';
+              return (
+                <article
+                  key={project.id}
+                  onClick={() => setSelected(project)}
+                  className={`bg-[#1a1a1a] rounded-[8px] overflow-hidden cursor-pointer flex flex-col group border border-white/[0.05] hover:border-[#7c5cff]/50 transition-colors ${
+                    isWide ? 'md:col-span-2' : ''
+                  }`}
+                >
+                  {/* Visual Poster Banner */}
+                  <div
+                    className={`relative w-full ${
+                      isWide ? 'h-[210px] sm:h-[260px]' : 'h-[190px] sm:h-[220px]'
+                    } bg-gradient-to-br ${project.posterGradient} flex flex-col items-center justify-center p-6 overflow-hidden`}
+                  >
+                    <Icon
+                      className="w-12 h-12 sm:w-14 sm:h-14 text-white/90 group-hover:scale-110 transition-transform duration-300"
+                      strokeWidth={1.5}
+                    />
+                    <span className="mt-3 font-mono text-[10px] sm:text-xs text-white/75 tracking-wider text-center">
+                      {project.posterLabel}
+                    </span>
+                  </div>
+
+                  {/* Card Content */}
+                  <div className="p-5 sm:p-6">
+                    <h3 className="text-base sm:text-[1.08rem] font-bold text-white group-hover:text-[#8be9fd] transition-colors leading-snug">
+                      {project.title}
+                    </h3>
+                    <p className="text-xs text-[#888] mt-1.5 capitalize">
+                      {project.category}
+                    </p>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* Case Study Modal */}
       <AnimatePresence>
-        {selectedProject && (
+        {selected && (
           <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center sm:p-6">
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              onClick={() => setSelectedProject(null)}
-              className="fixed inset-0 bg-[#18181B]/45 backdrop-blur-sm"
+              onClick={() => setSelected(null)}
+              className="fixed inset-0 bg-black/75 backdrop-blur-sm"
             />
             <motion.div
               initial={{ opacity: 0, y: 24 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: 24 }}
               transition={{ duration: 0.2 }}
-              className="relative w-full max-w-2xl max-h-[88svh] overflow-y-auto rounded-t-2xl sm:rounded-2xl bg-[#FFFFFF] border border-[#E7E5E4] p-5 sm:p-7 z-10 space-y-4"
+              className="relative w-full max-w-2xl max-h-[88svh] overflow-y-auto rounded-t-2xl sm:rounded-2xl bg-[#141418] border border-white/15 p-5 sm:p-8 z-10 space-y-5"
             >
               <button
                 type="button"
-                onClick={() => setSelectedProject(null)}
-                className="absolute top-4 right-4 p-2 rounded-full border border-[#E7E5E4] text-[#57534E] hover:text-[#18181B] cursor-pointer"
+                onClick={() => setSelected(null)}
+                className="absolute top-4 right-4 p-2 rounded-full border border-white/15 text-[#9ca3af] hover:text-white cursor-pointer"
                 aria-label="Close modal"
               >
                 <X className="w-4 h-4" />
               </button>
 
               <div className="pr-10">
-                <span className="text-[11px] font-mono text-[#C2410C]">{selectedProject.badge}</span>
-                <h3 className="font-display text-xl sm:text-2xl font-bold text-[#18181B] mt-0.5">
-                  {selectedProject.title}
+                <span className="font-mono text-xs text-[#8be9fd]">{selected.badge}</span>
+                <h3 className="text-2xl sm:text-3xl font-bold text-white mt-1">
+                  {selected.title}
                 </h3>
-                <p className="text-xs font-mono text-[#78716C]">{selectedProject.subtitle}</p>
+                <p className="font-mono text-xs text-[#9ca3af] mt-0.5">{selected.subtitle}</p>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <div className="p-3 rounded-xl bg-[#FAF9F6] border border-[#E7E5E4]">
-                  <div className="text-[10px] font-mono uppercase text-[#78716C] mb-1">Problem</div>
-                  <p className="text-xs text-[#57534E] leading-relaxed">{selectedProject.problem}</p>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                <div className="p-4 rounded-xl bg-white/[0.03] border border-white/10">
+                  <div className="font-mono uppercase text-[#ff9650] mb-1.5">Problem</div>
+                  <p className="text-[#cfcfcf] leading-relaxed">{selected.problem}</p>
                 </div>
-                <div className="p-3 rounded-xl bg-[#FAF9F6] border border-[#E7E5E4]">
-                  <div className="text-[10px] font-mono uppercase text-[#EA580C] mb-1">Solution</div>
-                  <p className="text-xs text-[#57534E] leading-relaxed">{selectedProject.solution}</p>
+                <div className="p-4 rounded-xl bg-white/[0.03] border border-white/10">
+                  <div className="font-mono uppercase text-[#8be9fd] mb-1.5">Solution</div>
+                  <p className="text-[#cfcfcf] leading-relaxed">{selected.solution}</p>
                 </div>
               </div>
 
-              <div className="p-3 rounded-xl bg-[#FAF9F6] border border-[#E7E5E4]">
-                <div className="text-[10px] font-mono uppercase text-[#78716C] mb-1">Architecture</div>
-                <p className="text-xs font-mono text-[#18181B]">{selectedProject.architecture}</p>
+              <div className="p-4 rounded-xl bg-white/[0.03] border border-white/10">
+                <div className="font-mono uppercase text-[11px] text-[#9ca3af] mb-1">Architecture</div>
+                <p className="font-mono text-xs text-[#8be9fd]">{selected.architecture}</p>
               </div>
 
-              <ul className="space-y-1 text-xs text-[#57534E]">
-                {selectedProject.keyFeatures.map((f) => (
+              <ul className="space-y-1.5 text-xs text-[#cfcfcf]">
+                {selected.keyFeatures.map((f) => (
                   <li key={f} className="flex items-start gap-2">
-                    <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-[#EA580C] shrink-0" />
+                    <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-[#7c5cff] shrink-0" />
                     <span>{f}</span>
                   </li>
                 ))}
               </ul>
 
-              <div className="pt-3 border-t border-[#E7E5E4] flex items-center justify-between gap-2">
+              <div className="pt-4 border-t border-white/10 flex items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
                   <a
-                    href={selectedProject.githubUrl}
+                    href={selected.githubUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#18181B] text-[#FAF9F6] text-xs font-semibold"
+                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#7c5cff] hover:bg-[#6a48f5] text-white text-xs font-semibold"
                   >
                     <Github className="w-3.5 h-3.5" />
                     <span>GitHub</span>
                   </a>
-                  {selectedProject.liveDemoUrl && (
+                  {selected.liveDemoUrl && (
                     <a
-                      href={selectedProject.liveDemoUrl}
+                      href={selected.liveDemoUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 px-4 py-2 rounded-full border border-[#E7E5E4] text-[#18181B] text-xs font-medium"
+                      className="inline-flex items-center gap-1 px-4 py-2 rounded-full border border-white/15 text-white text-xs"
                     >
                       <span>Live</span>
                       <ArrowUpRight className="w-3.5 h-3.5" />
@@ -214,8 +332,8 @@ export const Projects: React.FC = () => {
                 </div>
                 <button
                   type="button"
-                  onClick={() => setSelectedProject(null)}
-                  className="text-xs font-mono text-[#78716C] hover:text-[#18181B] cursor-pointer"
+                  onClick={() => setSelected(null)}
+                  className="font-mono text-xs text-[#9ca3af] hover:text-white cursor-pointer"
                 >
                   Close
                 </button>
@@ -224,6 +342,6 @@ export const Projects: React.FC = () => {
           </div>
         )}
       </AnimatePresence>
-    </section>
+    </>
   );
 };

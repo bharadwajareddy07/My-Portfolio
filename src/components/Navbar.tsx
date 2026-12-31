@@ -1,139 +1,114 @@
 import React, { useState, useEffect } from 'react';
-import { Menu, X, ArrowUpRight } from 'lucide-react';
+import { Menu, X } from 'lucide-react';
 import { ResumeModal } from './ResumeModal';
 
 const navItems = [
-  { name: 'About', href: '#about' },
-  { name: 'Experience', href: '#experience' },
-  { name: 'Projects', href: '#projects' },
-  { name: 'Skills', href: '#skills' },
-  { name: 'RAG', href: '#rag' },
-  { name: 'Education', href: '#education' },
-  { name: 'Contact', href: '#contact' },
+  { num: '01', label: '// home', href: '#home' },
+  { num: '02', label: '// expertise', href: '#expertise' },
+  { num: '03', label: '// work', href: '#work' },
+  { num: '04', label: '// experience', href: '#experience' },
+  { num: '05', label: '// contact', href: '#contact' },
 ];
 
 export const Navbar: React.FC = () => {
-  const [isScrolled, setIsScrolled] = useState(false);
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [activeSection, setActiveSection] = useState('home');
-  const [isResumeModalOpen, setIsResumeModalOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const [resumeOpen, setResumeOpen] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 12);
-      const sections = ['home', ...navItems.map((i) => i.href.slice(1))];
-      const y = window.scrollY + 120;
-      for (let i = sections.length - 1; i >= 0; i--) {
-        const el = document.getElementById(sections[i]);
-        if (el && y >= el.offsetTop) {
-          setActiveSection(sections[i]);
-          break;
-        }
-      }
-    };
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+  const handleNav = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
     e.preventDefault();
-    setMobileMenuOpen(false);
+    setMobileOpen(false);
     document.querySelector(href)?.scrollIntoView({ behavior: 'smooth' });
   };
 
   return (
     <>
       <header
-        className={`fixed top-0 left-0 right-0 z-40 transition-all duration-200 ${
-          isScrolled || mobileMenuOpen
-            ? 'bg-[#FAF9F6]/95 backdrop-blur-md border-b border-[#E7E5E4]'
-            : 'bg-[#FAF9F6]/70 backdrop-blur-sm border-b border-transparent'
+        className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${
+          scrolled || mobileOpen
+            ? 'bg-[#0d0d0d]/75 backdrop-blur-xl border-b border-white/[0.06] py-3.5'
+            : 'bg-transparent py-5 sm:py-7'
         }`}
       >
-        <div className="section-container h-14 sm:h-16 flex items-center justify-between gap-2">
-          {/* Monogram */}
+        <div className="section-container flex items-center justify-between gap-4">
+          {/* Brand Logo: cyan + purple underscore */}
           <a
             href="#home"
-            onClick={(e) => handleNavClick(e, '#home')}
-            className="flex items-center gap-2 shrink-0"
+            onClick={(e) => handleNav(e, '#home')}
+            className="text-xl sm:text-2xl font-semibold tracking-wide text-[#8be9fd] shrink-0"
           >
-            <span className="font-mono font-semibold text-sm tracking-tight text-[#18181B]">
-              VSB<span className="text-[#EA580C]">.</span>
-            </span>
-            <span className="hidden sm:inline text-xs text-[#78716C] font-mono">
-              / bharadwaja reddy
-            </span>
+            Bharadwaj<span className="text-[#7c5cff]">_</span>
           </a>
 
-          {/* Desktop Links */}
-          <nav className="hidden lg:flex items-center gap-6">
-            {navItems.map((item) => {
-              const isActive = activeSection === item.href.slice(1);
-              return (
-                <a
-                  key={item.name}
-                  href={item.href}
-                  onClick={(e) => handleNavClick(e, item.href)}
-                  className={`text-xs font-medium transition-colors ${
-                    isActive
-                      ? 'text-[#18181B]'
-                      : 'text-[#57534E] hover:text-[#18181B]'
-                  }`}
-                >
-                  {item.name}
-                </a>
-              );
-            })}
+          {/* Desktop Numbered Monospace Links */}
+          <nav className="hidden md:flex items-center gap-7 lg:gap-10 font-mono">
+            {navItems.map((item) => (
+              <a
+                key={item.href}
+                href={item.href}
+                onClick={(e) => handleNav(e, item.href)}
+                className="group flex flex-col items-end leading-tight"
+              >
+                <span className="text-[10px] text-[#9ca3af] group-hover:text-[#8be9fd] transition-colors">
+                  {item.num}
+                </span>
+                <span className="text-sm lg:text-[15px] text-[#f7f5f5] group-hover:text-[#44b4ec] transition-colors">
+                  {item.label}
+                </span>
+              </a>
+            ))}
           </nav>
 
-          {/* Actions */}
-          <div className="flex items-center gap-2">
+          {/* Right controls */}
+          <div className="flex items-center gap-2.5">
             <button
               type="button"
-              onClick={() => setIsResumeModalOpen(true)}
-              className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-[#18181B] hover:bg-[#292524] text-[#FAF9F6] text-xs font-semibold transition-colors cursor-pointer min-h-[34px]"
+              onClick={() => setResumeOpen(true)}
+              className="font-mono text-xs px-3.5 py-1.5 rounded-full border border-white/20 text-[#f7f5f5] hover:border-[#8be9fd] hover:text-[#8be9fd] transition-colors cursor-pointer"
             >
-              <span>Resume</span>
-              <ArrowUpRight className="w-3.5 h-3.5" />
+              resume()
             </button>
 
             <button
               type="button"
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="lg:hidden p-2 rounded-lg border border-[#E7E5E4] text-[#57534E] hover:text-[#18181B] min-w-[36px] min-h-[36px] flex items-center justify-center"
-              aria-label="Toggle navigation menu"
-              aria-expanded={mobileMenuOpen}
+              onClick={() => setMobileOpen(!mobileOpen)}
+              className="md:hidden p-2 rounded-lg bg-white/[0.07] border border-white/20 text-white"
+              aria-label="Toggle menu"
+              aria-expanded={mobileOpen}
             >
-              {mobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
+              {mobileOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
             </button>
           </div>
         </div>
 
         {/* Mobile Drawer */}
-        {mobileMenuOpen && (
-          <nav className="lg:hidden bg-[#FAF9F6] border-b border-[#E7E5E4] px-4 py-2 divide-y divide-[#E7E5E4]/60">
-            {navItems.map((item) => (
-              <a
-                key={item.name}
-                href={item.href}
-                onClick={(e) => handleNavClick(e, item.href)}
-                className={`block py-3 text-sm font-medium transition-colors ${
-                  activeSection === item.href.slice(1)
-                    ? 'text-[#EA580C]'
-                    : 'text-[#57534E] hover:text-[#18181B]'
-                }`}
-              >
-                {item.name}
-              </a>
-            ))}
+        {mobileOpen && (
+          <nav className="md:hidden mt-3 bg-[#0d0d0d]/95 backdrop-blur-xl border-b border-white/10 px-6 py-5">
+            <ul className="flex flex-col items-center gap-4 font-mono">
+              {navItems.map((item) => (
+                <li key={item.href}>
+                  <a
+                    href={item.href}
+                    onClick={(e) => handleNav(e, item.href)}
+                    className="flex items-center gap-2 text-base text-[#f8f5f5] hover:text-[#8be9fd] transition-colors"
+                  >
+                    <span className="text-[11px] text-[#7c5cff]">{item.num}</span>
+                    <span>{item.label}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
           </nav>
         )}
       </header>
 
-      <ResumeModal
-        isOpen={isResumeModalOpen}
-        onClose={() => setIsResumeModalOpen(false)}
-      />
+      <ResumeModal isOpen={resumeOpen} onClose={() => setResumeOpen(false)} />
     </>
   );
 };

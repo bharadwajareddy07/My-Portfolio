@@ -1,153 +1,123 @@
 import React, { useState } from 'react';
-import { ArrowUpRight, Copy, Check, Send } from 'lucide-react';
+import { GraduationCap, Award, Sparkles, Copy, Check } from 'lucide-react';
+import { certificationsData } from '../data/certifications';
 
 export const Contact: React.FC = () => {
-  const [form, setForm] = useState({ name: '', email: '', message: '' });
-  const [sent, setSent] = useState(false);
-  const [copied, setCopied] = useState<'email' | 'phone' | null>(null);
-
+  const [copied, setCopied] = useState(false);
   const email = 'v.s.bharadwajareddy@gmail.com';
-  const phone = '+91 9121006439';
 
-  const copy = (value: string, type: 'email' | 'phone') => {
-    navigator.clipboard.writeText(value);
-    setCopied(type);
-    setTimeout(() => setCopied(null), 1800);
-  };
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    const subject = encodeURIComponent(`Portfolio Inquiry from ${form.name}`);
-    const body = encodeURIComponent(`Name: ${form.name}\nEmail: ${form.email}\n\n${form.message}`);
-    window.location.href = `mailto:${email}?subject=${subject}&body=${body}`;
-    setSent(true);
+  const copyEmail = () => {
+    navigator.clipboard.writeText(email);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 1800);
   };
 
   return (
-    <section id="contact" className="section-spacing bg-[#FAF9F6]">
+    <section id="contact" className="section-spacing">
       <div className="section-container">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-          {/* Left editorial callout */}
-          <div className="lg:col-span-6 space-y-5">
-            <div>
-              <span className="text-[11px] font-mono text-[#EA580C] tracking-wider uppercase">
-                08 / Contact
-              </span>
-              <h2 className="font-display text-4xl sm:text-5xl font-normal tracking-tight text-[#18181B] mt-1.5 leading-tight">
-                Let&apos;s build something useful<span className="text-[#EA580C]">.</span>
-              </h2>
-            </div>
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+          {/* Left Side — direct contact matching NikCodez */}
+          <div className="lg:col-span-5 space-y-5">
+            <h2 className="text-2xl sm:text-4xl font-bold tracking-tight text-white leading-snug">
+              Available for Software, RAG &amp; Full-Stack internships
+            </h2>
 
-            <p className="text-base text-[#57534E] max-w-md leading-relaxed">
-              Open to Software Engineering, RAG, and Full-Stack Development internship opportunities. Reach out directly anytime.
+            <p className="text-sm sm:text-base text-[#a1a1aa] leading-relaxed">
+              Have an opportunity, project idea, or collaboration in mind? Send me an email or connect via my profiles below!
             </p>
 
-            <div className="divide-y divide-[#E7E5E4] border-t border-b border-[#E7E5E4] text-sm">
-              <div className="py-3.5 flex items-center justify-between gap-2">
-                <a href={`mailto:${email}`} className="text-[#18181B] hover:text-[#C2410C] truncate">
-                  {email}
-                </a>
-                <button
-                  type="button"
-                  onClick={() => copy(email, 'email')}
-                  className="text-[#78716C] hover:text-[#18181B] cursor-pointer"
-                  aria-label="Copy email"
-                >
-                  {copied === 'email' ? <Check className="w-4 h-4 text-[#EA580C]" /> : <Copy className="w-4 h-4" />}
-                </button>
-              </div>
-              <div className="py-3.5 flex items-center justify-between gap-2">
-                <a href="tel:+919121006439" className="text-[#18181B] hover:text-[#C2410C]">
-                  {phone}
-                </a>
-                <button
-                  type="button"
-                  onClick={() => copy(phone, 'phone')}
-                  className="text-[#78716C] hover:text-[#18181B] cursor-pointer"
-                  aria-label="Copy phone"
-                >
-                  {copied === 'phone' ? <Check className="w-4 h-4 text-[#EA580C]" /> : <Copy className="w-4 h-4" />}
-                </button>
-              </div>
+            <div className="flex items-center gap-2 flex-wrap">
               <a
-                href="https://github.com/bharadwajareddy07"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="py-3.5 flex items-center justify-between text-[#57534E] hover:text-[#18181B]"
+                href={`mailto:${email}`}
+                className="text-sm sm:text-base font-medium text-white underline decoration-[#8be9fd] underline-offset-4 hover:text-[#8be9fd] transition-colors break-all"
               >
-                <span>GitHub — bharadwajareddy07</span>
-                <ArrowUpRight className="w-4 h-4" />
+                {email}
               </a>
+              <button
+                type="button"
+                onClick={copyEmail}
+                className="p-1.5 rounded-md bg-white/[0.06] border border-white/10 text-[#9ca3af] hover:text-white cursor-pointer"
+                aria-label="Copy email"
+              >
+                {copied ? <Check className="w-3.5 h-3.5 text-[#8be9fd]" /> : <Copy className="w-3.5 h-3.5" />}
+              </button>
+            </div>
+
+            <div className="font-mono text-xs text-[#9ca3af]">
+              +91 9121006439
+            </div>
+
+            <div className="pt-2 flex flex-col items-start gap-2 font-mono text-sm">
               <a
                 href="https://www.linkedin.com/in/sai-bharadwajareddy-vanukuri-34180038b/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="py-3.5 flex items-center justify-between text-[#57534E] hover:text-[#18181B]"
+                className="text-white hover:text-[#00ccff] transition-colors"
               >
-                <span>LinkedIn — sai-bharadwajareddy-vanukuri</span>
-                <ArrowUpRight className="w-4 h-4" />
+                LinkedIn
+              </a>
+              <a
+                href="https://github.com/bharadwajareddy07"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-white hover:text-[#00ccff] transition-colors"
+              >
+                GitHub
+              </a>
+              <a
+                href="/resume.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-white hover:text-[#00ccff] transition-colors"
+              >
+                Resume PDF
               </a>
             </div>
           </div>
 
-          {/* Right minimal form */}
-          <div className="lg:col-span-6 bento-card p-5 sm:p-8">
-            <form onSubmit={handleSubmit} className="space-y-4">
-              {sent && (
-                <div className="p-3 rounded-lg bg-[#EA580C]/10 border border-[#EA580C]/30 text-xs text-[#C2410C]">
-                  Your email client has been opened with your message.
+          {/* Right Side — Vibrant Purple / Blue / Deep-Purple Gradient Bento Cards (with REAL resume highlights!) */}
+          <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
+            {/* Tall Purple Card: Profile & Education */}
+            <div className="sm:row-span-2 rounded-xl p-6 text-white bg-gradient-to-br from-[#8a2be2] to-[#aa5ff5] flex flex-col justify-between gap-6">
+              <div className="space-y-4">
+                <div className="w-12 h-12 rounded-full bg-white/15 flex items-center justify-center">
+                  <GraduationCap className="w-6 h-6 text-white" />
                 </div>
-              )}
-              <div>
-                <label htmlFor="name" className="block text-[11px] font-mono uppercase text-[#78716C] mb-1.5">
-                  Name
-                </label>
-                <input
-                  id="name"
-                  type="text"
-                  required
-                  value={form.name}
-                  onChange={(e) => setForm({ ...form, name: e.target.value })}
-                  placeholder="Your name"
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#FAF9F6] border border-[#E7E5E4] text-sm text-[#18181B] placeholder-[#A8A29E] focus:outline-none focus:border-[#EA580C]"
-                />
+                <p className="text-sm leading-relaxed text-white/95">
+                  B.Tech CSIT undergraduate focused on software development. Hands-on experience building web applications using Python, JavaScript, React, APIs, SQL, and end-to-end RAG workflows.
+                </p>
               </div>
               <div>
-                <label htmlFor="email" className="block text-[11px] font-mono uppercase text-[#78716C] mb-1.5">
-                  Email
-                </label>
-                <input
-                  id="email"
-                  type="email"
-                  required
-                  value={form.email}
-                  onChange={(e) => setForm({ ...form, email: e.target.value })}
-                  placeholder="you@example.com"
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#FAF9F6] border border-[#E7E5E4] text-sm text-[#18181B] placeholder-[#A8A29E] focus:outline-none focus:border-[#EA580C]"
-                />
+                <h4 className="font-bold text-lg text-white">CGPA 9.34 / 10</h4>
+                <p className="text-xs text-white/85 mt-0.5">
+                  Sagi Rama Krishnam Raju Engineering College, Andhra Pradesh, India
+                </p>
               </div>
-              <div>
-                <label htmlFor="message" className="block text-[11px] font-mono uppercase text-[#78716C] mb-1.5">
-                  Message
-                </label>
-                <textarea
-                  id="message"
-                  rows={4}
-                  required
-                  value={form.message}
-                  onChange={(e) => setForm({ ...form, message: e.target.value })}
-                  placeholder="Hi Bharadwaja, I'd like to talk about..."
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#FAF9F6] border border-[#E7E5E4] text-sm text-[#18181B] placeholder-[#A8A29E] focus:outline-none focus:border-[#EA580C] resize-none"
-                />
+            </div>
+
+            {/* Blue Card: Certifications */}
+            <div className="rounded-xl p-6 text-white bg-gradient-to-br from-[#1e90ff] to-[#3b82f6] space-y-3">
+              <div className="w-11 h-11 rounded-full bg-white/15 flex items-center justify-center">
+                <Award className="w-5 h-5 text-white" />
               </div>
-              <button
-                type="submit"
-                className="w-full inline-flex items-center justify-center gap-2 py-3 sm:py-2.5 rounded-full bg-[#18181B] hover:bg-[#292524] text-[#FAF9F6] text-sm font-semibold transition-colors cursor-pointer"
-              >
-                <Send className="w-3.5 h-3.5" />
-                <span>Send Message</span>
-              </button>
-            </form>
+              <h4 className="font-bold text-base text-white">Certifications</h4>
+              <ul className="space-y-1 text-xs text-white/95 leading-relaxed">
+                {certificationsData.map((c) => (
+                  <li key={c.id}>&bull; {c.title} — {c.issuer}</li>
+                ))}
+              </ul>
+            </div>
+
+            {/* Deep Purple Card: Impact */}
+            <div className="rounded-xl p-6 text-white bg-gradient-to-br from-[#6800c9] to-[#8826e9] space-y-3">
+              <div className="w-11 h-11 rounded-full bg-white/15 flex items-center justify-center">
+                <Sparkles className="w-5 h-5 text-white" />
+              </div>
+              <h4 className="font-bold text-base text-white">Key Metrics</h4>
+              <p className="text-xs text-white/95 leading-relaxed">
+                4 user roles &amp; 5 KPIs unified at RoyalsMarine &bull; 384-dim Qdrant vector search &bull; 60.8% video size reduction on client wedding site.
+              </p>
+            </div>
           </div>
         </div>
       </div>
