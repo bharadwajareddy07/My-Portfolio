@@ -35,7 +35,7 @@ export const Expertise: React.FC = () => {
         </h2>
 
         {/* Joined sharp 3-column bordered panel */}
-        <div className="grid grid-cols-1 md:grid-cols-3 border-[2px] border-[#a3a3a3]/90 divide-y-[2px] md:divide-y-0 md:divide-x-[2px] divide-[#a3a3a3]/90 bg-[#1a191d]/90">
+        <div className="grid grid-cols-1 md:grid-cols-3 border-[4px] border-[#a3a3a3]/90 divide-y-[4px] md:divide-y-0 md:divide-x-[4px] divide-[#a3a3a3]/90 bg-[#1a191d]/90">
           {expertiseItems.map((item) => {
             const Icon = item.icon;
             return (

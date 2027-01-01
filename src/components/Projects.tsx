@@ -109,10 +109,10 @@ export const Projects: React.FC = () => {
     <>
       {/* WORK SPLIT INTRO (Matches NikCodez My Work + tilted phone mockup) */}
       <section id="work" className="py-12 sm:py-16 lg:py-20 overflow-hidden">
-        <div className="section-container">
-          <div className="flex flex-col lg:flex-row items-center justify-between gap-8 lg:gap-16">
+        <div className="w-full max-w-[1440px] mx-auto px-5 sm:px-8">
+          <div className="flex flex-col lg:flex-row items-center lg:items-center justify-between gap-10 lg:gap-12">
             {/* Left */}
-            <div className="flex-1 max-w-lg text-center lg:text-left">
+            <div className="flex-1 lg:max-w-[430px] xl:max-w-[490px] text-center lg:text-left">
               <h2 className="font-sans font-extrabold text-white leading-none text-5xl sm:text-7xl lg:text-[6.2rem] mb-5 sm:mb-7">
                 My
                 <br className="hidden lg:block" />{' '}
@@ -125,36 +125,40 @@ export const Projects: React.FC = () => {
               </p>
             </div>
 
-            {/* Right: Featured Project Callout + Tilted Phone Mockup */}
-            <div className="flex-1 relative flex flex-col sm:flex-row items-center justify-center gap-8 w-full min-h-[360px]">
-              {/* Featured label + curved arrow */}
-              <div className="flex flex-col items-center sm:items-start gap-2 z-10 order-2 sm:order-1 text-center sm:text-left">
-                <span className="font-mono text-sm text-[#f3ecec]">Featured Project</span>
+            {/* Right: Featured Project Callout (lower-left) + Tilted Phone Mockup */}
+            <div className="flex-1 relative flex flex-col sm:flex-row items-center sm:items-end justify-center lg:justify-end gap-8 sm:gap-10 lg:gap-12 w-full min-h-[380px] lg:min-h-[460px]">
+              {/* Featured label + hand-drawn curved purple arrow pointing up-right to phone */}
+              <div className="flex flex-col items-center sm:items-start gap-2.5 z-10 order-2 sm:order-1 shrink-0 text-center sm:text-left sm:pb-6 lg:pb-8">
                 <svg
-                  className="w-20 h-12 text-[#8be9fd] hidden sm:block ml-6"
-                  viewBox="0 0 100 50"
+                  className="hidden sm:block w-36 h-32 lg:w-44 lg:h-36 ml-14 lg:ml-16 -mb-1 text-[#b46cff]"
+                  viewBox="0 0 180 155"
                   fill="none"
+                  aria-hidden="true"
                 >
+                  {/* Hand-drawn hollow curved ribbon arrow matching reference */}
                   <path
-                    d="M5 10 C 35 5, 60 15, 88 38"
+                    d="M30 146 C 34 86, 76 34, 137 29 L 128 13 L 159 25 L 144 53 L 131 39"
                     stroke="currentColor"
-                    strokeWidth="2"
+                    strokeWidth="4.2"
+                    strokeLinejoin="round"
                     strokeLinecap="round"
                   />
                   <path
-                    d="M78 39 L90 39 L87 27"
+                    d="M33 149 C 42 92, 84 46, 136 40"
                     stroke="currentColor"
-                    strokeWidth="2"
+                    strokeWidth="4"
                     strokeLinecap="round"
-                    strokeLinejoin="round"
                   />
                 </svg>
-                <h3 className="font-mono text-xl sm:text-2xl font-bold text-white">
+                <span className="font-sans font-semibold text-lg sm:text-[22px] text-white tracking-tight leading-tight">
+                  Featured Project
+                </span>
+                <h3 className="font-mono text-2xl sm:text-[32px] font-bold text-white leading-tight tracking-tight whitespace-nowrap">
                   RoyalsMarine
                 </h3>
                 <a
                   href="#filter-section"
-                  className="mt-1 inline-block px-7 py-3 rounded-[8px] bg-[#7c5cff] hover:bg-[#6a4de0] text-white text-sm font-medium transition-all hover:-translate-y-0.5"
+                  className="mt-2 inline-block px-7 py-3 rounded-[6px] bg-[#9333ea] hover:bg-[#7e22ce] text-white font-mono text-sm sm:text-[15px] font-bold transition-all hover:-translate-y-0.5 shadow-lg shadow-[#9333ea]/25"
                 >
                   View Project
                 </a>
@@ -163,7 +167,7 @@ export const Projects: React.FC = () => {
               {/* 3D Flipping iPhone Pro Mockup (8s linear 360° flip, pauses on hover) */}
               <div
                 onClick={() => setSelected(workItems[0])}
-                className="order-1 sm:order-2 phone-scene cursor-pointer"
+                className="order-1 sm:order-2 phone-scene shrink-0 cursor-pointer"
                 title="Hover to pause · Click to inspect RoyalsMarine"
               >
                 <div className="phone-3d">

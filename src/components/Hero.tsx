@@ -55,7 +55,7 @@ export const Hero: React.FC = () => {
     >
       {/* Photorealistic 3D matte cubes + single glowing coral-amber orb render */}
       <img
-        src="/hero-cubes-v2.jpg"
+        src="/hero-cubes-v3.jpg"
         alt=""
         aria-hidden="true"
         className="pointer-events-none select-none absolute inset-0 w-full h-full object-cover object-[56%_center] sm:object-center opacity-100 brightness-[1.12] contrast-[1.06] saturate-[1.28]"
@@ -64,7 +64,7 @@ export const Hero: React.FC = () => {
       {/* Asymmetric red-coral glow concentrated on the right side of the orb */}
       <div
         aria-hidden="true"
-        className="orb-halo-boost pointer-events-none hidden sm:block absolute left-[66.2%] top-[19.5%] w-[24vw] h-[24vw] max-w-[340px] max-h-[340px] rounded-full mix-blend-screen"
+        className="orb-halo-boost pointer-events-none hidden sm:block absolute left-[65.5%] top-[19.8%] w-[17vw] h-[17vw] max-w-[240px] max-h-[240px] rounded-full mix-blend-screen"
       />
 
       {/* Subtle top & bottom dark vignette so navbar and next section blend seamlessly */}

@@ -251,11 +251,11 @@
 @keyframes orbHaloBoost {
   0%, 100% {
     opacity: 0.6;
-    transform: translate(-50%, -50%) scale(0.95);
+    transform: translate(-50%, -50%) scale(0.92);
   }
   50% {
-    opacity: 1;
-    transform: translate(-50%, -50%) scale(1.1);
+    opacity: 0.95;
+    transform: translate(-50%, -50%) scale(1.04);
   }
 }
 
@@ -267,7 +267,7 @@
     rgba(255, 130, 72, 0.16) 54%,
     transparent 76%
   );
-  filter: blur(22px);
+  filter: blur(18px);
   animation: orbHaloBoost 2.6s ease-in-out infinite;
   will-change: transform, opacity;
 }
