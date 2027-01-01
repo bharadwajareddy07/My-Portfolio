@@ -79,6 +79,7 @@ const workItems: WorkCard[] = [
   {
     ...projectsData[4],
     filterGroup: 'web',
+    posterImage: '/portfolio-cover.jpg',
     posterGradient: 'from-[#18181b] via-[#312e81] to-[#09090b]',
     posterIcon: Globe,
     posterLabel: 'React 19 · TypeScript · Vite · Tailwind',
