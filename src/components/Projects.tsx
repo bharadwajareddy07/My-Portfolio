@@ -248,15 +248,19 @@ export const Projects: React.FC = () => {
             </h3>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {visible.map((project) => {
+          <div className="flex flex-col md:grid md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-6">
+            {visible.map((project, idx) => {
               const Icon = project.posterIcon;
               const isWide = project.wide && activeFilter === 'all';
               return (
                 <article
                   key={project.id}
                   onClick={() => setSelected(project)}
-                  className={`bg-[#1a1a1a] rounded-[8px] overflow-hidden cursor-pointer flex flex-col group border border-white/[0.05] hover:border-[#7c5cff]/50 transition-colors ${isWide ? 'md:col-span-2' : ''
+                  style={{
+                    top: `${76 + idx * 12}px`,
+                    zIndex: idx + 1,
+                  }}
+                  className={`sticky md:static bg-[#1a1a1a] rounded-[8px] overflow-hidden cursor-pointer flex flex-col group border border-white/[0.08] md:border-white/[0.05] shadow-[0_-10px_30px_rgba(0,0,0,0.45)] md:shadow-none hover:border-[#7c5cff]/50 transition-colors ${isWide ? 'md:col-span-2' : ''
                     }`}
                 >
                   {/* Visual Poster Banner or Real Screenshot */}

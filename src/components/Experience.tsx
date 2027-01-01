@@ -32,13 +32,13 @@ const cards: ExpCard[] = [
     tags: ['React', 'JavaScript', 'APIs', 'SQL', 'GPS'],
     logoUrl: 'https://royals-aqualab.pages.dev/logo.png',
     logoAlt: 'RoyalsMarine',
-    stickyTop: 'top-24 sm:top-28',
+    stickyTop: 'top-20 sm:top-28',
     zIndex: 10,
   },
   {
     id: experienceData[1].id,
     header: 'RAG PDF Analyzer — Document Intelligence',
-    date: '2026',
+    date: '2026 – Present',
     location: 'Remote / Personal Project',
     linkLabel: 'github.com/bharadwajareddy07/RAG',
     linkUrl: 'https://github.com/bharadwajareddy07/RAG',
@@ -47,13 +47,13 @@ const cards: ExpCard[] = [
     tags: ['Python', 'FastAPI', 'LlamaIndex', 'Qdrant', 'Groq', 'Inngest'],
     logoUrl: '/rag-experience.jpg',
     logoAlt: 'RAG PDF Analyzer',
-    stickyTop: 'top-28 sm:top-32',
+    stickyTop: 'top-24 sm:top-32',
     zIndex: 20,
   },
   {
     id: 'education-srkr',
     header: 'B.Tech CSIT — SRKR Engineering College',
-    date: `CGPA ${educationData[0].cgpa}`,
+    date: `CGPA ${educationData[0].cgpa} · Present`,
     location: 'Andhra Pradesh, India',
     linkLabel: 'srkrec.ac.in',
     linkUrl: 'https://www.srkrec.ac.in',
@@ -62,7 +62,7 @@ const cards: ExpCard[] = [
     tags: ['CSIT', '9.34 CGPA', 'Scaler', 'LetsUpgrade'],
     logoUrl: 'https://www.srkrec.ac.in/assets/images/logo/srkr-emblem.webp',
     logoAlt: 'SRKR Engineering College',
-    stickyTop: 'top-32 sm:top-36',
+    stickyTop: 'top-28 sm:top-36',
     zIndex: 30,
   },
 ];
@@ -77,8 +77,8 @@ export const Experience: React.FC = () => {
           Experience
         </h2>
 
-        {/* Scroll-stacking cards on tablet/desktop, clean spacing on narrow mobile */}
-        <div className="space-y-6 md:space-y-16 pb-6 sm:pb-10">
+        {/* Scroll-stacking cards on both mobile and desktop */}
+        <div className="space-y-10 md:space-y-16 pb-10">
           {cards.map((card, idx) => (
             <motion.article
               key={card.id}
@@ -87,7 +87,7 @@ export const Experience: React.FC = () => {
               viewport={{ once: true, amount: 0.2 }}
               transition={{ duration: 0.45, delay: idx === 0 ? 0 : 0.05 }}
               style={{ zIndex: card.zIndex }}
-              className={`md:sticky ${card.stickyTop} rounded-[8px] overflow-hidden shadow-[0_-10px_40px_rgba(0,0,0,0.45)] border border-white/[0.08]`}
+              className={`sticky ${card.stickyTop} rounded-[8px] overflow-hidden shadow-[0_-10px_40px_rgba(0,0,0,0.45)] border border-white/[0.08]`}
             >
               {/* Purple Header Bar */}
               <div className="px-5 sm:px-6 py-3.5 bg-[#740cdc] text-white flex items-center justify-between gap-4">
