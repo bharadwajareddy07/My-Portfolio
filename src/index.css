@@ -248,6 +248,30 @@
   will-change: transform, opacity, box-shadow;
 }
 
+@keyframes orbHaloBoost {
+  0%, 100% {
+    opacity: 0.6;
+    transform: translate(-50%, -50%) scale(0.95);
+  }
+  50% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.1);
+  }
+}
+
+.orb-halo-boost {
+  background: radial-gradient(
+    ellipse 52% 62% at 64% 48%,
+    rgba(255, 48, 42, 0.88) 0%,
+    rgba(255, 86, 54, 0.52) 28%,
+    rgba(255, 130, 72, 0.16) 54%,
+    transparent 76%
+  );
+  filter: blur(22px);
+  animation: orbHaloBoost 2.6s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
 @keyframes cubeLightCast {
   0%, 100% {
     opacity: 0.28;

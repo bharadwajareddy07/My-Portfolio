@@ -58,7 +58,13 @@ export const Hero: React.FC = () => {
         src="/hero-cubes-v2.jpg"
         alt=""
         aria-hidden="true"
-        className="pointer-events-none select-none absolute inset-0 w-full h-full object-cover object-[56%_center] sm:object-center opacity-100"
+        className="pointer-events-none select-none absolute inset-0 w-full h-full object-cover object-[56%_center] sm:object-center opacity-100 brightness-[1.12] contrast-[1.06] saturate-[1.28]"
+      />
+
+      {/* Asymmetric red-coral glow concentrated on the right side of the orb */}
+      <div
+        aria-hidden="true"
+        className="orb-halo-boost pointer-events-none hidden sm:block absolute left-[66.2%] top-[19.5%] w-[24vw] h-[24vw] max-w-[340px] max-h-[340px] rounded-full mix-blend-screen"
       />
 
       {/* Subtle top & bottom dark vignette so navbar and next section blend seamlessly */}
