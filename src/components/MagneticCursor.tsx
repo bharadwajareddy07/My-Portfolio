@@ -20,6 +20,7 @@ interface RippleItem {
 export const MagneticCursor: React.FC = () => {
   const [enabled, setEnabled] = useState(false);
   const [style, setStyle] = useState<CursorStyle>('comet');
+  const [menuOpen, setMenuOpen] = useState(false);
   const [mode, setMode] = useState<CursorMode>('default');
   const [clicking, setClicking] = useState(false);
   const [visible, setVisible] = useState(false);
@@ -237,25 +238,48 @@ export const MagneticCursor: React.FC = () => {
         )}
       </div>
 
-      {/* Live Cursor Style Switcher (Desktop Only) */}
+      {/* Collapsible Live Cursor Style Switcher (Desktop Only) */}
       <div className="fixed bottom-5 left-5 z-40 hidden md:flex items-center gap-1 p-1 rounded-full bg-[#0d0d0d]/85 backdrop-blur-md border border-white/15 shadow-lg">
-        <span className="font-mono text-[10px] text-[#9ca3af] px-2 uppercase tracking-wider">
+        <button
+          type="button"
+          onClick={() => setMenuOpen((prev) => !prev)}
+          aria-expanded={menuOpen}
+          className={`font-mono text-[10px] px-3 py-1.5 rounded-full uppercase tracking-wider transition-colors cursor-pointer ${
+            menuOpen ? 'bg-white/10 text-[#8be9fd]' : 'text-[#e4e4e7] hover:text-[#8be9fd]'
+          }`}
+        >
           Cursor
-        </span>
-        {STYLES.map((s) => (
-          <button
-            key={s.id}
-            type="button"
-            onClick={() => setStyle(s.id)}
-            className={`px-2.5 py-1 rounded-full font-mono text-[11px] transition-colors cursor-pointer ${
-              style === s.id
-                ? 'bg-[#7c5cff] text-white'
-                : 'text-[#cfcfcf] hover:text-white'
-            }`}
-          >
-            {s.label}
-          </button>
-        ))}
+        </button>
+
+        <AnimatePresence initial={false}>
+          {menuOpen && (
+            <motion.div
+              initial={{ width: 0, opacity: 0 }}
+              animate={{ width: 'auto', opacity: 1 }}
+              exit={{ width: 0, opacity: 0 }}
+              transition={{ duration: 0.2, ease: 'easeOut' }}
+              className="flex items-center gap-1 overflow-hidden"
+            >
+              {STYLES.map((s) => (
+                <button
+                  key={s.id}
+                  type="button"
+                  onClick={() => {
+                    setStyle(s.id);
+                    setMenuOpen(false);
+                  }}
+                  className={`px-2.5 py-1 rounded-full font-mono text-[11px] whitespace-nowrap transition-colors cursor-pointer ${
+                    style === s.id
+                      ? 'bg-[#7c5cff] text-white'
+                      : 'text-[#cfcfcf] hover:text-white'
+                  }`}
+                >
+                  {s.label}
+                </button>
+              ))}
+            </motion.div>
+          )}
+        </AnimatePresence>
       </div>
     </>
   );
