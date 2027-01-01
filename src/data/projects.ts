@@ -45,7 +45,7 @@ export const projectsData: ProjectDetail[] = [
       { label: 'Storage', value: 'IndexedDB' }
     ],
     githubUrl: 'https://github.com/bharadwajareddy07',
-    liveDemoUrl: 'https://github.com/bharadwajareddy07'
+    liveDemoUrl: 'https://gitsprint-88w.pages.dev/'
   },
   {
     id: 'royals-aqua-lab',
@@ -75,7 +75,7 @@ export const projectsData: ProjectDetail[] = [
       { label: 'Backend', value: 'Zero' }
     ],
     githubUrl: 'https://github.com/bharadwajareddy07',
-    liveDemoUrl: 'https://github.com/bharadwajareddy07'
+    liveDemoUrl: 'https://royals-aqualab.pages.dev/'
   },
   {
     id: 'wedding-website',
@@ -105,7 +105,7 @@ export const projectsData: ProjectDetail[] = [
       { label: 'After', value: '52.50 MB' }
     ],
     githubUrl: 'https://github.com/bharadwajareddy07',
-    liveDemoUrl: 'https://github.com/bharadwajareddy07'
+    liveDemoUrl: 'https://surya-shivani-wedding.vsb-07.workers.dev/'
   },
   {
     id: 'workflow-automation',
@@ -164,6 +164,6 @@ export const projectsData: ProjectDetail[] = [
       { label: 'Build', value: 'Vite' }
     ],
     githubUrl: 'https://github.com/bharadwajareddy07/My-Portfolio',
-    liveDemoUrl: 'https://github.com/bharadwajareddy07/My-Portfolio'
+    liveDemoUrl: 'https://my-portfolio-nine-phi-38.vercel.app/'
   }
 ];

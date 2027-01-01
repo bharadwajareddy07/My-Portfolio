@@ -42,6 +42,7 @@ const workItems: WorkCard[] = [
       'GPS-based farm visualization linking locations with digital records',
     ],
     githubUrl: 'https://github.com/bharadwajareddy07',
+    liveDemoUrl: 'https://royalsmarine-admin.vercel.app/login',
   },
   {
     ...projectsData[0],
@@ -102,9 +103,9 @@ export const Projects: React.FC = () => {
   return (
     <>
       {/* WORK SPLIT INTRO (Matches NikCodez My Work + tilted phone mockup) */}
-      <section id="work" className="section-spacing overflow-hidden">
+      <section id="work" className="py-12 sm:py-16 lg:py-20 overflow-hidden">
         <div className="section-container">
-          <div className="flex flex-col lg:flex-row items-center justify-between gap-12 lg:gap-16">
+          <div className="flex flex-col lg:flex-row items-center justify-between gap-8 lg:gap-16">
             {/* Left */}
             <div className="flex-1 max-w-lg text-center lg:text-left">
               <h2 className="font-sans font-extrabold text-white leading-none text-5xl sm:text-7xl lg:text-[6.2rem] mb-5 sm:mb-7">
@@ -265,10 +266,46 @@ export const Projects: React.FC = () => {
                   className={`sticky md:static bg-[#1a1a1a] rounded-[8px] overflow-hidden cursor-pointer flex flex-col group border border-white/[0.08] md:border-white/[0.05] shadow-[0_-10px_30px_rgba(0,0,0,0.45)] md:shadow-none hover:border-[#7c5cff]/50 transition-colors ${isLarge ? 'lg:col-span-2' : 'lg:col-span-1'
                     }`}
                 >
-                  {/* Visual Poster Banner or Real Screenshot */}
-                  {project.posterImage ? (
+                  {/* Visual Poster Banner or Real Screenshot — opens live site if available, else opens info modal */}
+                  {project.liveDemoUrl ? (
+                    project.posterImage ? (
+                      <a
+                        href={project.liveDemoUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={(e) => e.stopPropagation()}
+                        aria-label={`Open ${project.title} live webpage`}
+                        className={`block relative w-full overflow-hidden bg-[#1d4ed8] ${isLarge ? 'h-[215px] sm:h-[340px]' : 'h-[180px] sm:h-[225px]'
+                          }`}
+                      >
+                        <img
+                          src={project.posterImage}
+                          alt={project.title}
+                          className="w-full h-full object-cover object-center group-hover:scale-[1.03] transition-transform duration-300"
+                        />
+                      </a>
+                    ) : (
+                      <a
+                        href={project.liveDemoUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={(e) => e.stopPropagation()}
+                        aria-label={`Open ${project.title} live webpage`}
+                        className={`relative w-full bg-gradient-to-br ${project.posterGradient} flex flex-col items-center justify-center p-6 overflow-hidden ${isLarge ? 'h-[215px] sm:h-[340px]' : 'h-[180px] sm:h-[225px]'
+                          }`}
+                      >
+                        <Icon
+                          className="w-12 h-12 sm:w-14 sm:h-14 text-white/90 group-hover:scale-110 transition-transform duration-300"
+                          strokeWidth={1.5}
+                        />
+                        <span className="mt-3 font-mono text-[10px] sm:text-xs text-white/75 tracking-wider text-center">
+                          {project.posterLabel}
+                        </span>
+                      </a>
+                    )
+                  ) : project.posterImage ? (
                     <div
-                      className={`relative w-full overflow-hidden bg-[#1d4ed8] ${isLarge ? 'h-[215px] sm:h-[340px]' : 'h-[180px] sm:h-[225px]'
+                      className={`block relative w-full overflow-hidden bg-[#1d4ed8] ${isLarge ? 'h-[215px] sm:h-[340px]' : 'h-[180px] sm:h-[225px]'
                         }`}
                     >
                       <img
@@ -293,7 +330,7 @@ export const Projects: React.FC = () => {
                   )}
 
                   {/* Card Content */}
-                  <div className="p-5 sm:p-6">
+                  <div className="p-4 sm:p-6">
                     <h3 className="text-base sm:text-[1.08rem] font-bold text-white group-hover:text-[#8be9fd] transition-colors leading-snug">
                       {project.title}
                     </h3>
@@ -370,15 +407,17 @@ export const Projects: React.FC = () => {
 
               <div className="pt-4 border-t border-white/10 flex items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
-                  <a
-                    href={selected.githubUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#7c5cff] hover:bg-[#6a48f5] text-white text-xs font-semibold"
-                  >
-                    <Github className="w-3.5 h-3.5" />
-                    <span>GitHub</span>
-                  </a>
+                  {selected.filterGroup !== 'automation' && (
+                    <a
+                      href={selected.githubUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#7c5cff] hover:bg-[#6a48f5] text-white text-xs font-semibold"
+                    >
+                      <Github className="w-3.5 h-3.5" />
+                      <span>GitHub</span>
+                    </a>
+                  )}
                   {selected.liveDemoUrl && (
                     <a
                       href={selected.liveDemoUrl}

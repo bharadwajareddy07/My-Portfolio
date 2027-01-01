@@ -46,7 +46,7 @@ export const Contact: React.FC = () => {
             +91 9121006439
           </div>
 
-          <div className="pt-2 flex flex-col items-start gap-2.5 font-mono text-base sm:text-lg">
+          <div className="pt-2 flex flex-row sm:flex-col items-center sm:items-start gap-5 sm:gap-2.5 font-mono text-sm sm:text-lg">
             <a
               href="https://www.linkedin.com/in/sai-bharadwajareddy-vanukuri-34180038b/"
               target="_blank"
@@ -77,7 +77,7 @@ export const Contact: React.FC = () => {
         {/* Right Side — Larger Flush Square-Cornered Cards Aligned Completely to Right Edge */}
         <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-0 min-h-0 sm:min-h-[460px] lg:min-h-[515px]">
           {/* Tall Purple Card: Profile & Education */}
-          <div className="sm:row-span-2 p-6 sm:p-8 xl:p-9 text-white bg-gradient-to-br from-[#8a2be2] to-[#aa5ff5] flex flex-col justify-between gap-6">
+          <div className="sm:row-span-2 p-5 sm:p-8 xl:p-9 text-white bg-gradient-to-br from-[#8a2be2] to-[#aa5ff5] flex flex-col justify-between gap-5 sm:gap-6">
             <div className="space-y-5">
               <div className="w-16 h-16 rounded-full bg-white p-1.5 shadow-md flex items-center justify-center overflow-hidden">
                 <img
@@ -99,7 +99,7 @@ export const Contact: React.FC = () => {
           </div>
 
           {/* Blue Card: Certifications */}
-          <div className="p-6 sm:p-8 text-white bg-gradient-to-br from-[#1e90ff] to-[#3b82f6] flex flex-col justify-center space-y-3.5">
+          <div className="p-5 sm:p-8 text-white bg-gradient-to-br from-[#1e90ff] to-[#3b82f6] flex flex-col justify-center space-y-3 sm:space-y-3.5">
             <div className="w-14 h-14 rounded-full bg-white p-1 flex items-center justify-center shadow-md overflow-hidden">
               <img
                 src="https://img.magnific.com/free-vector/verified-ribbon-check-mark-green_78370-6057.jpg?semt=ais_hybrid&w=740&q=80"
@@ -119,7 +119,7 @@ export const Contact: React.FC = () => {
           </div>
 
           {/* Deep Purple Card: Impact */}
-          <div className="p-6 sm:p-8 text-white bg-gradient-to-br from-[#6800c9] to-[#8826e9] flex flex-col justify-center space-y-3.5">
+          <div className="p-5 sm:p-8 text-white bg-gradient-to-br from-[#6800c9] to-[#8826e9] flex flex-col justify-center space-y-3 sm:space-y-3.5">
             <div className="w-14 h-14 rounded-full bg-white p-1 flex items-center justify-center shadow-md overflow-hidden">
               <img
                 src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRMR2oUuqLTngiwRPLWfjUcroEvMKVB36HIpA5E2kHa32cQoJBVDJNSXcMY&s=10"

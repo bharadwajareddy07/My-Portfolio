@@ -100,7 +100,7 @@ export const Experience: React.FC = () => {
               </div>
 
               {/* Dark-Violet Body Panel */}
-              <div className="bg-[#241d41] px-5 sm:px-6 py-5 sm:py-6 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+              <div className="bg-[#241d41] px-4 py-4 sm:px-6 sm:py-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 sm:gap-5">
                 <div className="space-y-3.5 max-w-[520px]">
                   <div className="sm:hidden font-mono text-[11px] text-[#8be9fd]">
                     {card.date}
@@ -153,7 +153,7 @@ export const Experience: React.FC = () => {
                         />
                       </div>
                     ) : (
-                      <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-xl bg-white/95 p-2 flex items-center justify-center shadow-md">
+                      <div className="w-14 h-14 sm:w-20 sm:h-20 rounded-xl bg-white/95 p-1.5 sm:p-2 flex items-center justify-center shadow-md">
                         <img
                           src={card.logoUrl}
                           alt={card.logoAlt || ''}
