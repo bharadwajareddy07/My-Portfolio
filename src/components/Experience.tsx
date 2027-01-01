@@ -25,8 +25,8 @@ const cards: ExpCard[] = [
     header: 'RoyalsMarine — Aquaculture Platform',
     date: 'Nov 2026 – Present',
     location: 'Andhra Pradesh, India',
-    linkLabel: 'royals-aqualab.pages.dev',
-    linkUrl: 'https://royals-aqualab.pages.dev',
+    linkLabel: 'royalsmarine-admin.vercel.app',
+    linkUrl: 'https://royalsmarine-admin.vercel.app',
     summary:
       'Digitizing aquaculture operations through a centralized platform connecting 4 user roles (Admin, ASM, Agent, Dealer), 5 core KPIs (FCR, ABW, biomass, mortality, harvest), and GPS-based farm visualization.',
     tags: ['React', 'JavaScript', 'APIs', 'SQL', 'GPS'],
