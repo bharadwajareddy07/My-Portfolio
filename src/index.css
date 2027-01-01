@@ -212,6 +212,70 @@
   }
 }
 
+.scroll-indicator {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 6px 0;
+  position: relative;
+  z-index: 2;
+  background: transparent;
+}
+
+.scroll-field {
+  width: 40px;
+  height: 55px;
+  border: 2px solid rgba(255, 255, 255, 0.92);
+  border-radius: 20px;
+  display: flex;
+  justify-content: center;
+  padding-top: 8px;
+  transition: transform 0.2s ease;
+  -webkit-mask-image: radial-gradient(circle 9px at 50% 100%, transparent 0, transparent 8px, #000 8.5px);
+  mask-image: radial-gradient(circle 9px at 50% 100%, transparent 0, transparent 8px, #000 8.5px);
+  animation: scrollPillBlink 1.3s ease-in-out infinite;
+}
+
+.scroll-indicator:hover .scroll-field {
+  transform: scale(1.06);
+}
+
+.scroll-wheel {
+  width: 6px;
+  height: 10px;
+  background: rgb(254, 254, 254);
+  border-radius: 20px;
+  animation:
+    scrollBounce 1.6s ease-in-out infinite,
+    scrollWheelBlink 1.3s ease-in-out infinite;
+}
+
+@keyframes scrollWheelBlink {
+  0%,
+  100% {
+    background: #ffffff;
+    box-shadow: 0 0 8px rgba(255, 255, 255, 0.8);
+  }
+
+  50% {
+    background: #a855f7;
+    box-shadow: 0 0 10px rgba(168, 85, 247, 0.95);
+  }
+}
+
+@keyframes scrollBounce {
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+
+  50% {
+    transform: translateY(14px);
+    opacity: 0.3;
+  }
+}
+
 .scroll-pill-blink {
   animation: scrollPillBlink 1.3s ease-in-out infinite;
 }

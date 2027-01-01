@@ -1,6 +1,5 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { ArrowDown } from 'lucide-react';
 
 const LinkedInLogo = () => (
   <svg viewBox="0 0 48 48" className="w-10 h-10 sm:w-11 sm:h-11">
@@ -134,13 +133,16 @@ export const Hero: React.FC = () => {
           </a>
         </div>
 
-        {/* Pill scroll indicator blinking white & violet with snake-like arrow */}
+        {/* Animated mouse scroll indicator */}
         <a
           href="#expertise"
           aria-label="Scroll to Expertise"
-          className="scroll-pill-blink mt-1 w-10 h-16 rounded-full border-2 flex items-center justify-center overflow-hidden transition-transform hover:scale-105"
+          className="scroll-indicator"
+          style={{ textDecoration: 'none' }}
         >
-          <ArrowDown className="scroll-arrow-snake w-4 h-4" />
+          <div className="scroll-field">
+            <div className="scroll-wheel" />
+          </div>
         </a>
       </motion.div>
     </section>
