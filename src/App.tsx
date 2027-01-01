@@ -25,9 +25,7 @@ export const App: React.FC = () => {
           </Scroll3DSection>
           <Projects />
           <Experience />
-          <Scroll3DSection>
-            <Contact />
-          </Scroll3DSection>
+          <Contact />
         </main>
         <Footer />
         <ScrollToTop />

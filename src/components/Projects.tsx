@@ -255,49 +255,171 @@ export const Projects: React.FC = () => {
             </h3>
           </div>
 
-          <div className="flex flex-col md:grid md:grid-cols-2 lg:grid-cols-3 md:items-start gap-6">
-            {visible.map((project, idx) => {
-              const Icon = project.posterIcon;
-              // Alternating Large (2 cols, taller) + Small (1 col, shorter) rows: [2+1], [1+2], [2+1]
-              const isLarge = activeFilter === 'all' && (idx === 0 || idx === 3 || idx === 4);
-              return (
-                <article
-                  key={project.id}
-                  onClick={() => setSelected(project)}
-                  style={{
-                    top: `${76 + idx * 12}px`,
-                    zIndex: idx + 1,
-                  }}
-                  className={`sticky md:static bg-[#1a1a1a] rounded-[8px] overflow-hidden cursor-pointer flex flex-col group border border-white/[0.08] md:border-white/[0.05] shadow-[0_-10px_30px_rgba(0,0,0,0.45)] md:shadow-none hover:border-[#7c5cff]/50 transition-colors ${isLarge ? 'lg:col-span-2' : 'lg:col-span-1'
+          {activeFilter === 'all' ? (
+            <div className="flex flex-col gap-6 md:gap-14 pb-4 md:pb-8">
+              {[0, 2, 4].map((startIdx, rowIdx) => {
+                const rowCards = visible.slice(startIdx, startIdx + 2);
+                return (
+                  <div
+                    key={`row-${rowIdx}`}
+                    style={{
+                      zIndex: rowIdx + 1,
+                    }}
+                    className={`contents md:grid md:grid-cols-3 md:gap-6 md:items-start md:sticky md:rounded-xl md:bg-[#0d0d0d]/95 md:p-2 md:shadow-[0_-18px_45px_rgba(0,0,0,0.65)] ${
+                      rowIdx === 0 ? 'md:top-24' : rowIdx === 1 ? 'md:top-28' : 'md:top-32'
                     }`}
-                >
-                  {/* Visual Poster Banner or Real Screenshot — opens live site if available, else opens info modal */}
-                  {project.liveDemoUrl ? (
-                    project.posterImage ? (
-                      <a
-                        href={project.liveDemoUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        onClick={(e) => e.stopPropagation()}
-                        aria-label={`Open ${project.title} live webpage`}
-                        className={`block relative w-full overflow-hidden bg-[#1d4ed8] ${isLarge ? 'h-[215px] sm:h-[340px]' : 'h-[180px] sm:h-[225px]'
-                          }`}
-                      >
+                  >
+                    {rowCards.map((project, colIdx) => {
+                      const idx = startIdx + colIdx;
+                      const Icon = project.posterIcon;
+                      const isLarge = idx === 0 || idx === 3 || idx === 4;
+                      return (
+                        <article
+                          key={project.id}
+                          onClick={() => setSelected(project)}
+                          style={{
+                            top: `${76 + idx * 12}px`,
+                            zIndex: idx + 1,
+                          }}
+                          className={`sticky md:static bg-[#1a1a1a] rounded-[8px] overflow-hidden cursor-pointer flex flex-col group border border-white/[0.08] md:border-white/[0.06] shadow-[0_-10px_30px_rgba(0,0,0,0.45)] md:shadow-none hover:border-[#7c5cff]/50 transition-colors ${isLarge ? 'md:col-span-2' : 'md:col-span-1'
+                            }`}
+                        >
+                          {project.liveDemoUrl ? (
+                            project.posterImage ? (
+                              <a
+                                href={project.liveDemoUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                onClick={(e) => e.stopPropagation()}
+                                aria-label={`Open ${project.title} live webpage`}
+                                className={`block relative w-full overflow-hidden bg-[#1d4ed8] ${isLarge ? 'h-[215px] sm:h-[340px]' : 'h-[180px] sm:h-[225px]'
+                                  }`}
+                              >
+                                <img
+                                  src={project.posterImage}
+                                  alt={project.title}
+                                  className="w-full h-full object-cover object-center group-hover:scale-[1.03] transition-transform duration-300"
+                                />
+                              </a>
+                            ) : (
+                              <a
+                                href={project.liveDemoUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                onClick={(e) => e.stopPropagation()}
+                                aria-label={`Open ${project.title} live webpage`}
+                                className={`relative w-full bg-gradient-to-br ${project.posterGradient} flex flex-col items-center justify-center p-6 overflow-hidden ${isLarge ? 'h-[215px] sm:h-[340px]' : 'h-[180px] sm:h-[225px]'
+                                  }`}
+                              >
+                                <Icon
+                                  className="w-12 h-12 sm:w-14 sm:h-14 text-white/90 group-hover:scale-110 transition-transform duration-300"
+                                  strokeWidth={1.5}
+                                />
+                                <span className="mt-3 font-mono text-[10px] sm:text-xs text-white/75 tracking-wider text-center">
+                                  {project.posterLabel}
+                                </span>
+                              </a>
+                            )
+                          ) : project.posterImage ? (
+                            <div
+                              className={`block relative w-full overflow-hidden bg-[#1d4ed8] ${isLarge ? 'h-[215px] sm:h-[340px]' : 'h-[180px] sm:h-[225px]'
+                                }`}
+                            >
+                              <img
+                                src={project.posterImage}
+                                alt={project.title}
+                                className="w-full h-full object-cover object-center group-hover:scale-[1.03] transition-transform duration-300"
+                              />
+                            </div>
+                          ) : (
+                            <div
+                              className={`relative w-full bg-gradient-to-br ${project.posterGradient} flex flex-col items-center justify-center p-6 overflow-hidden ${isLarge ? 'h-[215px] sm:h-[340px]' : 'h-[180px] sm:h-[225px]'
+                                }`}
+                            >
+                              <Icon
+                                className="w-12 h-12 sm:w-14 sm:h-14 text-white/90 group-hover:scale-110 transition-transform duration-300"
+                                strokeWidth={1.5}
+                              />
+                              <span className="mt-3 font-mono text-[10px] sm:text-xs text-white/75 tracking-wider text-center">
+                                {project.posterLabel}
+                              </span>
+                            </div>
+                          )}
+
+                          <div className="p-4 sm:p-6">
+                            <h3 className="text-base sm:text-[1.08rem] font-bold text-white group-hover:text-[#8be9fd] transition-colors leading-snug">
+                              {project.title}
+                            </h3>
+                            <p className="text-xs text-[#888] mt-1.5 capitalize">
+                              {project.category}
+                            </p>
+                          </div>
+                        </article>
+                      );
+                    })}
+                  </div>
+                );
+              })}
+            </div>
+          ) : (
+            <div className="flex flex-col md:grid md:grid-cols-2 lg:grid-cols-3 md:items-start gap-6">
+              {visible.map((project, idx) => {
+                const Icon = project.posterIcon;
+                return (
+                  <article
+                    key={project.id}
+                    onClick={() => setSelected(project)}
+                    style={{
+                      top: `${76 + idx * 12}px`,
+                      zIndex: idx + 1,
+                    }}
+                    className="sticky md:static bg-[#1a1a1a] rounded-[8px] overflow-hidden cursor-pointer flex flex-col group border border-white/[0.08] md:border-white/[0.05] shadow-[0_-10px_30px_rgba(0,0,0,0.45)] md:shadow-none hover:border-[#7c5cff]/50 transition-colors"
+                  >
+                    {project.liveDemoUrl ? (
+                      project.posterImage ? (
+                        <a
+                          href={project.liveDemoUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          onClick={(e) => e.stopPropagation()}
+                          aria-label={`Open ${project.title} live webpage`}
+                          className="block relative w-full overflow-hidden bg-[#1d4ed8] h-[195px] sm:h-[240px]"
+                        >
+                          <img
+                            src={project.posterImage}
+                            alt={project.title}
+                            className="w-full h-full object-cover object-center group-hover:scale-[1.03] transition-transform duration-300"
+                          />
+                        </a>
+                      ) : (
+                        <a
+                          href={project.liveDemoUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          onClick={(e) => e.stopPropagation()}
+                          aria-label={`Open ${project.title} live webpage`}
+                          className={`relative w-full bg-gradient-to-br ${project.posterGradient} flex flex-col items-center justify-center p-6 overflow-hidden h-[195px] sm:h-[240px]`}
+                        >
+                          <Icon
+                            className="w-12 h-12 sm:w-14 sm:h-14 text-white/90 group-hover:scale-110 transition-transform duration-300"
+                            strokeWidth={1.5}
+                          />
+                          <span className="mt-3 font-mono text-[10px] sm:text-xs text-white/75 tracking-wider text-center">
+                            {project.posterLabel}
+                          </span>
+                        </a>
+                      )
+                    ) : project.posterImage ? (
+                      <div className="block relative w-full overflow-hidden bg-[#1d4ed8] h-[195px] sm:h-[240px]">
                         <img
                           src={project.posterImage}
                           alt={project.title}
                           className="w-full h-full object-cover object-center group-hover:scale-[1.03] transition-transform duration-300"
                         />
-                      </a>
+                      </div>
                     ) : (
-                      <a
-                        href={project.liveDemoUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        onClick={(e) => e.stopPropagation()}
-                        aria-label={`Open ${project.title} live webpage`}
-                        className={`relative w-full bg-gradient-to-br ${project.posterGradient} flex flex-col items-center justify-center p-6 overflow-hidden ${isLarge ? 'h-[215px] sm:h-[340px]' : 'h-[180px] sm:h-[225px]'
-                          }`}
+                      <div
+                        className={`relative w-full bg-gradient-to-br ${project.posterGradient} flex flex-col items-center justify-center p-6 overflow-hidden h-[195px] sm:h-[240px]`}
                       >
                         <Icon
                           className="w-12 h-12 sm:w-14 sm:h-14 text-white/90 group-hover:scale-110 transition-transform duration-300"
@@ -306,47 +428,22 @@ export const Projects: React.FC = () => {
                         <span className="mt-3 font-mono text-[10px] sm:text-xs text-white/75 tracking-wider text-center">
                           {project.posterLabel}
                         </span>
-                      </a>
-                    )
-                  ) : project.posterImage ? (
-                    <div
-                      className={`block relative w-full overflow-hidden bg-[#1d4ed8] ${isLarge ? 'h-[215px] sm:h-[340px]' : 'h-[180px] sm:h-[225px]'
-                        }`}
-                    >
-                      <img
-                        src={project.posterImage}
-                        alt={project.title}
-                        className="w-full h-full object-cover object-center group-hover:scale-[1.03] transition-transform duration-300"
-                      />
-                    </div>
-                  ) : (
-                    <div
-                      className={`relative w-full bg-gradient-to-br ${project.posterGradient} flex flex-col items-center justify-center p-6 overflow-hidden ${isLarge ? 'h-[215px] sm:h-[340px]' : 'h-[180px] sm:h-[225px]'
-                        }`}
-                    >
-                      <Icon
-                        className="w-12 h-12 sm:w-14 sm:h-14 text-white/90 group-hover:scale-110 transition-transform duration-300"
-                        strokeWidth={1.5}
-                      />
-                      <span className="mt-3 font-mono text-[10px] sm:text-xs text-white/75 tracking-wider text-center">
-                        {project.posterLabel}
-                      </span>
-                    </div>
-                  )}
+                      </div>
+                    )}
 
-                  {/* Card Content */}
-                  <div className="p-4 sm:p-6">
-                    <h3 className="text-base sm:text-[1.08rem] font-bold text-white group-hover:text-[#8be9fd] transition-colors leading-snug">
-                      {project.title}
-                    </h3>
-                    <p className="text-xs text-[#888] mt-1.5 capitalize">
-                      {project.category}
-                    </p>
-                  </div>
-                </article>
-              );
-            })}
-          </div>
+                    <div className="p-4 sm:p-6">
+                      <h3 className="text-base sm:text-[1.08rem] font-bold text-white group-hover:text-[#8be9fd] transition-colors leading-snug">
+                        {project.title}
+                      </h3>
+                      <p className="text-xs text-[#888] mt-1.5 capitalize">
+                        {project.category}
+                      </p>
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
+          )}
         </div>
       </section>
 
