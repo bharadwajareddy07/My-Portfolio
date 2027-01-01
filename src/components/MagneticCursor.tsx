@@ -1,29 +1,56 @@
-import React, { useEffect, useState } from 'react';
-import { motion, useMotionValue, useSpring } from 'framer-motion';
+import React, { useEffect, useState, useRef } from 'react';
+import { motion, useMotionValue, useSpring, AnimatePresence } from 'framer-motion';
 
+type CursorStyle = 'comet' | 'brackets' | 'orbit' | 'ripple';
 type CursorMode = 'default' | 'interactive' | 'text';
 
-/**
- * Custom magnetic cursor that highlights interactive controls, elements, and text on hover.
- * Disabled automatically on touch devices via (pointer: fine).
- */
+const STYLES: { id: CursorStyle; label: string }[] = [
+  { id: 'comet', label: 'Comet' },
+  { id: 'brackets', label: 'Brackets' },
+  { id: 'orbit', label: 'Orbit' },
+  { id: 'ripple', label: 'Ripple' },
+];
+
+interface RippleItem {
+  id: number;
+  x: number;
+  y: number;
+}
+
 export const MagneticCursor: React.FC = () => {
   const [enabled, setEnabled] = useState(false);
+  const [style, setStyle] = useState<CursorStyle>('comet');
   const [mode, setMode] = useState<CursorMode>('default');
   const [clicking, setClicking] = useState(false);
   const [visible, setVisible] = useState(false);
+  const [ripples, setRipples] = useState<RippleItem[]>([]);
+  const rippleId = useRef(0);
 
   const mouseX = useMotionValue(-100);
   const mouseY = useMotionValue(-100);
 
-  const dotX = useSpring(mouseX, { stiffness: 750, damping: 42, mass: 0.22 });
-  const dotY = useSpring(mouseY, { stiffness: 750, damping: 42, mass: 0.22 });
+  // Fast head + stepped comet trail springs
+  const headX = useSpring(mouseX, { stiffness: 900, damping: 46, mass: 0.18 });
+  const headY = useSpring(mouseY, { stiffness: 900, damping: 46, mass: 0.18 });
 
-  const ringX = useSpring(mouseX, { stiffness: 220, damping: 25, mass: 0.5 });
-  const ringY = useSpring(mouseY, { stiffness: 220, damping: 25, mass: 0.5 });
+  const t1X = useSpring(mouseX, { stiffness: 420, damping: 32, mass: 0.35 });
+  const t1Y = useSpring(mouseY, { stiffness: 420, damping: 32, mass: 0.35 });
 
-  const glowX = useSpring(mouseX, { stiffness: 120, damping: 24, mass: 0.8 });
-  const glowY = useSpring(mouseY, { stiffness: 120, damping: 24, mass: 0.8 });
+  const t2X = useSpring(mouseX, { stiffness: 260, damping: 28, mass: 0.5 });
+  const t2Y = useSpring(mouseY, { stiffness: 260, damping: 28, mass: 0.5 });
+
+  const t3X = useSpring(mouseX, { stiffness: 170, damping: 26, mass: 0.65 });
+  const t3Y = useSpring(mouseY, { stiffness: 170, damping: 26, mass: 0.65 });
+
+  const t4X = useSpring(mouseX, { stiffness: 120, damping: 24, mass: 0.8 });
+  const t4Y = useSpring(mouseY, { stiffness: 120, damping: 24, mass: 0.8 });
+
+  const trailNodes = [
+    { x: t1X, y: t1Y, size: 12, color: '#8be9fd', opacity: 0.65 },
+    { x: t2X, y: t2Y, size: 10, color: '#7c5cff', opacity: 0.5 },
+    { x: t3X, y: t3Y, size: 8, color: '#a855f7', opacity: 0.38 },
+    { x: t4X, y: t4Y, size: 6, color: '#ff9650', opacity: 0.28 },
+  ];
 
   useEffect(() => {
     const mq = window.matchMedia('(hover: hover) and (pointer: fine)');
@@ -45,8 +72,8 @@ export const MagneticCursor: React.FC = () => {
         setMode('interactive');
         const rect = interactive.getBoundingClientRect();
         if (rect.width < 220 && rect.height < 80) {
-          targetX = e.clientX + (rect.left + rect.width / 2 - e.clientX) * 0.2;
-          targetY = e.clientY + (rect.top + rect.height / 2 - e.clientY) * 0.2;
+          targetX = e.clientX + (rect.left + rect.width / 2 - e.clientX) * 0.16;
+          targetY = e.clientY + (rect.top + rect.height / 2 - e.clientY) * 0.16;
         }
       } else if (target?.closest(textSelector) && !target.closest('.no-highlight') && target.textContent?.trim()) {
         setMode('text');
@@ -58,7 +85,15 @@ export const MagneticCursor: React.FC = () => {
       mouseY.set(targetY);
     };
 
-    const onDown = () => setClicking(true);
+    const onDown = (e: MouseEvent) => {
+      setClicking(true);
+      const id = ++rippleId.current;
+      setRipples((prev) => [...prev.slice(-4), { id, x: e.clientX, y: e.clientY }]);
+      setTimeout(() => {
+        setRipples((prev) => prev.filter((r) => r.id !== id));
+      }, 650);
+    };
+
     const onUp = () => setClicking(false);
     const onLeave = () => setVisible(false);
     const onEnter = () => setVisible(true);
@@ -80,87 +115,148 @@ export const MagneticCursor: React.FC = () => {
 
   if (!enabled) return null;
 
-  const ringSize = mode === 'interactive' ? 50 : mode === 'text' ? 42 : 28;
-  const ringBorder =
-    mode === 'interactive'
-      ? 'rgba(139, 233, 253, 0.95)'
-      : mode === 'text'
-        ? 'rgba(168, 85, 247, 0.85)'
-        : 'rgba(102, 217, 237, 0.45)';
-  const ringBg =
-    mode === 'interactive'
-      ? 'rgba(124, 92, 255, 0.16)'
-      : mode === 'text'
-        ? 'rgba(139, 233, 253, 0.12)'
-        : 'transparent';
-
   return (
-    <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-[9999]">
-      {/* Ambient spotlight glow illuminating elements & text under cursor */}
-      <motion.div
-        style={{
-          x: glowX,
-          y: glowY,
-          translateX: '-50%',
-          translateY: '-50%',
-          background:
-            mode === 'text'
-              ? 'radial-gradient(circle, rgba(168,85,247,0.22) 0%, rgba(139,233,253,0.08) 45%, transparent 72%)'
-              : 'radial-gradient(circle, rgba(139,233,253,0.16) 0%, rgba(124,92,255,0.08) 45%, transparent 72%)',
-        }}
-        animate={{
-          width: mode === 'default' ? 180 : 240,
-          height: mode === 'default' ? 180 : 240,
-          opacity: visible ? 1 : 0,
-        }}
-        transition={{ duration: 0.2 }}
-        className="fixed top-0 left-0 rounded-full"
-      />
+    <>
+      <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-[9999]">
+        {/* 1. COMET — Multi-node cyan -> violet -> coral ribbon trail */}
+        {style === 'comet' && (
+          <>
+            {trailNodes.map((n, i) => (
+              <motion.div
+                key={i}
+                style={{
+                  x: n.x,
+                  y: n.y,
+                  translateX: '-50%',
+                  translateY: '-50%',
+                  width: mode === 'interactive' ? n.size + 4 : n.size,
+                  height: mode === 'interactive' ? n.size + 4 : n.size,
+                  backgroundColor: n.color,
+                  boxShadow: `0 0 12px ${n.color}`,
+                }}
+                animate={{ opacity: visible ? n.opacity : 0 }}
+                className="fixed top-0 left-0 rounded-full"
+              />
+            ))}
+            <motion.div
+              style={{ x: headX, y: headY, translateX: '-50%', translateY: '-50%' }}
+              animate={{
+                width: mode === 'interactive' ? 16 : clicking ? 8 : 11,
+                height: mode === 'interactive' ? 16 : clicking ? 8 : 11,
+                opacity: visible ? 1 : 0,
+              }}
+              className="fixed top-0 left-0 rounded-full bg-white shadow-[0_0_16px_rgba(139,233,253,0.95)]"
+            />
+          </>
+        )}
 
-      {/* Trailing highlight ring */}
-      <motion.div
-        style={{
-          x: ringX,
-          y: ringY,
-          translateX: '-50%',
-          translateY: '-50%',
-        }}
-        animate={{
-          width: ringSize,
-          height: ringSize,
-          scale: clicking ? 0.84 : 1,
-          opacity: visible ? 1 : 0,
-          borderColor: ringBorder,
-          backgroundColor: ringBg,
-          boxShadow:
-            mode === 'interactive'
-              ? '0 0 18px rgba(139, 233, 253, 0.45)'
-              : mode === 'text'
-                ? '0 0 16px rgba(168, 85, 247, 0.4)'
-                : 'none',
-        }}
-        transition={{ duration: 0.15, ease: 'easeOut' }}
-        className="fixed top-0 left-0 rounded-full border"
-      />
+        {/* 2. BRACKETS — Developer [ ] magnetic code brackets */}
+        {style === 'brackets' && (
+          <motion.div
+            style={{ x: headX, y: headY, translateX: '-50%', translateY: '-50%' }}
+            animate={{ opacity: visible ? 1 : 0, scale: clicking ? 0.85 : 1 }}
+            transition={{ duration: 0.1 }}
+            className="fixed top-0 left-0 flex items-center font-mono font-bold text-lg"
+          >
+            <motion.span
+              animate={{
+                x: mode === 'interactive' ? -10 : mode === 'text' ? -6 : -3,
+                color: mode === 'interactive' ? '#8be9fd' : mode === 'text' ? '#c084fc' : '#ffffff',
+              }}
+              transition={{ duration: 0.15 }}
+            >
+              [
+            </motion.span>
+            <span className="w-1.5 h-1.5 rounded-full bg-[#8be9fd] mx-0.5 shadow-[0_0_8px_#8be9fd]" />
+            <motion.span
+              animate={{
+                x: mode === 'interactive' ? 10 : mode === 'text' ? 6 : 3,
+                color: mode === 'interactive' ? '#8be9fd' : mode === 'text' ? '#c084fc' : '#ffffff',
+              }}
+              transition={{ duration: 0.15 }}
+            >
+              ]
+            </motion.span>
+          </motion.div>
+        )}
 
-      {/* Crisp inner dot */}
-      <motion.div
-        style={{
-          x: dotX,
-          y: dotY,
-          translateX: '-50%',
-          translateY: '-50%',
-        }}
-        animate={{
-          width: mode === 'default' ? 7 : 5,
-          height: mode === 'default' ? 7 : 5,
-          scale: clicking ? 0.65 : 1,
-          opacity: visible ? 1 : 0,
-          backgroundColor: mode === 'text' ? '#c084fc' : mode === 'interactive' ? '#7c5cff' : '#8be9fd',
-        }}
-        transition={{ duration: 0.12 }}
-        className="fixed top-0 left-0 rounded-full shadow-[0_0_12px_rgba(139,233,253,0.75)]"
-      />
-    </div>
+        {/* 3. ORBIT — Core dot with a rotating satellite electron */}
+        {style === 'orbit' && (
+          <motion.div
+            style={{ x: t1X, y: t1Y, translateX: '-50%', translateY: '-50%' }}
+            animate={{ opacity: visible ? 1 : 0, scale: clicking ? 0.8 : mode === 'interactive' ? 1.3 : 1 }}
+            transition={{ duration: 0.15 }}
+            className="fixed top-0 left-0 flex items-center justify-center"
+          >
+            <div className="w-9 h-9 rounded-full border border-white/25 flex items-center justify-center">
+              <motion.div
+                animate={{ rotate: 360 }}
+                transition={{ duration: 1.6, repeat: Infinity, ease: 'linear' }}
+                className="relative w-full h-full"
+              >
+                <span className="absolute -top-1 left-1/2 -translate-x-1/2 w-2 h-2 rounded-full bg-[#a855f7] shadow-[0_0_10px_#a855f7]" />
+              </motion.div>
+            </div>
+            <span className="absolute w-2 h-2 rounded-full bg-[#8be9fd] shadow-[0_0_10px_#8be9fd]" />
+          </motion.div>
+        )}
+
+        {/* 4. RIPPLE — Crisp dot + shockwave ring bursts on click */}
+        {style === 'ripple' && (
+          <>
+            <motion.div
+              style={{ x: headX, y: headY, translateX: '-50%', translateY: '-50%' }}
+              animate={{
+                width: mode === 'interactive' ? 28 : 10,
+                height: mode === 'interactive' ? 28 : 10,
+                backgroundColor: mode === 'interactive' ? 'rgba(124,92,255,0.28)' : '#8be9fd',
+                borderWidth: mode === 'interactive' ? 2 : 0,
+                opacity: visible ? 1 : 0,
+              }}
+              className="fixed top-0 left-0 rounded-full border-[#8be9fd] shadow-[0_0_14px_rgba(139,233,253,0.75)]"
+            />
+            <AnimatePresence>
+              {ripples.map((r) => (
+                <motion.div
+                  key={r.id}
+                  initial={{ width: 8, height: 8, opacity: 0.9 }}
+                  animate={{ width: 90, height: 90, opacity: 0 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.6, ease: 'easeOut' }}
+                  style={{
+                    left: r.x,
+                    top: r.y,
+                    translateX: '-50%',
+                    translateY: '-50%',
+                  }}
+                  className="fixed rounded-full border-2 border-[#8be9fd]"
+                />
+              ))}
+            </AnimatePresence>
+          </>
+        )}
+      </div>
+
+      {/* Live Cursor Style Switcher (Desktop Only) */}
+      <div className="fixed bottom-5 left-5 z-40 hidden md:flex items-center gap-1 p-1 rounded-full bg-[#0d0d0d]/85 backdrop-blur-md border border-white/15 shadow-lg">
+        <span className="font-mono text-[10px] text-[#9ca3af] px-2 uppercase tracking-wider">
+          Cursor
+        </span>
+        {STYLES.map((s) => (
+          <button
+            key={s.id}
+            type="button"
+            onClick={() => setStyle(s.id)}
+            className={`px-2.5 py-1 rounded-full font-mono text-[11px] transition-colors cursor-pointer ${
+              style === s.id
+                ? 'bg-[#7c5cff] text-white'
+                : 'text-[#cfcfcf] hover:text-white'
+            }`}
+          >
+            {s.label}
+          </button>
+        ))}
+      </div>
+    </>
   );
 };
