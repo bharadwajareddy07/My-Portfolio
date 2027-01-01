@@ -79,30 +79,28 @@ export const projectsData: ProjectDetail[] = [
   },
   {
     id: 'wedding-website',
-    title: 'Wedding Website',
-    subtitle: 'Client Project — Personalized Digital Invitation',
+    title: 'Mana Pelli — Wedding Website',
+    subtitle: 'Freelance · US Client — Digital Wedding Platform',
     category: 'Client Project',
-    badge: 'Client Project',
+    badge: 'US Client Project',
     accentColor: '#38BDF8',
     description:
-      'Built a personalized digital wedding invitation delivering an interactive experience for guests across India and the USA with a time-zone-aware countdown and optimized video assets.',
-    problem:
-      'Guests joining from India and the USA needed an engaging, fast-loading invitation that showed accurate event times regardless of location without heavy video buffering.',
-    solution:
-      'Created an interactive web experience featuring a time-zone-aware countdown that automatically adapts to each visitor’s local time and compressed video assets from 133.88 MB to 52.50 MB.',
+      'Delivered a custom bilingual (English & Telugu) digital wedding platform for a US-based client, featuring timezone-aware countdowns (IST/EST), global delivery via Cloudflare Workers, and 60.8% video asset optimization (133.88 MB → 52.50 MB).',
+    problem: '',
+    solution: '',
     architecture:
-      'HTML5 & CSS Responsive Layout → JavaScript Time-Zone-Aware Countdown → Optimized Video Asset Delivery (60.8% Smaller).',
-    technologies: ['HTML', 'CSS', 'JavaScript', 'Media Optimization'],
+      'Responsive Bilingual UI (EN / తెలుగు) → Timezone-Aware Countdown (IST / EST) → Optimized Video Delivery → Cloudflare Workers.',
+    technologies: ['HTML', 'CSS', 'JavaScript', 'Cloudflare Workers', 'Media Optimization'],
     keyFeatures: [
-      'Personalized interactive digital wedding invitation',
-      'Built for guests across India and the USA',
-      'Time-zone-aware countdown adapting to local time',
-      'Video assets optimized from 133.88 MB to 52.50 MB (60.8% reduction)'
+      'End-to-end delivery for a US-based international client',
+      'Bilingual experience (English & Telugu) with live-stream integration',
+      'Timezone-aware countdown adapting automatically to IST and EST local times',
+      'Video assets compressed from 133.88 MB to 52.50 MB (60.8% reduction)'
     ],
     metrics: [
-      { label: 'Size Reduction', value: '60.8%' },
-      { label: 'Before', value: '133.88 MB' },
-      { label: 'After', value: '52.50 MB' }
+      { label: 'Video Reduced', value: '60.8%' },
+      { label: 'Timezones', value: 'IST · EST' },
+      { label: 'Payload', value: '52.5 MB' }
     ],
     githubUrl: 'https://github.com/bharadwajareddy07',
     liveDemoUrl: 'https://surya-shivani-wedding.vsb-07.workers.dev/'

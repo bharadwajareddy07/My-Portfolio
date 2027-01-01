@@ -28,13 +28,16 @@ const workItems: WorkCard[] = [
     posterLabel: '4 User Roles · 5 KPIs · GPS Visualization',
     description:
       'Centralized platform digitizing aquaculture operations for farm management, pond records, and feed performance tracking across 4 user roles and 5 core performance indicators.',
-    problem:
-      'Aquaculture farms relied on fragmented records across multiple roles, making pond tracking, feed monitoring, and location-linked reporting difficult to coordinate.',
-    solution:
-      'Built a unified operations platform connecting Admin, ASM, Agent, and Dealer workflows with FCR, ABW, biomass, mortality, and harvest monitoring plus GPS-based farm visualization.',
+    problem: '',
+    solution: '',
     architecture:
       'Role-Based Web Platform (Admin / ASM / Agent / Dealer) → Unified KPI Monitoring → GPS Farm Record Visualization.',
     technologies: ['React', 'JavaScript', 'APIs', 'SQL', 'GPS Visualization'],
+    metrics: [
+      { label: 'User Roles', value: '4' },
+      { label: 'Core KPIs', value: '5' },
+      { label: 'Mapping', value: 'GPS' },
+    ],
     keyFeatures: [
       'Centralized farm management, pond records, and feed performance tracking',
       'Connects 4 user roles: Admin, ASM, Agent, and Dealer',
@@ -62,11 +65,13 @@ const workItems: WorkCard[] = [
   },
   {
     ...projectsData[2],
+    subtitle: 'Freelance · US Client — Digital Wedding Platform',
+    badge: 'US Client Project',
     filterGroup: 'web',
     posterImage: '/wedding-website.jpg',
     posterGradient: 'from-[#4a044e] via-[#86198f] to-[#0f172a]',
     posterIcon: Heart,
-    posterLabel: 'India & USA Timezone · −60.8% Video',
+    posterLabel: 'US Client · IST & EST · −60.8% Video',
   },
   {
     ...projectsData[3],
@@ -380,16 +385,24 @@ export const Projects: React.FC = () => {
                 <p className="font-mono text-xs text-[#9ca3af] mt-0.5">{selected.subtitle}</p>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-                <div className="p-4 rounded-xl bg-white/[0.03] border border-white/10">
-                  <div className="font-mono uppercase text-[#ff9650] mb-1.5">Problem</div>
-                  <p className="text-[#cfcfcf] leading-relaxed">{selected.problem}</p>
+              {/* Key Metrics Strip (replaces Problem / Solution) */}
+              {selected.metrics && selected.metrics.length > 0 && (
+                <div className="grid grid-cols-3 gap-2.5 sm:gap-3">
+                  {selected.metrics.map((m) => (
+                    <div
+                      key={m.label}
+                      className="p-3 sm:p-4 rounded-xl bg-white/[0.04] border border-white/10 text-center"
+                    >
+                      <div className="font-mono text-base sm:text-xl font-bold text-[#8be9fd]">
+                        {m.value}
+                      </div>
+                      <div className="font-mono text-[10px] sm:text-[11px] uppercase tracking-wider text-[#9ca3af] mt-0.5">
+                        {m.label}
+                      </div>
+                    </div>
+                  ))}
                 </div>
-                <div className="p-4 rounded-xl bg-white/[0.03] border border-white/10">
-                  <div className="font-mono uppercase text-[#8be9fd] mb-1.5">Solution</div>
-                  <p className="text-[#cfcfcf] leading-relaxed">{selected.solution}</p>
-                </div>
-              </div>
+              )}
 
               <div className="p-4 rounded-xl bg-white/[0.03] border border-white/10">
                 <div className="font-mono uppercase text-[11px] text-[#9ca3af] mb-1">Architecture</div>
